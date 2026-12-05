@@ -23,6 +23,7 @@
     "ctaLabel": "Reserva una consultoría gratuita"
   },
   "nav": {
+    "signIn": "Iniciar sesión",
     "home": "Inicio",
     "services": "Servicios",
     "industries": "Industrias",

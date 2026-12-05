@@ -2,9 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import NextLink from "next/link";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
-import { Menu, X, ChevronDown, Phone, ArrowRight } from "lucide-react";
+import { Menu, X, ChevronDown, Phone, ArrowRight, LogIn } from "lucide-react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 
 import { AGENCY_CONFIG } from "@/lib/content";
@@ -39,6 +40,20 @@ const navLinkClass =
   "inline-flex items-center gap-1.5 whitespace-nowrap text-[13px] font-medium text-foreground transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4";
 
 const navLinkActiveClass = "text-accent";
+
+function SignInLink({ compact = false }: { compact?: boolean }) {
+  const t = useTranslations("nav");
+
+  return (
+    <NextLink
+      href="/auth/signin"
+      className={'inline-flex h-10 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-border bg-card text-sm font-semibold text-foreground transition-colors hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ' + (compact ? "w-10 sm:w-auto sm:px-3" : "px-3")}
+    >
+      <LogIn size={17} aria-hidden />
+      <span className={compact ? "sr-only sm:not-sr-only" : undefined}>{t("signIn")}</span>
+    </NextLink>
+  );
+}
 
 function isActivePath(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
@@ -483,14 +498,14 @@ export function Header() {
               {AGENCY_CONFIG.shortName}
             </span>
 
-            <span className="mt-1 text-[11px] font-semibold leading-none tracking-[0.18em] uppercase text-muted-foreground transition-colors duration-300 group-hover:text-accent">
+            <span className="mt-1 max-w-40 text-[11px] font-semibold leading-tight tracking-[0.18em] uppercase text-muted-foreground transition-colors duration-300 group-hover:text-accent">
               {AGENCY_CONFIG.tagline}
             </span>
           </div>
         </Link>
 
         <nav
-          className="hidden flex-1 items-center justify-center gap-3 xl:flex 2xl:gap-6"
+          className="hidden flex-1 items-center justify-center gap-3 xl:flex 2xl:gap-4"
           aria-label={tNav("primaryNavigation")}
         >
           <ProductsMegaDropdown
@@ -523,6 +538,8 @@ export function Header() {
 
           <LanguageSwitcher />
 
+          <SignInLink />
+
           <Link
             href="/onbording"
             className="rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
@@ -549,6 +566,8 @@ export function Header() {
           <ThemeToggle />
 
           <LanguageSwitcher />
+
+          <SignInLink compact />
 
           <a
             href={phoneHref}

@@ -23,6 +23,7 @@
     "ctaLabel": "Réserver une consultation gratuite"
   },
   "nav": {
+    "signIn": "Se connecter",
     "home": "Accueil",
     "services": "Services",
     "industries": "Secteurs",

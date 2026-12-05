@@ -23,6 +23,7 @@
     "ctaLabel": "Book a free consultation"
   },
   "nav": {
+    "signIn": "Sign in",
     "home": "Home",
     "services": "Services",
     "industries": "Industries",
