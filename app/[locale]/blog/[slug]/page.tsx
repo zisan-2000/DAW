@@ -21,12 +21,12 @@ export async function generateMetadata({ params }: BlogPostProps) {
 
 export default async function BlogPostPage({ params }: BlogPostProps) {
   const { locale, slug } = await params;
-  const [post, latest] = await Promise.all([getBlogPost(slug), getBlogPreviews(3)]);
+  const [post, latest] = await Promise.all([getBlogPost(slug), getBlogPreviews(4)]);
   if (!post) notFound();
 
   const summary = processBlogSummary(post.summary);
   const content = sanitizeRichHtml(post.content);
-  const related = latest.filter((entry) => entry.slug !== slug).slice(0, 2);
+  const related = latest.filter((entry) => entry.slug !== slug).slice(0, 3);
   const cover = /^(https?:\/\/|\/(?!\/))/i.test(post.image) ? post.image : null;
 
   return (
@@ -58,13 +58,18 @@ export default async function BlogPostPage({ params }: BlogPostProps) {
       </section>
       {related.length > 0 && (
         <section className="border-t border-border bg-card/50 py-16 md:py-20">
-          <div className="mx-auto max-w-2xl px-4 md:px-6">
+          <div className="mx-auto max-w-7xl px-4 md:px-6">
             <h2 className="mb-6 text-2xl font-bold text-foreground">Related Articles</h2>
-            <div className="space-y-4">
+            <div className="grid gap-6 md:grid-cols-3">
               {related.map((entry) => (
-                <Link key={entry.slug} href={`/blog/${encodeURIComponent(entry.slug)}`} className="block rounded-lg border border-border p-4 transition-colors hover:border-accent/50">
-                  <h3 className="font-semibold text-foreground">{entry.title}</h3>
-                  <time dateTime={entry.date} className="mt-1 text-sm text-muted-foreground">{formatBlogDate(entry.date, locale)}</time>
+                <Link key={entry.slug} href={`/blog/${encodeURIComponent(entry.slug)}`} className="flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card transition-colors hover:border-accent/50">
+                  {/^(https?:\/\/|\/(?!\/))/i.test(entry.image) && (
+                    <img src={entry.image} alt="" loading="lazy" className="aspect-video w-full object-cover" />
+                  )}
+                  <div className="flex flex-1 flex-col gap-2 p-5">
+                    <h3 className="flex-1 font-semibold text-foreground">{entry.title}</h3>
+                    <time dateTime={entry.date} className="text-sm text-muted-foreground">{formatBlogDate(entry.date, locale)}</time>
+                  </div>
                 </Link>
               ))}
             </div>

@@ -18,10 +18,9 @@ const legacySlugs = [
 
 export async function seedBlogs(replaceLegacy: boolean) {
   const data = starterBlogs.map(({ date, ...post }) => ({
+    content: "",
     ...post,
     author: AGENCY_CONFIG.name,
-    content: "",
-    image: "",
     date: new Date(date),
   }));
 
@@ -43,8 +42,16 @@ export async function seedBlogs(replaceLegacy: boolean) {
         })
       : { count: 0 };
     const added = await tx.blog.createMany({ data, skipDuplicates: true });
-    return { removed: removed.count, added: added.count };
+    let imagesAdded = 0;
+    for (const { slug, image } of data) {
+      const updated = await tx.blog.updateMany({
+        where: { slug, image: "" },
+        data: { image },
+      });
+      imagesAdded += updated.count;
+    }
+    return { removed: removed.count, added: added.count, imagesAdded };
   });
 
-  console.log(`Blogs: ${result.added} added, ${result.removed} legacy posts removed.`);
+  console.log(`Blogs: ${result.added} added, ${result.imagesAdded} existing covers filled, ${result.removed} legacy posts removed.`);
 }
