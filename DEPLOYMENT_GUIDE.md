@@ -28,11 +28,25 @@ Edit `/app/globals.css` to change the accent color (currently orange/red):
 
 ### 3. Environment Variables
 
-Create a `.env.local` file:
+Create a `.env` file so Next.js and Prisma use the same local settings:
 
 ```env
-NEXT_PUBLIC_SITE_URL=https://yourdomain.com
+DATABASE_URL=postgresql://user:password@localhost:5432/daw
+NEXTAUTH_URL=http://localhost:3000
+NEXTAUTH_SECRET=replace-with-a-random-secret
+ADMIN_EMAIL=admin@example.com
+ADMIN_PASSWORD=replace-with-a-strong-password
+NEXT_PUBLIC_SITE_URL=http://localhost:3000
 ```
+
+Run `npm ci` and `npm run db:setup` against the DAW database. The setup
+applies migrations, creates the configured admin account and imports the
+three starter posts. Open `/auth/signin` to access the admin panel.
+
+For a DAW database that already contains Suraksha starter posts, use
+`npm run db:seed -- -- --replace-suraksha-blogs` after migrating. This
+removes posts that match the original starter slugs and authors and
+inserts any missing DAW starter posts.
 
 ### 4. Add Your Logo & Images
 

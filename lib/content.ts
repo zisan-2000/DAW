@@ -558,48 +558,6 @@ export const TESTIMONIALS = [
   },
 ];
 
-export const BLOG_POSTS = [
-  {
-    id: 1,
-    title: "How to tighten e-commerce conversion without guessing",
-    slug: "maximize-ecommerce-conversions",
-    category: "digital-marketing",
-    categoryLabel: "Digital Marketing",
-    author: "[Author Name]",
-    date: "2026-01-15",
-    readTime: "5 min read",
-    excerpt:
-      "A practical checklist for diagnosing funnel friction, page speed and offer clarity before pouring more ad spend into the store.",
-    featured: true,
-  },
-  {
-    id: 2,
-    title: "What technical SEO should actually unblock first",
-    slug: "future-of-seo-2024",
-    category: "seo",
-    categoryLabel: "SEO",
-    author: "[Author Name]",
-    date: "2026-01-20",
-    readTime: "7 min read",
-    excerpt:
-      "Prioritise crawlability, indexation and commercial page intent so search work supports pipeline—not just traffic charts.",
-    featured: true,
-  },
-  {
-    id: 3,
-    title: "Building websites that stay fast as content grows",
-    slug: "building-scalable-apps",
-    category: "website-development",
-    categoryLabel: "Website Development",
-    author: "[Author Name]",
-    date: "2026-01-25",
-    readTime: "8 min read",
-    excerpt:
-      "Architecture and publishing patterns that keep performance stable when marketing teams ship pages weekly.",
-    featured: true,
-  },
-];
-
 export const TEAM = [
   { id: 1, name: "[Team Member 1]", role: "[Role]", bio: "[Bio]", image: "[/images/team-1.jpg]" },
   { id: 2, name: "[Team Member 2]", role: "[Role]", bio: "[Bio]", image: "[/images/team-2.jpg]" },

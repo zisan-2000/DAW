@@ -11,7 +11,10 @@
     "emailPlaceholder": "بريدك الإلكتروني",
     "messagePlaceholder": "كيف يمكننا المساعدة؟",
     "send": "إرسال الرسالة",
-    "sentConfirmation": "شكراً! تم إرسال رسالتك."
+    "sentConfirmation": "شكراً! تم إرسال رسالتك.",
+    "loading": "جارٍ تحميل المحادثة…",
+    "closed": "تم إغلاق هذه المحادثة.",
+    "error": "تعذّر الاتصال بالمحادثة. يُرجى المحاولة مرة أخرى."
   },
   "announcementBar": {
     "textShort": "الاستراتيجية والتكنولوجيا والنمو القابل للقياس.",
@@ -62,7 +65,8 @@
       "messageLabel": "الرسالة",
       "messagePlaceholder": "أخبرنا عن مشروعك",
       "submit": "إرسال الرسالة",
-      "successMessage": "شكراً لرسالتك! سنتواصل معك قريباً."
+      "successMessage": "شكراً لرسالتك! سنتواصل معك قريباً.",
+      "errorMessage": "تعذّر إرسال رسالتك. يُرجى المحاولة مرة أخرى."
     }
   },
   "fixMySearchResults": {

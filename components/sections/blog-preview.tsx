@@ -2,10 +2,9 @@
 
 import { Link } from '@/i18n/navigation'
 import { motion } from 'framer-motion'
-import { ArrowRight, ArrowUpRight, Clock } from 'lucide-react'
+import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { useLocale, useTranslations } from 'next-intl'
-import { BLOG_POSTS, HOMEPAGE } from '@/lib/content'
-import { Button } from '@/components/ui/button'
+import type { BlogPreview } from '@/lib/blog'
 import { Container } from '@/components/ui/container'
 import { Section } from '@/components/ui/section'
 import { SectionHeader } from '@/components/ui/section-header'
@@ -18,16 +17,15 @@ function formatDate(value: string, locale: string) {
     day: 'numeric',
     month: 'short',
     year: 'numeric',
+    timeZone: 'UTC',
   }).format(parsed)
 }
 
-export function BlogPreviewSection() {
+export function BlogPreviewSection({ posts }: { posts: BlogPreview[] }) {
   const t = useTranslations('homepage.blogSection')
-  const tPost = useTranslations('homepage.blogPosts')
   const locale = useLocale()
-  const featured = BLOG_POSTS.filter((post) => post.featured).slice(0, 3)
-  const primary = featured[0]
-  const secondary = featured.slice(1)
+  const [primary, ...secondary] = posts
+  if (!primary) return null
 
   return (
     <Section
@@ -56,14 +54,9 @@ export function BlogPreviewSection() {
             />
           </motion.div>
           <motion.div variants={fadeUp} className="shrink-0">
-            <Link href={HOMEPAGE.blogSection.cta.href}>
-              <Button
-                variant="outline"
-                className="h-11 rounded-xl border-border px-5 hover:bg-background"
-              >
-                {t('ctaLabel')}
-                <ArrowRight className="size-4" />
-              </Button>
+            <Link href="/blog" className="inline-flex h-11 items-center gap-2 rounded-xl border border-border px-5 text-sm font-medium hover:bg-background">
+              {t('ctaLabel')}
+              <ArrowRight className="size-4" aria-hidden />
             </Link>
           </motion.div>
         </motion.div>
@@ -75,10 +68,9 @@ export function BlogPreviewSection() {
           whileInView="visible"
           viewport={viewportOnce}
         >
-          {primary ? (
             <motion.article variants={fadeUp} className="group h-full">
               <Link
-                href={`/blog/${primary.slug}`}
+                href={`/blog/${encodeURIComponent(primary.slug)}`}
                 className="flex h-full flex-col overflow-hidden rounded-[2rem] border border-border/80 bg-background shadow-[0_30px_90px_-55px_color-mix(in_oklab,var(--accent)_45%,transparent)] transition duration-300 hover:-translate-y-1 hover:border-accent/35 transform-gpu [perspective:1200px] will-change-transform transition-[transform,box-shadow] duration-500 hover:[transform:translateY(-6px)_rotateX(6deg)_rotateY(-8deg)]"
               >
                 <div className="relative min-h-72 overflow-hidden border-b border-border/70 bg-surface-ink">
@@ -89,22 +81,15 @@ export function BlogPreviewSection() {
                     <div className="absolute right-10 bottom-8 h-24 w-24 rounded-full border border-white/10" />
                     <div className="absolute top-1/2 left-[22%] h-px w-[42%] rotate-[-14deg] bg-linear-to-r from-white/0 via-accent/70 to-white/0" />
                   </div>
-                  <div className="absolute inset-x-0 bottom-0 p-6">
-                    <span className="rounded-full border border-white/15 bg-black/20 px-3 py-1 text-[11px] font-medium tracking-[0.16em] text-surface-ink-foreground backdrop-blur-sm uppercase">
-                      {tPost(`${primary.slug}.categoryLabel`)}
-                    </span>
-                  </div>
                 </div>
 
                 <div className="flex flex-1 flex-col p-7 md:p-8">
-                  <p className="text-[11px] font-semibold tracking-[0.18em] text-accent uppercase">
-                    Featured insight
-                  </p>
+                  {primary.category && <p className="mb-2 text-xs font-semibold text-accent">{primary.category}</p>}
                   <h3 className="mt-4 max-w-2xl font-display text-2xl font-semibold tracking-tight text-foreground transition-colors group-hover:text-accent sm:text-[2rem]">
-                    {tPost(`${primary.slug}.title`)}
+                    {primary.title}
                   </h3>
                   <p className="mt-4 max-w-2xl flex-1 text-sm leading-relaxed text-muted-foreground sm:text-[15px]">
-                    {tPost(`${primary.slug}.excerpt`)}
+                    {primary.summary}
                   </p>
 
                   <div className="mt-8 flex flex-wrap items-center gap-3 border-t border-border/70 pt-5 text-xs text-muted-foreground">
@@ -113,11 +98,6 @@ export function BlogPreviewSection() {
                     <time dateTime={primary.date}>
                       {formatDate(primary.date, locale)}
                     </time>
-                    <span className="h-1 w-1 rounded-full bg-border" />
-                    <span className="inline-flex items-center gap-1">
-                      <Clock className="size-3.5" aria-hidden />
-                      {primary.readTime}
-                    </span>
                   </div>
 
                   <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-accent">
@@ -127,24 +107,15 @@ export function BlogPreviewSection() {
                 </div>
               </Link>
             </motion.article>
-          ) : null}
 
           <motion.ul className="grid gap-5" variants={staggerContainer}>
-            {secondary.map((post, index) => (
-              <motion.li key={post.id} variants={fadeUp}>
+            {secondary.map((post) => (
+              <motion.li key={post.slug} variants={fadeUp}>
                 <article className="group h-full overflow-hidden rounded-[1.75rem] border border-border/80 bg-background/95 transition duration-300 hover:-translate-y-1 hover:border-accent/35 hover:shadow-[0_25px_70px_-48px_color-mix(in_oklab,var(--accent)_40%,transparent)] transform-gpu [perspective:1200px] will-change-transform transition-[transform,box-shadow] duration-500 hover:[transform:translateY(-6px)_rotateX(6deg)_rotateY(-8deg)]">
-                  <Link href={`/blog/${post.slug}`} className="flex h-full flex-col">
+                  <Link href={`/blog/${encodeURIComponent(post.slug)}`} className="flex h-full flex-col">
                     <div className="relative h-44 overflow-hidden border-b border-border/70 bg-[linear-gradient(140deg,color-mix(in_oklab,var(--accent)_14%,var(--background)),var(--background))]">
                       <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_90%_15%,color-mix(in_oklab,var(--accent)_18%,transparent),transparent_60%)]" />
                       <div className="absolute inset-0 bg-[linear-gradient(to_right,color-mix(in_oklab,var(--foreground)_6%,transparent)_1px,transparent_1px),linear-gradient(to_bottom,color-mix(in_oklab,var(--foreground)_6%,transparent)_1px,transparent_1px)] bg-size-[26px_26px] opacity-50" />
-                      <div className="absolute inset-x-0 top-0 flex items-center justify-between p-5">
-                        <span className="rounded-full border border-border bg-background/80 px-2.5 py-1 text-[11px] font-medium tracking-wide text-foreground backdrop-blur-sm">
-                          {tPost(`${post.slug}.categoryLabel`)}
-                        </span>
-                        <span className="font-display text-xs tracking-[0.18em] text-muted-foreground/60">
-                          0{index + 2}
-                        </span>
-                      </div>
                       <div className="absolute right-6 bottom-6 flex items-center gap-2">
                         <span className="h-2.5 w-2.5 rounded-full bg-accent/80" />
                         <span className="h-px w-14 bg-linear-to-r from-accent/70 to-transparent" />
@@ -152,18 +123,15 @@ export function BlogPreviewSection() {
                     </div>
 
                     <div className="flex flex-1 flex-col p-6">
+                      {post.category && <p className="mb-2 text-xs font-semibold text-accent">{post.category}</p>}
                       <h3 className="font-display text-xl font-semibold tracking-tight text-foreground transition-colors group-hover:text-accent">
-                        {tPost(`${post.slug}.title`)}
+                        {post.title}
                       </h3>
                       <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">
-                        {tPost(`${post.slug}.excerpt`)}
+                        {post.summary}
                       </p>
                       <div className="mt-5 flex items-center justify-between gap-3 border-t border-border/70 pt-4 text-xs text-muted-foreground">
                         <time dateTime={post.date}>{formatDate(post.date, locale)}</time>
-                        <span className="inline-flex items-center gap-1">
-                          <Clock className="size-3.5" aria-hidden />
-                          {post.readTime}
-                        </span>
                       </div>
                     </div>
                   </Link>

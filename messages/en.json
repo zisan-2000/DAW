@@ -11,7 +11,10 @@
     "emailPlaceholder": "Your email",
     "messagePlaceholder": "How can we help?",
     "send": "Send message",
-    "sentConfirmation": "Thanks! Your message has been sent."
+    "sentConfirmation": "Thanks! Your message has been sent.",
+    "loading": "Loading conversation…",
+    "closed": "This conversation has been closed.",
+    "error": "Could not connect to chat. Please try again."
   },
   "announcementBar": {
     "textShort": "Strategy, technology & measurable growth.",
@@ -62,7 +65,8 @@
       "messageLabel": "Message",
       "messagePlaceholder": "Tell us about your project",
       "submit": "Send Message",
-      "successMessage": "Thank you for your message! We will contact you soon."
+      "successMessage": "Thank you for your message! We will contact you soon.",
+      "errorMessage": "Your message could not be sent. Please try again."
     }
   },
   "fixMySearchResults": {

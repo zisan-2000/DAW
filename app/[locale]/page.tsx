@@ -11,6 +11,8 @@ import { IndustriesSection } from "@/components/sections/industries";
 import { TechStackSection } from "@/components/sections/tech-stack";
 import { TestimonialsSection } from "@/components/sections/testimonials";
 import { WhyChooseUsSection } from "@/components/sections/why-choose-us";
+import { getBlogPreviews } from "@/lib/blog";
+import { starterBlogs } from "@/prisma/blog-posts";
 import { BlogPreviewSection } from "@/components/sections/blog-preview";
 import { FaqSection } from "@/components/sections/faq";
 import { FinalCtaSection } from "@/components/sections/final-cta";
@@ -31,7 +33,29 @@ export async function generateMetadata({ params }: PageProps) {
   };
 }
 
-export default function Page() {
+export default async function Page({ params }: PageProps) {
+  const { locale } = await params;
+  const [posts, translateBlog] = await Promise.all([
+    getBlogPreviews(3),
+    getTranslations({ locale, namespace: "homepage.blogPosts" }),
+  ]);
+  const previews = posts.map((post) => {
+    const source = starterBlogs.find(({ slug }) => slug === post.slug);
+    if (!source) return post;
+
+    const translate = (value: string, original: string, key: string) => {
+      const path = `${post.slug}.${key}`;
+      return value === original && translateBlog.has(path) ? translateBlog(path) : value;
+    };
+
+    return {
+      ...post,
+      title: translate(post.title, source.title, "title"),
+      summary: translate(post.summary, source.summary, "excerpt"),
+      category: translate(post.category, source.category, "categoryLabel"),
+    };
+  });
+
   return (
     <div className="w-full overflow-x-clip">
       {/* Phase 1 — First impression */}
@@ -55,7 +79,7 @@ export default function Page() {
       <WhyChooseUsSection />
 
       {/* Phase 5 — Insights + close */}
-      <BlogPreviewSection />
+      <BlogPreviewSection posts={previews} />
       <FaqSection />
       <FinalCtaSection />
     </div>

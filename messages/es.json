@@ -11,7 +11,10 @@
     "emailPlaceholder": "Tu correo electrónico",
     "messagePlaceholder": "¿Cómo podemos ayudarte?",
     "send": "Enviar mensaje",
-    "sentConfirmation": "¡Gracias! Tu mensaje ha sido enviado."
+    "sentConfirmation": "¡Gracias! Tu mensaje ha sido enviado.",
+    "loading": "Cargando conversación…",
+    "closed": "Esta conversación se ha cerrado.",
+    "error": "No se pudo conectar con el chat. Inténtalo de nuevo."
   },
   "announcementBar": {
     "textShort": "Estrategia, tecnología y crecimiento medible.",
@@ -62,7 +65,8 @@
       "messageLabel": "Mensaje",
       "messagePlaceholder": "Cuéntanos sobre tu proyecto",
       "submit": "Enviar mensaje",
-      "successMessage": "¡Gracias por tu mensaje! Te contactaremos pronto."
+      "successMessage": "¡Gracias por tu mensaje! Te contactaremos pronto.",
+      "errorMessage": "No se pudo enviar tu mensaje. Inténtalo de nuevo."
     }
   },
   "fixMySearchResults": {

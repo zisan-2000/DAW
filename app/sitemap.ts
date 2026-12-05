@@ -1,9 +1,12 @@
 import { MetadataRoute } from 'next'
-import { SERVICES, INDUSTRIES, CASE_STUDIES, BLOG_POSTS } from '@/lib/content'
+import { SERVICES, INDUSTRIES, CASE_STUDIES } from '@/lib/content'
 import { PRODUCT_IDS } from '@/lib/products/types'
 import { AUDIENCE_ORDER } from '@/lib/products/audiences'
 import { SERVICE_SLUGS } from '@/lib/services/types'
 import { routing } from '@/i18n/routing'
+import { prisma } from '@/lib/prisma'
+
+export const dynamic = 'force-dynamic'
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://yourdomain.com'
 
@@ -36,7 +39,7 @@ function entriesForPath(
   }))
 }
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticPages = [
     ...entriesForPath('', 'weekly', 1),
     ...entriesForPath('/about', 'monthly', 0.8),
@@ -65,8 +68,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entriesForPath(`/case-studies/${cs.slug}`, 'monthly', 0.8),
   )
 
-  const blogPages = BLOG_POSTS.flatMap((post) =>
-    entriesForPath(`/blog/${post.slug}`, 'weekly', 0.7),
+  const posts = await prisma.blog.findMany({ select: { slug: true, updatedAt: true } })
+  const blogPages = posts.flatMap((post) =>
+    entriesForPath(`/blog/${encodeURIComponent(post.slug)}`, 'weekly', 0.7)
+      .map((entry) => ({ ...entry, lastModified: post.updatedAt })),
   )
 
   const productHubPages = PRODUCT_IDS.flatMap((product) =>

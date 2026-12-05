@@ -1,13 +1,16 @@
 'use client'
 
 import { useState } from 'react'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { Button } from '@/components/ui/button'
 import { Mail, Phone, MapPin } from 'lucide-react'
 import { AGENCY_CONFIG } from '@/lib/content'
 
 export default function ContactPage() {
   const t = useTranslations('contactPage')
+  const locale = useLocale()
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'failed'>('idle')
+  const [error, setError] = useState('')
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -18,10 +21,26 @@ export default function ContactPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    // Handle form submission - integrate with your backend
-    console.log('Form submitted:', formData)
-    alert(t('form.successMessage'))
-    setFormData({ name: '', email: '', phone: '', company: '', message: '' })
+    setStatus('sending')
+    setError('')
+    try {
+      const response = await fetch('/api/enquiry', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...formData, kind: 'contact', locale }),
+      })
+      if (!response.ok) {
+        const data = await response.json().catch(() => null)
+        setError(data?.error || t('form.errorMessage'))
+        setStatus('failed')
+        return
+      }
+      setFormData({ name: '', email: '', phone: '', company: '', message: '' })
+      setStatus('sent')
+    } catch {
+      setError(t('form.errorMessage'))
+      setStatus('failed')
+    }
   }
 
   return (
@@ -137,9 +156,11 @@ export default function ContactPage() {
                   />
                 </div>
 
-                <Button type="submit" className="w-full bg-accent hover:bg-accent/90 text-accent-foreground">
+                <Button type="submit" disabled={status === "sending"} className="w-full bg-accent hover:bg-accent/90 text-accent-foreground">
                   {t('form.submit')}
                 </Button>
+                {status === "sent" && <p role="status">{t("form.successMessage")}</p>}
+                {status === "failed" && <p role="alert" className="text-destructive">{error}</p>}
               </form>
             </div>
           </div>

@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+import AnalyticsTracker from "@/components/admin/AnalyticsTracker";
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import { Syne, Manrope } from "next/font/google";
@@ -113,6 +115,7 @@ export default async function RootLayout({
     <html
       lang={locale}
       dir={dir}
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
       className={cn(syne.variable, manrope.variable, themeClass)}
     >
@@ -123,6 +126,9 @@ export default async function RootLayout({
         <ThemeSync />
         <OrganizationJsonLd data={organizationSchema} />
         <NextIntlClientProvider messages={messages}>
+          <Suspense fallback={null}>
+            <AnalyticsTracker />
+          </Suspense>
           <MotionProvider>
             <PageSvgBackdrop />
             <SkipLink />

@@ -7,12 +7,14 @@ type UseCountUpOptions = {
   end: number
   duration?: number
   startOnView?: boolean
+  start?: boolean
 }
 
 export function useCountUp({
   end,
   duration = 1400,
   startOnView = true,
+  start = true,
 }: UseCountUpOptions) {
   const reduced = useReducedMotion() ?? false
   const ref = useRef<HTMLParagraphElement | null>(null)
@@ -39,7 +41,7 @@ export function useCountUp({
   }, [startOnView])
 
   useEffect(() => {
-    if (!started) return
+    if (!started || !start) return
 
     if (reduced) {
       setValue(end)
@@ -60,7 +62,7 @@ export function useCountUp({
 
     frame = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(frame)
-  }, [started, end, duration, reduced])
+  }, [started, start, end, duration, reduced])
 
   return { ref, value }
 }

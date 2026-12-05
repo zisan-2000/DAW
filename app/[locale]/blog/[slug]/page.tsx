@@ -1,90 +1,76 @@
-import { BLOG_POSTS, AGENCY_CONFIG } from '@/lib/content'
-import { Calendar } from 'lucide-react'
+import { Calendar } from "lucide-react";
+import { notFound } from "next/navigation";
+import { Link } from "@/i18n/navigation";
+import { processBlogSummary } from "@/components/admin/blog/summaryUtils";
+import { formatBlogDate, getBlogPost, getBlogPreviews } from "@/lib/blog";
+import { AGENCY_CONFIG } from "@/lib/content";
+import { sanitizeRichHtml } from "@/lib/security/sanitize-html";
 
-export const generateStaticParams = () => {
-  return BLOG_POSTS.map(post => ({
-    slug: post.slug
-  }))
-}
+type BlogPostProps = { params: Promise<{ locale: string; slug: string }> };
 
-export const generateMetadata = async ({ params }: { params: Promise<{ slug: string }> }) => {
-  const { slug } = await params
-  const post = BLOG_POSTS.find(p => p.slug === slug)
+export async function generateMetadata({ params }: BlogPostProps) {
+  const { slug } = await params;
+  const post = await getBlogPost(slug);
+  if (!post) notFound();
+
   return {
-    title: `${post?.title} | ${AGENCY_CONFIG.shortName}`,
-    description: post?.excerpt,
-  }
+    title: `${post.title} | ${AGENCY_CONFIG.shortName}`,
+    description: processBlogSummary(post.summary),
+  };
 }
 
-export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params
-  const post = BLOG_POSTS.find(p => p.slug === slug)
+export default async function BlogPostPage({ params }: BlogPostProps) {
+  const { locale, slug } = await params;
+  const [post, latest] = await Promise.all([getBlogPost(slug), getBlogPreviews(3)]);
+  if (!post) notFound();
 
-  if (!post) {
-    return <div className="py-20 text-center">Post not found</div>
-  }
+  const summary = processBlogSummary(post.summary);
+  const content = sanitizeRichHtml(post.content);
+  const related = latest.filter((entry) => entry.slug !== slug).slice(0, 2);
+  const cover = /^(https?:\/\/|\/(?!\/))/i.test(post.image) ? post.image : null;
 
   return (
-    <div className="w-full">
-      {/* Hero */}
-      <section className="py-16 md:py-20 border-b border-border">
+    <article>
+      <header className="border-b border-border py-16 md:py-20">
         <div className="mx-auto max-w-2xl px-4 md:px-6">
-          <span className="text-xs font-semibold text-accent bg-accent/10 px-3 py-1 rounded-full">
-            {post.category}
-          </span>
-          <h1 className="text-4xl md:text-5xl font-bold text-foreground my-4">{post.title}</h1>
-          <div className="flex items-center gap-4 text-sm text-muted-foreground">
-            <div className="flex items-center gap-1">
-              <Calendar size={16} />
-              {post.date}
-            </div>
-            <span>{post.readTime}</span>
+          <Link href="/blog" className="text-sm font-medium text-accent hover:underline">Back to blog</Link>
+          {post.category && <p className="mt-4 text-sm font-semibold text-accent">{post.category}</p>}
+          <h1 className="my-4 text-4xl font-bold text-foreground md:text-5xl">{post.title}</h1>
+          <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
+            <time className="flex items-center gap-2" dateTime={post.date.toISOString()}>
+              <Calendar size={16} aria-hidden /> {formatBlogDate(post.date, locale)}
+            </time>
+            <span>{post.author}</span>
           </div>
         </div>
-      </section>
-
-      {/* Content */}
+      </header>
       <section className="py-16 md:py-20">
         <div className="mx-auto max-w-2xl px-4 md:px-6">
-          <div className="prose prose-invert max-w-none">
-            <p className="text-muted-foreground mb-6 leading-relaxed">
-              {post.excerpt}
-            </p>
-            
-            <h2 className="text-2xl font-bold text-foreground mt-8 mb-4">[Section 1]</h2>
-            <p className="text-muted-foreground mb-4">
-              Add your article content here. This is a template that you can customize with your blog post content.
-            </p>
-
-            <h2 className="text-2xl font-bold text-foreground mt-8 mb-4">[Section 2]</h2>
-            <p className="text-muted-foreground mb-4">
-              Include key insights, examples, and actionable takeaways for your readers.
-            </p>
-
-            <div className="bg-accent/10 border border-accent/20 rounded-lg p-6 my-8">
-              <p className="text-foreground font-semibold mb-2">Key Takeaway:</p>
-              <p className="text-muted-foreground">
-                Main point or conclusion from this article
-              </p>
+          {cover && <img src={cover} alt="" className="mb-8 max-h-96 w-full rounded-xl object-cover" />}
+          {summary && <p className="mb-6 leading-relaxed text-muted-foreground">{summary}</p>}
+          {content && (
+            <div
+              className="space-y-4 leading-relaxed text-foreground [&_a]:underline [&_h2]:text-2xl [&_h2]:font-semibold [&_h3]:text-xl [&_h3]:font-semibold [&_ol]:list-decimal [&_ol]:ps-6 [&_ul]:list-disc [&_ul]:ps-6"
+              dangerouslySetInnerHTML={{ __html: content }}
+            />
+          )}
+        </div>
+      </section>
+      {related.length > 0 && (
+        <section className="border-t border-border bg-card/50 py-16 md:py-20">
+          <div className="mx-auto max-w-2xl px-4 md:px-6">
+            <h2 className="mb-6 text-2xl font-bold text-foreground">Related Articles</h2>
+            <div className="space-y-4">
+              {related.map((entry) => (
+                <Link key={entry.slug} href={`/blog/${encodeURIComponent(entry.slug)}`} className="block rounded-lg border border-border p-4 transition-colors hover:border-accent/50">
+                  <h3 className="font-semibold text-foreground">{entry.title}</h3>
+                  <time dateTime={entry.date} className="mt-1 text-sm text-muted-foreground">{formatBlogDate(entry.date, locale)}</time>
+                </Link>
+              ))}
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* Related Posts */}
-      <section className="py-16 md:py-20 bg-card/50 border-t border-border">
-        <div className="mx-auto max-w-2xl px-4 md:px-6">
-          <h2 className="text-2xl font-bold text-foreground mb-6">Related Articles</h2>
-          <div className="space-y-4">
-            {BLOG_POSTS.filter(p => p.id !== post.id).slice(0, 2).map(relatedPost => (
-              <a key={relatedPost.id} href={`/blog/${relatedPost.slug}`} className="block p-4 border border-border rounded-lg hover:border-accent/50 transition-all">
-                <h3 className="font-semibold text-foreground hover:text-accent">{relatedPost.title}</h3>
-                <p className="text-sm text-muted-foreground mt-1">{relatedPost.date}</p>
-              </a>
-            ))}
-          </div>
-        </div>
-      </section>
-    </div>
-  )
+        </section>
+      )}
+    </article>
+  );
 }
