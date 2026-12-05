@@ -16,57 +16,57 @@ const SERVICE_ITEMS = [
   {
     key: 'fixMySearchResults',
     href: '/services/fix-my-search-results',
-    image: '/images/googleSearchCleanup.jpg',
+    image: '/images/home/googleSearchCleanup.webp',
   },
   {
     key: 'personalReputationManagement',
     href: '/services/personal-reputation-management',
-    image: '/images/personalReputation.jpg',
+    image: '/images/home/personalReputation.webp',
   },
   {
     key: 'businessReputationManagement',
     href: '/services/business-reputation-management',
-    image: '/images/corporateReputation.jpg',
+    image: '/images/home/corporateReputation.webp',
   },
   {
     key: 'aiReputationManagement',
     href: '/services/ai-reputation-management',
-    image: '/images/aiReputationManagement.jpg',
+    image: '/images/home/aiReputationManagement.webp',
   },
   {
     key: 'executiveBranding',
     href: '/services/executive-branding',
-    image: '/images/executiveBranding.jpg',
+    image: '/images/home/executiveBranding.webp',
   },
   {
     key: 'reviewManagement',
     href: '/services/review-management',
-    image: '/images/reviewManagement.jpg',
+    image: '/images/home/reviewManagement.webp',
   },
   {
     key: 'redditRemoval',
     href: '/services/reddit-removal',
-    image: '/images/negativeContentSuppression.jpg',
+    image: '/images/home/negativeContentSuppression.webp',
   },
   {
     key: 'wikipedia',
     href: '/services/wikipedia',
-    image: '/images/wikipediaManagement.jpg',
+    image: '/images/home/wikipediaManagement.webp',
   },
   {
     key: 'googleMapsSeo',
     href: '/services/google-maps-seo',
-    image: '/images/seoReputation.jpg',
+    image: '/images/home/seoReputation.webp',
   },
   {
     key: 'earnedMediaMarketing',
     href: '/services/earned-media-marketing',
-    image: '/images/digitalPR.JPG',
+    image: '/images/home/digitalPR.webp',
   },
   {
     key: 'expertWitnessServices',
     href: '/services/expert-witness-services',
-    image: '/images/crisisManagement.jpg',
+    image: '/images/home/crisisManagement.webp',
   },
 ] as const
 

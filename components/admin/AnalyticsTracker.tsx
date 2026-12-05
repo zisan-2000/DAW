@@ -30,6 +30,7 @@ const SESSION_KEY = "boe_sid";
 const LAST_ACTIVITY_KEY = "boe_last_activity";
 const SESSION_TIMEOUT_MS = 30 * 60 * 1000; // 30 min GA-like
 const HEARTBEAT_SEC = 10;
+const ACTIVITY_WRITE_INTERVAL_MS = 1000;
 
 // ✅ exclude these pages from analytics (no count, no show)
 const EXCLUDED_PATH_PREFIXES = ["/auth/signin", "/auth/signup", "/admin"];
@@ -136,6 +137,8 @@ export default function AnalyticsTracker({
   const visitorIdRef = useRef<string | null>(null);
   const sessionIdRef = useRef<string | null>(null);
   const lastHeartbeatAtRef = useRef<number>(0);
+  const lastActivityAtRef = useRef(0);
+  const lastActivityWriteAtRef = useRef(0);
   const isActiveRef = useRef<boolean>(true);
 
   // init ids + session rules
@@ -183,6 +186,7 @@ export default function AnalyticsTracker({
     const now = Date.now();
 
     sessionStorage.setItem(LAST_ACTIVITY_KEY, String(now));
+    lastActivityWriteAtRef.current = now;
 
     void send({
       event: "page_view",
@@ -204,9 +208,18 @@ export default function AnalyticsTracker({
 
   // activity listeners
   useEffect(() => {
+    const persistActivity = () => {
+      const activityAt = lastActivityAtRef.current;
+      if (activityAt <= lastActivityWriteAtRef.current) return;
+      sessionStorage.setItem(LAST_ACTIVITY_KEY, String(activityAt));
+      lastActivityWriteAtRef.current = activityAt;
+    };
     const markActive = () => {
       isActiveRef.current = true;
-      sessionStorage.setItem(LAST_ACTIVITY_KEY, String(Date.now()));
+      lastActivityAtRef.current = Date.now();
+      if (lastActivityAtRef.current - lastActivityWriteAtRef.current >= ACTIVITY_WRITE_INTERVAL_MS) {
+        persistActivity();
+      }
     };
     const markInactive = () => {
       isActiveRef.current = false;
@@ -224,14 +237,18 @@ export default function AnalyticsTracker({
     );
 
     const onVis = () => {
-      if (document.hidden) markInactive();
-      else markActive();
+      if (document.hidden) {
+        persistActivity();
+        markInactive();
+      } else markActive();
     };
     document.addEventListener("visibilitychange", onVis);
+    window.addEventListener("pagehide", persistActivity);
 
     return () => {
       events.forEach((e) => window.removeEventListener(e, markActive));
       document.removeEventListener("visibilitychange", onVis);
+      window.removeEventListener("pagehide", persistActivity);
     };
   }, []);
 
@@ -242,13 +259,17 @@ export default function AnalyticsTracker({
       if (isExcludedPath(pathname)) return;
 
       const now = Date.now();
-      const last = Number(sessionStorage.getItem(LAST_ACTIVITY_KEY) || "0");
+      const last = Math.max(
+        lastActivityAtRef.current,
+        Number(sessionStorage.getItem(LAST_ACTIVITY_KEY) || "0"),
+      );
       const expired = !last || now - last > SESSION_TIMEOUT_MS;
 
       if (expired) {
         const sid = getOrCreateSessionId(true);
         sessionIdRef.current = sid;
         sessionStorage.setItem(LAST_ACTIVITY_KEY, String(now));
+        lastActivityWriteAtRef.current = now;
 
         void send({
           event: "session_start",

@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { getTranslations } from "next-intl/server";
 import { HeroSection } from "@/components/sections/hero";
 import { LogoMarqueeSection } from "@/components/sections/logo-marquee";
@@ -17,6 +18,7 @@ import { BlogPreviewSection } from "@/components/sections/blog-preview";
 import { FaqSection } from "@/components/sections/faq";
 import { FinalCtaSection } from "@/components/sections/final-cta";
 import { HeroParallaxSection } from "@/components/sections/company-intro";
+import "./home.css";
 
 type PageProps = {
   params: Promise<{ locale: string }>;
@@ -33,8 +35,7 @@ export async function generateMetadata({ params }: PageProps) {
   };
 }
 
-export default async function Page({ params }: PageProps) {
-  const { locale } = await params;
+async function HomeBlogPreview({ locale }: { locale: string }) {
   const [posts, translateBlog] = await Promise.all([
     getBlogPreviews(3),
     getTranslations({ locale, namespace: "homepage.blogPosts" }),
@@ -55,6 +56,12 @@ export default async function Page({ params }: PageProps) {
       category: translate(post.category, source.category, "categoryLabel"),
     };
   });
+
+  return <BlogPreviewSection posts={previews} />;
+}
+
+export default async function Page({ params }: PageProps) {
+  const { locale } = await params;
 
   return (
     <div className="w-full overflow-x-clip">
@@ -79,7 +86,9 @@ export default async function Page({ params }: PageProps) {
       <WhyChooseUsSection />
 
       {/* Phase 5 — Insights + close */}
-      <BlogPreviewSection posts={previews} />
+      <Suspense fallback={null}>
+        <HomeBlogPreview locale={locale} />
+      </Suspense>
       <FaqSection />
       <FinalCtaSection />
     </div>

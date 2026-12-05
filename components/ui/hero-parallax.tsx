@@ -5,10 +5,8 @@ import {
   motion,
   useScroll,
   useTransform,
-  type MotionValue,
 } from "motion/react";
 import { useRef } from "react";
-import { cn } from "@/lib/utils";
 
 export type ParallaxProduct = {
   title: string;
@@ -54,34 +52,29 @@ export function HeroParallax({
           rotateZ,
           translateY,
           opacity,
-          willChange: "transform",
         }}
         className="px-8 pt-64 sm:px-16 sm:pt-80"
       >
-        <motion.div className="mb-14 flex flex-row-reverse space-x-reverse space-x-8 sm:mb-20 sm:space-x-20">
+        <motion.div style={{ x: translateX }} className="mb-14 flex flex-row-reverse space-x-reverse space-x-8 sm:mb-20 sm:space-x-20">
           {firstRow.map((product) => (
             <ProductCard
               product={product}
-              translate={translateX}
-              priority
               key={product.title}
             />
           ))}
         </motion.div>
-        <motion.div className="mb-14 flex flex-row space-x-8 sm:mb-20 sm:space-x-20">
+        <motion.div style={{ x: translateXReverse }} className="mb-14 flex flex-row space-x-8 sm:mb-20 sm:space-x-20">
           {secondRow.map((product) => (
             <ProductCard
               product={product}
-              translate={translateXReverse}
               key={product.title}
             />
           ))}
         </motion.div>
-        <motion.div className="flex flex-row-reverse space-x-reverse space-x-8 sm:space-x-20">
+        <motion.div style={{ x: translateX }} className="flex flex-row-reverse space-x-reverse space-x-8 sm:space-x-20">
           {thirdRow.map((product) => (
             <ProductCard
               product={product}
-              translate={translateX}
               key={product.title}
             />
           ))}
@@ -93,32 +86,23 @@ export function HeroParallax({
 
 function ProductCard({
   product,
-  translate,
-  priority = false,
 }: {
   product: ParallaxProduct;
-  translate: MotionValue<number>;
-  priority?: boolean;
 }) {
   return (
-    <motion.div
-      style={{ x: translate, willChange: "transform" }}
-      whileHover={{ y: -20 }}
-      key={product.title}
-      className="group/product relative h-52 w-44 shrink-0 sm:h-80 sm:w-104"
+    <div
+      className="group/product relative h-52 w-44 shrink-0 sm:h-80 sm:w-104 motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out motion-safe:hover:-translate-y-5"
     >
       <a
         href={product.link}
         target="_blank"
         rel="noreferrer"
-        className={cn("relative block h-full w-full")}
+        className="relative block h-full w-full"
       >
         <Image
           src={product.thumbnail}
           fill
           quality={70}
-          priority={priority}
-          loading={priority ? "eager" : "lazy"}
           sizes="(min-width: 640px) 26rem, 11rem"
           className="rounded-xl object-cover object-center shadow-[0_20px_50px_color-mix(in_oklab,var(--foreground)_14%,transparent)]"
           alt={product.title}
@@ -135,6 +119,6 @@ function ProductCard({
           </p>
         ) : null}
       </div>
-    </motion.div>
+    </div>
   );
 }

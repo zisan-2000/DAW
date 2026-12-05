@@ -17,7 +17,8 @@ export function Footer() {
     const handleScroll = () => {
       setShowBackToTop(window.scrollY > 400);
     };
-    window.addEventListener("scroll", handleScroll);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -59,7 +60,7 @@ export function Footer() {
           <div className="lg:col-span-2">
             <div className="flex items-center gap-3 mb-6">
               <Image
-                src="/images/logo.png"
+                src="/images/logo-mark.webp"
                 alt={AGENCY_CONFIG.shortName}
                 width={40}
                 height={40}

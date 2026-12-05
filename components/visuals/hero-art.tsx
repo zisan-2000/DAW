@@ -1,13 +1,9 @@
-'use client'
-
 import { useId } from 'react'
-import { motion, useReducedMotion } from 'framer-motion'
 import { cn } from '@/lib/utils'
 
 /** Dedicated hero artwork — full-bleed growth orbit, not a card */
 export function HeroArt({ className }: { className?: string }) {
   const uid = useId().replace(/:/g, '')
-  const reduced = useReducedMotion() ?? false
   const gA = `ha-${uid}`
   const gB = `hb-${uid}`
   const gC = `hc-${uid}`
@@ -121,25 +117,10 @@ export function HeroArt({ className }: { className?: string }) {
       </svg>
 
       {/* Slow orbit marker */}
-      {!reduced ? (
-        <motion.div
-          className="absolute top-[38%] right-[22%] size-[min(42vw,22rem)] rounded-full border border-accent/25"
-          animate={{ rotate: 360 }}
-          transition={{ duration: 70, repeat: Infinity, ease: 'linear' }}
-        >
-          <span className="absolute top-0 left-1/2 size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent" />
-        </motion.div>
-      ) : (
-        <div className="absolute top-[38%] right-[22%] size-[min(42vw,22rem)] rounded-full border border-accent/20" />
-      )}
-
-      {!reduced ? (
-        <motion.div
-          className="absolute right-[8%] bottom-[22%] size-24 rounded-full border border-accent/15"
-          animate={{ y: [0, -12, 0] }}
-          transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
-        />
-      ) : null}
+      <div className="home-hero-loop home-hero-orbit absolute top-[38%] right-[22%] size-[min(42vw,22rem)] rounded-full border border-accent/25 motion-reduce:border-accent/20">
+        <span className="absolute top-0 left-1/2 size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent motion-reduce:hidden" />
+      </div>
+      <div className="home-hero-loop home-hero-float absolute right-[8%] bottom-[22%] size-24 rounded-full border border-accent/15 motion-reduce:hidden" />
     </div>
   )
 }

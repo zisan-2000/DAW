@@ -1,0 +1,53 @@
+.home-marquee[data-in-view="false"] > div,
+.home-hero[data-in-view="false"] .home-hero-loop {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home-hero-content > * {
+    --hero-delay: 40ms;
+    animation: home-hero-reveal 550ms cubic-bezier(0.16, 1, 0.3, 1) var(--hero-delay) both;
+  }
+
+  .home-hero-content > :nth-child(2) { --hero-delay: 100ms; }
+  .home-hero-content > :nth-child(3) { --hero-delay: 160ms; }
+  .home-hero-content > :nth-child(4) { --hero-delay: 220ms; }
+  .home-hero-content > :nth-child(5) { --hero-delay: 280ms; }
+
+  .home-hero-explore {
+    animation: home-hero-fade 500ms ease-out 1s both;
+  }
+
+  .home-hero-arrow {
+    --hero-float-distance: 5px;
+    animation: home-hero-float 1.8s ease-in-out infinite;
+  }
+
+  .home-hero-orbit {
+    animation: home-hero-orbit 70s linear infinite;
+  }
+
+  .home-hero-float {
+    --hero-float-distance: -12px;
+    animation: home-hero-float 8s ease-in-out infinite;
+  }
+}
+
+@keyframes home-hero-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@keyframes home-hero-fade {
+  from { opacity: 0; }
+}
+
+@keyframes home-hero-orbit {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes home-hero-float {
+  50% { transform: translateY(var(--hero-float-distance)); }
+}

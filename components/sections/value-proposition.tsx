@@ -1,7 +1,8 @@
 'use client'
 
-import { useState } from 'react'
-import { motion, useReducedMotion } from 'framer-motion'
+import { usePrefersReducedMotion } from '@/hooks/use-prefers-reduced-motion'
+import { useRef, useState } from 'react'
+import { motion, useInView } from 'framer-motion'
 import {
   BarChart3,
   Check,
@@ -46,8 +47,11 @@ type Stage = (typeof stages)[number]
 
 export function ValuePropositionSection() {
   const t = useTranslations('homepage.valueProposition')
-  const reducedMotion = useReducedMotion() ?? false
+  const reducedMotion = usePrefersReducedMotion()
   const [activeStep, setActiveStep] = useState(0)
+  const workflowRef = useRef<HTMLDivElement>(null)
+  const workflowInView = useInView(workflowRef)
+  const animateWorkflow = workflowInView && !reducedMotion
 
   return (
     <Section
@@ -107,7 +111,7 @@ export function ValuePropositionSection() {
         </motion.div>
 
         {/* Desktop workflow */}
-        <div className="relative mx-auto hidden min-h-[850px] max-w-[1120px] lg:block">
+        <div ref={workflowRef} className="relative mx-auto hidden min-h-[850px] max-w-[1120px] lg:block">
           {/* Top cards */}
           <div className="relative z-20 grid grid-cols-2 gap-[230px]">
             <WorkflowCard
@@ -115,6 +119,7 @@ export function ValuePropositionSection() {
               title={t('stages.understand.label')}
               description={t('stages.understand.detail')}
               floatingText={t('stages.understand.floatingText')}
+              animateWorkflow={animateWorkflow}
               active={activeStep === 0}
               onActivate={() => setActiveStep(0)}
             />
@@ -124,6 +129,7 @@ export function ValuePropositionSection() {
               title={t('stages.strategy.label')}
               description={t('stages.strategy.detail')}
               floatingText={t('stages.strategy.floatingText')}
+              animateWorkflow={animateWorkflow}
               active={activeStep === 1}
               onActivate={() => setActiveStep(1)}
             />
@@ -455,10 +461,11 @@ export function ValuePropositionSection() {
                 opacity: 0,
               }}
               animate={
-                reducedMotion
+                !animateWorkflow
                   ? {
-                      pathLength: 1,
-                      opacity: 0.45,
+                      pathLength: reducedMotion ? 1 : 0.08,
+                      pathOffset: 0,
+                      opacity: reducedMotion ? 0.45 : 0,
                     }
                   : {
                       pathLength: [0.06, 0.25, 0.06],
@@ -467,8 +474,8 @@ export function ValuePropositionSection() {
                     }
               }
               transition={{
-                duration: 3,
-                repeat: Infinity,
+                duration: animateWorkflow ? 3 : 0,
+                repeat: animateWorkflow ? Infinity : 0,
                 ease: 'easeInOut',
                 repeatDelay: 0.4,
               }}
@@ -488,10 +495,11 @@ export function ValuePropositionSection() {
                 opacity: 0,
               }}
               animate={
-                reducedMotion
+                !animateWorkflow
                   ? {
-                      pathLength: 1,
-                      opacity: 0.45,
+                      pathLength: reducedMotion ? 1 : 0.08,
+                      pathOffset: 0,
+                      opacity: reducedMotion ? 0.45 : 0,
                     }
                   : {
                       pathLength: [0.06, 0.25, 0.06],
@@ -500,8 +508,8 @@ export function ValuePropositionSection() {
                     }
               }
               transition={{
-                duration: 3,
-                repeat: Infinity,
+                duration: animateWorkflow ? 3 : 0,
+                repeat: animateWorkflow ? Infinity : 0,
                 ease: 'easeInOut',
                 repeatDelay: 0.4,
               }}
@@ -521,10 +529,11 @@ export function ValuePropositionSection() {
                 opacity: 0,
               }}
               animate={
-                reducedMotion
+                !animateWorkflow
                   ? {
-                      pathLength: 1,
-                      opacity: 0.45,
+                      pathLength: reducedMotion ? 1 : 0.08,
+                      pathOffset: 0,
+                      opacity: reducedMotion ? 0.45 : 0,
                     }
                   : {
                       pathLength: [0.06, 0.25, 0.06],
@@ -533,8 +542,8 @@ export function ValuePropositionSection() {
                     }
               }
               transition={{
-                duration: 3,
-                repeat: Infinity,
+                duration: animateWorkflow ? 3 : 0,
+                repeat: animateWorkflow ? Infinity : 0,
                 ease: 'easeInOut',
                 repeatDelay: 0.4,
               }}
@@ -558,7 +567,7 @@ export function ValuePropositionSection() {
             }}
             className="absolute left-1/2 top-[405px] z-30 -translate-x-1/2 -translate-y-1/2"
           >
-            <CenterHub />
+            <CenterHub animateWorkflow={animateWorkflow} />
           </motion.div>
 
           {/* Step 3 */}
@@ -568,6 +577,7 @@ export function ValuePropositionSection() {
               title={t('stages.execution.label')}
               description={t('stages.execution.detail')}
               floatingText={t('stages.execution.floatingText')}
+              animateWorkflow={animateWorkflow}
               active={activeStep === 2}
               onActivate={() => setActiveStep(2)}
             />
@@ -614,6 +624,7 @@ export function ValuePropositionSection() {
                 title={t(`stages.${stage.id}.label`)}
                 description={t(`stages.${stage.id}.detail`)}
                 floatingText={t(`stages.${stage.id}.floatingText`)}
+                animateWorkflow={animateWorkflow}
                 active={activeStep === index}
                 onActivate={() => setActiveStep(index)}
                 compact
@@ -627,6 +638,7 @@ export function ValuePropositionSection() {
 }
 
 type WorkflowCardProps = {
+  animateWorkflow: boolean
   stage: Stage
   title: string
   description: string
@@ -638,6 +650,7 @@ type WorkflowCardProps = {
 
 function WorkflowCard({
   stage,
+  animateWorkflow,
   title,
   description,
   floatingText,
@@ -645,7 +658,7 @@ function WorkflowCard({
   compact = false,
   onActivate,
 }: WorkflowCardProps) {
-  const reducedMotion = useReducedMotion() ?? false
+  const reducedMotion = usePrefersReducedMotion()
 
   const Icon = stage.icon
   const FloatingIcon = stage.floatingIcon
@@ -663,7 +676,8 @@ function WorkflowCard({
             }
       }
       className={cn(
-        'workflow-gradient-border animate-border group relative w-full rounded-[26px] border border-transparent p-px outline-none',
+        animateWorkflow && 'animate-border',
+        'workflow-gradient-border group relative w-full rounded-[26px] border border-transparent p-px outline-none',
         'transition-[transform,filter] duration-500',
         active
           ? 'drop-shadow-[0_24px_44px_color-mix(in_oklab,var(--accent)_14%,transparent)]'
@@ -737,15 +751,15 @@ function WorkflowCard({
 
               <motion.div
                 animate={
-                  active && !reducedMotion
+                  active && animateWorkflow
                     ? {
                         y: [0, -4, 0],
                       }
-                    : undefined
+                    : { y: 0 }
                 }
                 transition={{
-                  duration: 2.2,
-                  repeat: Infinity,
+                  duration: animateWorkflow ? 2.2 : 0,
+                  repeat: active && animateWorkflow ? Infinity : 0,
                   ease: 'easeInOut',
                 }}
                 className="relative z-10 flex w-full max-w-[270px] items-center gap-3 rounded-xl border border-accent/20 bg-gradient-to-r from-surface-ink to-[color-mix(in_oklab,var(--surface-ink)_78%,var(--accent))] px-3 py-3 shadow-[0_16px_28px_color-mix(in_oklab,var(--surface-ink)_20%,transparent)]"
@@ -780,25 +794,23 @@ function WorkflowCard({
   )
 }
 
-function CenterHub() {
-  const reducedMotion = useReducedMotion() ?? false
-
+function CenterHub({ animateWorkflow }: { animateWorkflow: boolean }) {
   return (
     <div className="relative flex size-[154px] items-center justify-center">
       {/* Expanding center light */}
       <motion.span
         aria-hidden
         animate={
-          reducedMotion
-            ? undefined
+          !animateWorkflow
+            ? { opacity: 0 }
             : {
                 scale: [0.65, 1.35, 1.7],
                 opacity: [0.42, 0.16, 0],
               }
         }
         transition={{
-          duration: 3,
-          repeat: Infinity,
+          duration: animateWorkflow ? 3 : 0,
+          repeat: animateWorkflow ? Infinity : 0,
           ease: 'easeOut',
           repeatDelay: 0.4,
         }}
@@ -808,16 +820,16 @@ function CenterHub() {
       <motion.span
         aria-hidden
         animate={
-          reducedMotion
-            ? undefined
+          !animateWorkflow
+            ? { opacity: 0 }
             : {
                 scale: [0.8, 1.18, 1.4],
                 opacity: [0.3, 0.1, 0],
               }
         }
         transition={{
-          duration: 3,
-          repeat: Infinity,
+          duration: animateWorkflow ? 3 : 0,
+          repeat: animateWorkflow ? Infinity : 0,
           ease: 'easeOut',
           repeatDelay: 0.4,
           delay: 0.2,
@@ -827,15 +839,15 @@ function CenterHub() {
 
       <motion.div
         animate={
-          reducedMotion
-            ? undefined
+          !animateWorkflow
+            ? { rotate: 0 }
             : {
                 rotate: 360,
               }
         }
         transition={{
-          duration: 20,
-          repeat: Infinity,
+          duration: animateWorkflow ? 20 : 0,
+          repeat: animateWorkflow ? Infinity : 0,
           ease: 'linear',
         }}
         className="absolute inset-0 rounded-full border border-accent/20 bg-card/95 shadow-[0_22px_60px_color-mix(in_oklab,var(--foreground)_12%,transparent)]"
@@ -849,16 +861,16 @@ function CenterHub() {
 
       <motion.div
         animate={
-          reducedMotion
-            ? undefined
+          !animateWorkflow
+            ? { scale: 1, rotate: 0 }
             : {
                 scale: [1, 1.08, 1],
                 rotate: [0, 5, 0],
               }
         }
         transition={{
-          duration: 2.4,
-          repeat: Infinity,
+          duration: animateWorkflow ? 2.4 : 0,
+          repeat: animateWorkflow ? Infinity : 0,
           ease: 'easeInOut',
         }}
         className="relative z-10 flex size-11 items-center justify-center rounded-full border border-accent/30 bg-card text-accent-text shadow-[0_10px_24px_color-mix(in_oklab,var(--accent)_18%,transparent)]"

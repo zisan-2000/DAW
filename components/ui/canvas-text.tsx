@@ -41,8 +41,6 @@ export function CanvasText({
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const textRef = useRef<HTMLSpanElement>(null);
   const bgRef = useRef<HTMLSpanElement>(null);
-  const animationRef = useRef<number>(0);
-  const startTimeRef = useRef<number>(0);
   const [bgColor, setBgColor] = useState("");
   const [resolvedColors, setResolvedColors] = useState<string[]>([]);
   const [dimensions, setDimensions] = useState({ width: 0, height: 0 });
@@ -108,10 +106,10 @@ export function CanvasText({
     if (!ctx) return;
 
     const { width, height } = dimensions;
-    const dpr = window.devicePixelRatio || 1;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-    canvas.width = width * dpr;
-    canvas.height = height * dpr;
+    canvas.width = Math.ceil(width * dpr);
+    canvas.height = Math.ceil(height * dpr);
 
     ctx.font = font;
     const metrics = ctx.measureText(text);
@@ -120,11 +118,10 @@ export function CanvasText({
     const baselineY = (height + ascent - descent) / 2;
 
     const numLines = Math.floor(height / lineGap) + 10;
-    startTimeRef.current = performance.now();
-
-    const animate = (currentTime: number) => {
-      const elapsed = (currentTime - startTimeRef.current) / 1000;
-      const phase = (elapsed / animationDuration) * Math.PI * 2;
+    const draw = (elapsed: number) => {
+      const phase = (elapsed / (animationDuration * 1000)) * Math.PI * 2;
+      const curve1 = Math.sin(phase) * curveIntensity;
+      const curve2 = Math.sin(phase + 0.5) * curveIntensity * 0.6;
 
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, width, height);
@@ -144,9 +141,6 @@ export function CanvasText({
       for (let i = 0; i < numLines; i++) {
         const y = i * lineGap;
 
-        const curve1 = Math.sin(phase) * curveIntensity;
-        const curve2 = Math.sin(phase + 0.5) * curveIntensity * 0.6;
-
         const colorIndex = i % resolvedColors.length;
         ctx.strokeStyle = resolvedColors[colorIndex];
         ctx.lineWidth = lineWidth;
@@ -163,14 +157,48 @@ export function CanvasText({
         );
         ctx.stroke();
       }
-
-      animationRef.current = requestAnimationFrame(animate);
     };
 
-    animationRef.current = requestAnimationFrame(animate);
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+    let inView = false;
+    let frame: number | null = null;
+    let lastPaint: number | null = null;
+    let elapsed = 0;
+
+    const animate = (now: number) => {
+      if (lastPaint === null || now - lastPaint >= 32) {
+        if (lastPaint !== null) elapsed += now - lastPaint;
+        draw(elapsed);
+        lastPaint = now;
+      }
+      frame = requestAnimationFrame(animate);
+    };
+    const updateAnimation = () => {
+      const shouldAnimate = inView && !document.hidden && !reducedMotion.matches;
+
+      if (shouldAnimate && frame === null) {
+        frame = requestAnimationFrame(animate);
+      } else if (!shouldAnimate && frame !== null) {
+        cancelAnimationFrame(frame);
+        frame = null;
+        lastPaint = null;
+      }
+    };
+
+    draw(0);
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      updateAnimation();
+    });
+    observer.observe(canvas);
+    document.addEventListener("visibilitychange", updateAnimation);
+    reducedMotion.addEventListener("change", updateAnimation);
 
     return () => {
-      cancelAnimationFrame(animationRef.current);
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", updateAnimation);
+      reducedMotion.removeEventListener("change", updateAnimation);
+      if (frame !== null) cancelAnimationFrame(frame);
     };
   }, [
     text,

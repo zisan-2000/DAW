@@ -1,6 +1,6 @@
 "use client";
 
-import { useReducedMotion } from "framer-motion";
+import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
 import { useTranslations } from "next-intl";
 import { HOMEPAGE } from "@/lib/content";
 import { CanvasText } from "@/components/ui/canvas-text";
@@ -9,6 +9,7 @@ import { Marquee } from "@/components/ui/marquee";
 import { Section } from "@/components/ui/section";
 import { cn } from "@/lib/utils";
 
+const HEADING_COLORS = ["var(--accent)", "var(--foreground)"];
 const AVATAR_COLORS = ["bg-action", "bg-action-hover", "bg-surface-ink"];
 
 function LogoMark({
@@ -59,7 +60,7 @@ function LogoMark({
 
 export function LogoMarqueeSection() {
   const t = useTranslations("homepage.logoMarquee");
-  const reduced = useReducedMotion() ?? false;
+  const reduced = usePrefersReducedMotion();
   const logos = HOMEPAGE.logoMarquee.logos;
   const firstRow = logos.slice(0, Math.ceil(logos.length / 2));
   const secondRow = logos.slice(Math.ceil(logos.length / 2));
@@ -83,7 +84,7 @@ export function LogoMarqueeSection() {
               text={t("headingHighlight")}
               className="text-4xl font-semibold sm:text-3xl md:text-4xl"
               backgroundClassName="bg-accent"
-              colors={["var(--accent)", "var(--foreground)"]}
+              colors={HEADING_COLORS}
               lineGap={4}
               animationDuration={12}
             />

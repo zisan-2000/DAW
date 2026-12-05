@@ -71,7 +71,7 @@ export function BlogPreviewSection({ posts }: { posts: BlogPreview[] }) {
             <motion.article variants={fadeUp} className="group h-full">
               <Link
                 href={`/blog/${encodeURIComponent(primary.slug)}`}
-                className="flex h-full flex-col overflow-hidden rounded-[2rem] border border-border/80 bg-background shadow-[0_30px_90px_-55px_color-mix(in_oklab,var(--accent)_45%,transparent)] transition duration-300 hover:-translate-y-1 hover:border-accent/35 transform-gpu [perspective:1200px] will-change-transform transition-[transform,box-shadow] duration-500 hover:[transform:translateY(-6px)_rotateX(6deg)_rotateY(-8deg)]"
+                className="flex h-full flex-col overflow-hidden rounded-[2rem] border border-border/80 bg-background shadow-[0_30px_90px_-55px_color-mix(in_oklab,var(--accent)_45%,transparent)] transition duration-300 hover:-translate-y-1 hover:border-accent/35 [perspective:1200px] transition-[transform,box-shadow] duration-500 hover:[transform:translateY(-6px)_rotateX(6deg)_rotateY(-8deg)]"
               >
                 <div className="relative min-h-72 overflow-hidden border-b border-border/70 bg-surface-ink">
                   <div className="absolute inset-0 bg-[radial-gradient(ellipse_90%_80%_at_15%_20%,color-mix(in_oklab,var(--accent)_36%,transparent),transparent_58%),linear-gradient(130deg,color-mix(in_oklab,var(--accent)_12%,transparent),transparent_55%)]" />
@@ -111,7 +111,7 @@ export function BlogPreviewSection({ posts }: { posts: BlogPreview[] }) {
           <motion.ul className="grid gap-5" variants={staggerContainer}>
             {secondary.map((post) => (
               <motion.li key={post.slug} variants={fadeUp}>
-                <article className="group h-full overflow-hidden rounded-[1.75rem] border border-border/80 bg-background/95 transition duration-300 hover:-translate-y-1 hover:border-accent/35 hover:shadow-[0_25px_70px_-48px_color-mix(in_oklab,var(--accent)_40%,transparent)] transform-gpu [perspective:1200px] will-change-transform transition-[transform,box-shadow] duration-500 hover:[transform:translateY(-6px)_rotateX(6deg)_rotateY(-8deg)]">
+                <article className="group h-full overflow-hidden rounded-[1.75rem] border border-border/80 bg-background/95 transition duration-300 hover:-translate-y-1 hover:border-accent/35 hover:shadow-[0_25px_70px_-48px_color-mix(in_oklab,var(--accent)_40%,transparent)] [perspective:1200px] transition-[transform,box-shadow] duration-500 hover:[transform:translateY(-6px)_rotateX(6deg)_rotateY(-8deg)]">
                   <Link href={`/blog/${encodeURIComponent(post.slug)}`} className="flex h-full flex-col">
                     <div className="relative h-44 overflow-hidden border-b border-border/70 bg-[linear-gradient(140deg,color-mix(in_oklab,var(--accent)_14%,var(--background)),var(--background))]">
                       <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_90%_15%,color-mix(in_oklab,var(--accent)_18%,transparent),transparent_60%)]" />

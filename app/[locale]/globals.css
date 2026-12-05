@@ -428,6 +428,12 @@
     transform: translateX(calc(-100% - var(--gap)));
   }
 }
+
+@keyframes liquid-drift {
+  to {
+    transform: translateX(12%) scale(1.1);
+  }
+}
 @keyframes marquee-vertical {
   from {
     transform: translateY(0);

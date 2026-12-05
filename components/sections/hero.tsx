@@ -1,7 +1,8 @@
 'use client'
 
 import { Link } from '@/i18n/navigation'
-import { motion, useReducedMotion } from 'framer-motion'
+import { useInView } from 'framer-motion'
+import { useRef } from 'react'
 import { ArrowRight, ArrowDown } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import { AGENCY_CONFIG, HOMEPAGE } from '@/lib/content'
@@ -9,19 +10,21 @@ import { Button } from '@/components/ui/button'
 import { Container } from '@/components/ui/container'
 import { Section } from '@/components/ui/section'
 import { HeroArt } from '@/components/visuals/hero-art'
-import { fadeUp, staggerContainer } from '@/lib/motion'
 
 export function HeroSection() {
-  const reduced = useReducedMotion() ?? false
+  const sectionRef = useRef<HTMLElement>(null)
+  const inView = useInView(sectionRef)
   const t = useTranslations('homepage.hero')
   const { hero } = HOMEPAGE
 
   return (
     <Section
+      ref={sectionRef}
+      data-in-view={inView}
       tone="light"
       padding="none"
       bleed
-      className="relative isolate min-h-[min(92vh,920px)]"
+      className="home-hero relative isolate min-h-[min(92vh,920px)]"
       aria-labelledby="hero-heading"
     >
       {/* Full-bleed luminous plane */}
@@ -55,46 +58,36 @@ export function HeroSection() {
       </div>
 
       <Container className="relative z-10 flex min-h-[min(92vh,920px)] flex-col justify-center pt-20 pb-36 md:pt-24 md:pb-40">
-        <motion.div
-          className="max-w-2xl lg:max-w-3xl"
-          variants={staggerContainer}
-          initial="hidden"
-          animate="visible"
-        >
+        <div className="home-hero-content max-w-2xl lg:max-w-3xl">
           {/* Brand as hero-level signal */}
-          <motion.p
-            variants={fadeUp}
+          <p
             className="font-display text-[clamp(1.65rem,1rem+2.2vw,2.75rem)] font-bold tracking-[-0.03em] text-accent-text"
           >
             {AGENCY_CONFIG.shortName}
-          </motion.p>
+          </p>
 
-          <motion.p
-            variants={fadeUp}
+          <p
             className="mt-3 text-sm font-medium tracking-[0.14em] text-muted-foreground uppercase"
           >
             {t('growthPartner')}
-          </motion.p>
+          </p>
 
-          <motion.h1
+          <h1
             id="hero-heading"
-            variants={fadeUp}
             className="font-display mt-7 max-w-[18ch] text-[clamp(2.15rem,1.05rem+3.4vw,3.85rem)] leading-[1.2] font-bold tracking-[-0.035em] text-foreground"
           >
             {t('headlineBefore')}{' '}
             <span className="text-accent-text">{t('headlineAccent')}</span>{' '}
             {t('headlineAfter')}
-          </motion.h1>
+          </h1>
 
-          <motion.p
-            variants={fadeUp}
+          <p
             className="mt-7 max-w-xl text-pretty text-base leading-[1.75] text-muted-foreground sm:text-lg"
           >
             {t('supporting')}
-          </motion.p>
+          </p>
 
-          <motion.div
-            variants={fadeUp}
+          <div
             className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center"
           >
             <Link href={hero.primaryCta.href} className="inline-flex w-full sm:w-auto">
@@ -118,34 +111,21 @@ export function HeroSection() {
                 {t('secondaryCta')}
               </Button>
             </Link>
-          </motion.div>
-        </motion.div>
+          </div>
+        </div>
 
-        <motion.a
+        <a
           href="#trusted-by"
-          className="absolute bottom-16 left-4 flex items-center gap-3 text-muted-foreground transition-colors hover:text-accent-text sm:bottom-20 sm:left-6 lg:left-8"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1, duration: 0.5 }}
+          className="home-hero-explore absolute bottom-16 left-4 flex items-center gap-3 text-muted-foreground transition-colors hover:text-accent-text sm:bottom-20 sm:left-6 lg:left-8"
           aria-label="Scroll to trusted by section"
         >
-          {!reduced ? (
-            <motion.span
-              animate={{ y: [0, 5, 0] }}
-              transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
-              className="flex size-10 items-center justify-center rounded-full border border-border bg-background/80"
-            >
-              <ArrowDown className="size-3.5" />
-            </motion.span>
-          ) : (
-            <span className="flex size-10 items-center justify-center rounded-full border border-border bg-background/80">
-              <ArrowDown className="size-3.5" />
-            </span>
-          )}
+          <span className="home-hero-loop home-hero-arrow flex size-10 items-center justify-center rounded-full border border-border bg-background/80">
+            <ArrowDown className="size-3.5" />
+          </span>
           <span className="text-[11px] tracking-[0.18em] uppercase">
             Explore
           </span>
-        </motion.a>
+        </a>
       </Container>
     </Section>
   )

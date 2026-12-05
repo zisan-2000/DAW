@@ -2,7 +2,6 @@
 
 import { useRef } from 'react'
 import Image from 'next/image'
-import { ReactLenis } from 'lenis/react'
 import {
   motion,
   useScroll,
@@ -98,156 +97,155 @@ export function FeaturedCaseStudiesSection() {
   })
 
   return (
-    <ReactLenis root>
-      <Section
-        tone="muted"
-        padding="none"
-        aria-labelledby="case-studies-heading"
-        className="relative isolate overflow-visible bg-background"
+    <Section
+      id="case-studies"
+      tone="muted"
+      padding="none"
+      aria-labelledby="case-studies-heading"
+      className="relative isolate scroll-mt-20 overflow-visible bg-background"
+    >
+      {/* Background */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
       >
-        {/* Background */}
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
-        >
-          <div className="absolute -right-44 top-24 size-[480px] rounded-full bg-accent/[0.07] blur-[140px]" />
+        <div className="absolute -right-44 top-24 size-[480px] rounded-full bg-accent/[0.07] blur-[140px]" />
 
-          <div className="absolute -left-44 bottom-40 size-[420px] rounded-full bg-surface-ink/[0.04] blur-[130px]" />
+        <div className="absolute -left-44 bottom-40 size-[420px] rounded-full bg-surface-ink/[0.04] blur-[130px]" />
 
-          <div className="absolute inset-0 bg-[linear-gradient(to_right,color-mix(in_oklab,var(--foreground)_3%,transparent)_1px,transparent_1px),linear-gradient(to_bottom,color-mix(in_oklab,var(--foreground)_3%,transparent)_1px,transparent_1px)] bg-[size:72px_72px] [mask-image:linear-gradient(to_bottom,var(--color-espresso),transparent_96%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,color-mix(in_oklab,var(--foreground)_3%,transparent)_1px,transparent_1px),linear-gradient(to_bottom,color-mix(in_oklab,var(--foreground)_3%,transparent)_1px,transparent_1px)] bg-[size:72px_72px] [mask-image:linear-gradient(to_bottom,var(--color-espresso),transparent_96%)]" />
+      </div>
+
+      <Container>
+        {/* Heading */}
+        <div className="mx-auto max-w-3xl px-4 pb-12 pt-20 text-center sm:pb-16 sm:pt-24 lg:pb-20 lg:pt-28">
+          <motion.div
+            initial={{
+              opacity: 0,
+              y: 14,
+            }}
+            whileInView={{
+              opacity: 1,
+              y: 0,
+            }}
+            viewport={{
+              once: true,
+              amount: 0.5,
+            }}
+            className="mx-auto mb-5 flex w-fit items-center gap-2 rounded-full border border-accent/20 bg-accent/[0.07] px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-accent-text"
+          >
+            <Sparkles className="size-3.5" />
+            {t('eyebrow')}
+          </motion.div>
+
+          <motion.h2
+            id="case-studies-heading"
+            initial={{
+              opacity: 0,
+              y: 16,
+            }}
+            whileInView={{
+              opacity: 1,
+              y: 0,
+            }}
+            viewport={{
+              once: true,
+              amount: 0.5,
+            }}
+            transition={{
+              delay: 0.08,
+            }}
+            className="font-display text-4xl font-semibold tracking-[-0.045em] text-foreground sm:text-5xl lg:text-6xl"
+          >
+            {t('title')}
+          </motion.h2>
+
+          <motion.p
+            initial={{
+              opacity: 0,
+              y: 16,
+            }}
+            whileInView={{
+              opacity: 1,
+              y: 0,
+            }}
+            viewport={{
+              once: true,
+              amount: 0.5,
+            }}
+            transition={{
+              delay: 0.14,
+            }}
+            className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-muted-foreground sm:text-base"
+          >
+            {t('description')}
+          </motion.p>
         </div>
 
-        <Container>
-          {/* Heading */}
-          <div className="mx-auto max-w-3xl px-4 pb-12 pt-20 text-center sm:pb-16 sm:pt-24 lg:pb-20 lg:pt-28">
-            <motion.div
-              initial={{
-                opacity: 0,
-                y: 14,
-              }}
-              whileInView={{
-                opacity: 1,
-                y: 0,
-              }}
-              viewport={{
-                once: true,
-                amount: 0.5,
-              }}
-              className="mx-auto mb-5 flex w-fit items-center gap-2 rounded-full border border-accent/20 bg-accent/[0.07] px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-accent-text"
-            >
-              <Sparkles className="size-3.5" />
-              {t('eyebrow')}
-            </motion.div>
+        {/* Desktop stacking cards */}
+        <div
+          ref={containerRef}
+          className="relative hidden lg:block"
+        >
+          {caseStudies.map((caseStudy, index) => {
+            const targetScale =
+              1 - (caseStudies.length - index) * 0.045
 
-            <motion.h2
-              id="case-studies-heading"
-              initial={{
-                opacity: 0,
-                y: 16,
-              }}
-              whileInView={{
-                opacity: 1,
-                y: 0,
-              }}
-              viewport={{
-                once: true,
-                amount: 0.5,
-              }}
-              transition={{
-                delay: 0.08,
-              }}
-              className="font-display text-4xl font-semibold tracking-[-0.045em] text-foreground sm:text-5xl lg:text-6xl"
-            >
-              {t('title')}
-            </motion.h2>
+            const rangeStart =
+              index / Math.max(caseStudies.length, 1)
 
-            <motion.p
-              initial={{
-                opacity: 0,
-                y: 16,
-              }}
-              whileInView={{
-                opacity: 1,
-                y: 0,
-              }}
-              viewport={{
-                once: true,
-                amount: 0.5,
-              }}
-              transition={{
-                delay: 0.14,
-              }}
-              className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-muted-foreground sm:text-base"
-            >
-              {t('description')}
-            </motion.p>
-          </div>
-
-          {/* Desktop stacking cards */}
-          <div
-            ref={containerRef}
-            className="relative hidden lg:block"
-          >
-            {caseStudies.map((caseStudy, index) => {
-              const targetScale =
-                1 - (caseStudies.length - index) * 0.045
-
-              const rangeStart =
-                index / Math.max(caseStudies.length, 1)
-
-              return (
-                <StackingCaseStudyCard
-                  key={caseStudy.id}
-                  index={index}
-                  progress={scrollYProgress}
-                  range={[rangeStart, 1]}
-                  targetScale={targetScale}
-                >
-                  <CaseStudyCard
-                    caseStudy={caseStudy}
-                    index={index}
-                    translations={getTranslations(caseStudy)}
-                  />
-                </StackingCaseStudyCard>
-              )
-            })}
-          </div>
-
-          {/* Mobile and tablet */}
-          <div className="grid gap-6 pb-16 lg:hidden">
-            {caseStudies.map((caseStudy, index) => (
-              <motion.article
+            return (
+              <StackingCaseStudyCard
                 key={caseStudy.id}
-                initial={{
-                  opacity: 0,
-                  y: 20,
-                }}
-                whileInView={{
-                  opacity: 1,
-                  y: 0,
-                }}
-                viewport={{
-                  once: true,
-                  amount: 0.15,
-                }}
-                transition={{
-                  duration: 0.45,
-                  delay: index * 0.06,
-                }}
-                className="overflow-hidden rounded-[28px] border border-border/80 bg-card shadow-[0_24px_65px_color-mix(in_oklab,var(--foreground)_8%,transparent)]"
+                index={index}
+                progress={scrollYProgress}
+                range={[rangeStart, 1]}
+                targetScale={targetScale}
               >
                 <CaseStudyCard
                   caseStudy={caseStudy}
                   index={index}
                   translations={getTranslations(caseStudy)}
-                  mobile
                 />
-              </motion.article>
-            ))}
-          </div>
-        </Container>
-      </Section>
-    </ReactLenis>
+              </StackingCaseStudyCard>
+            )
+          })}
+        </div>
+
+        {/* Mobile and tablet */}
+        <div className="grid gap-6 pb-16 lg:hidden">
+          {caseStudies.map((caseStudy, index) => (
+            <motion.article
+              key={caseStudy.id}
+              initial={{
+                opacity: 0,
+                y: 20,
+              }}
+              whileInView={{
+                opacity: 1,
+                y: 0,
+              }}
+              viewport={{
+                once: true,
+                amount: 0.15,
+              }}
+              transition={{
+                duration: 0.45,
+                delay: index * 0.06,
+              }}
+              className="overflow-hidden rounded-[28px] border border-border/80 bg-card shadow-[0_24px_65px_color-mix(in_oklab,var(--foreground)_8%,transparent)]"
+            >
+              <CaseStudyCard
+                caseStudy={caseStudy}
+                index={index}
+                translations={getTranslations(caseStudy)}
+                mobile
+              />
+            </motion.article>
+          ))}
+        </div>
+      </Container>
+    </Section>
   )
 }
 
@@ -351,7 +349,6 @@ function CaseStudyCard({
               : '(max-width: 1280px) 45vw, 520px'
           }
           className="object-cover transition-transform duration-700 hover:scale-[1.035]"
-          priority={index === 0}
         />
 
         <div className="absolute inset-0 bg-gradient-to-t from-surface-ink via-surface-ink/20 to-transparent" />

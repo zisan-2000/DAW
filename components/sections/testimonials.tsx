@@ -1,7 +1,8 @@
 'use client'
 
+import { usePrefersReducedMotion } from '@/hooks/use-prefers-reduced-motion'
 import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent, type TouchEvent } from 'react'
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { AnimatePresence, motion } from 'framer-motion'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import { TESTIMONIALS } from '@/lib/content'
@@ -14,7 +15,7 @@ import { cn } from '@/lib/utils'
 export function TestimonialsSection() {
   const t = useTranslations('homepage.testimonialsSection')
   const tItem = useTranslations('homepage.testimonials')
-  const reduced = useReducedMotion() ?? false
+  const reduced = usePrefersReducedMotion()
   const labelId = useId()
   const [index, setIndex] = useState(0)
   const touchStartX = useRef<number | null>(null)

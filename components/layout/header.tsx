@@ -521,7 +521,7 @@ export function Header() {
         >
           <div className="relative">
             <Image
-              src="/images/logo.png"
+              src="/images/logo-mark.webp"
               alt={AGENCY_CONFIG.shortName}
               width={44}
               height={44}

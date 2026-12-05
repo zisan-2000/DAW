@@ -1,7 +1,8 @@
 'use client'
 
+import { usePrefersReducedMotion } from '@/hooks/use-prefers-reduced-motion'
 import { useEffect, useRef, useState } from 'react'
-import { motion, useReducedMotion } from 'framer-motion'
+import { motion } from 'framer-motion'
 import {
   Compass,
   LineChart,
@@ -32,7 +33,7 @@ const ICON_MAP: Record<string, LucideIcon> = {
 export function ProcessSection() {
   const t = useTranslations('homepage.processSection')
   const tStep = useTranslations('homepage.processSteps')
-  const reduced = useReducedMotion() ?? false
+  const reduced = usePrefersReducedMotion()
   const [activeStep, setActiveStep] = useState(1)
   const itemRefs = useRef<(HTMLLIElement | null)[]>([])
 

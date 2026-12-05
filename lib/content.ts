@@ -39,7 +39,7 @@ export const HOMEPAGE = {
     },
     secondaryCta: {
       label: "View Our Work",
-      href: "/case-studies",
+      href: "#case-studies",
     },
     trustLine:
       "Serving Bangladesh, UK, US, Canada, Australia, UAE and international clients. Project count editable in configuration.",
@@ -664,11 +664,5 @@ export const WHY_CHOOSE_US = [
     description:
       "Architecture choices favour maintainability so systems can grow with demand.",
     icon: "Layers",
-  },
-  {
-    title: "Long-term optimisation",
-    description:
-      "Launch is a starting line—continuous improvement compounds results over time.",
-    icon: "RefreshCw",
   },
 ];

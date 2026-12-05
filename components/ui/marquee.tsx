@@ -1,3 +1,7 @@
+'use client'
+
+import { useInView } from 'framer-motion'
+import { useRef } from 'react'
 import { cn } from '@/lib/utils'
 
 interface MarqueeProps {
@@ -19,11 +23,16 @@ export function Marquee({
   repeat = 4,
   ...props
 }: MarqueeProps) {
+  const ref = useRef<HTMLDivElement>(null)
+  const isVisible = useInView(ref)
+
   return (
     <div
       {...props}
+      ref={ref}
+      data-in-view={isVisible}
       className={cn(
-        'group flex overflow-hidden p-2 [--duration:40s] [--gap:1rem] gap-(--gap)',
+        'home-marquee group flex overflow-hidden p-2 [--duration:40s] [--gap:1rem] gap-(--gap)',
         {
           'flex-row': !vertical,
           'flex-col': vertical,
@@ -36,6 +45,7 @@ export function Marquee({
         .map((_, i) => (
           <div
             key={i}
+            aria-hidden={i > 0 || undefined}
             className={cn('flex shrink-0 justify-around gap-(--gap)', {
               'animate-marquee flex-row': !vertical && !reverse,
               'animate-marquee-vertical flex-col': vertical && !reverse,

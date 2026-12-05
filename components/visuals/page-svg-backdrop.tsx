@@ -1,5 +1,3 @@
-'use client'
-
 import { SvgSignalField } from '@/components/visuals/svg-signal-field'
 
 /** Subtle site-wide SVG atmosphere behind page content. */
