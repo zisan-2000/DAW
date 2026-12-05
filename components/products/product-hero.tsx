@@ -88,17 +88,17 @@ export function ProductHero({
                 isCentered && 'justify-center',
               )}
             >
-              <span className="rounded-full border border-accent/30 bg-accent/10 px-3 py-1 text-[11px] font-semibold tracking-[0.14em] text-accent uppercase">
+              <span className="rounded-full border border-accent/30 bg-accent/10 px-3 py-1 text-[11px] font-semibold tracking-[0.14em] text-accent-text uppercase">
                 {motifLabel}
               </span>
-              <span className="text-xs tracking-wide text-surface-ink-foreground/40 uppercase">
+              <span className="text-xs tracking-wide text-surface-ink-foreground/75 uppercase">
                 {signalWord}
               </span>
             </div>
 
             <p
               className={cn(
-                'mb-4 text-xs font-semibold tracking-[0.18em] text-accent uppercase',
+                'mb-4 text-xs font-semibold tracking-[0.18em] text-accent-text uppercase',
                 isCentered && 'mx-auto',
               )}
             >
@@ -117,7 +117,7 @@ export function ProductHero({
               {titleAccent ? (
                 <>
                   {' '}
-                  <span className="text-accent">{titleAccent}</span>
+                  <span className="text-accent-text">{titleAccent}</span>
                 </>
               ) : null}
             </h1>
@@ -133,7 +133,7 @@ export function ProductHero({
 
             <p
               className={cn(
-                'mt-4 text-[11px] tracking-[0.16em] text-surface-ink-foreground/35 uppercase',
+                'mt-4 text-[11px] tracking-[0.16em] text-surface-ink-foreground/75 uppercase',
                 isCentered && 'mx-auto',
               )}
             >
@@ -148,7 +148,7 @@ export function ProductHero({
               )}
             >
               <Link href={primaryCta.href} className="inline-flex w-full sm:w-auto">
-                <Button className="h-12 w-full rounded-xl bg-accent px-6 font-semibold text-accent-foreground shadow-[0_12px_40px_-12px_color-mix(in_oklab,var(--accent)_55%,transparent)] hover:bg-accent/90 sm:w-auto">
+                <Button className="h-12 w-full rounded-xl bg-action px-6 font-semibold text-action-foreground shadow-[0_12px_40px_-12px_color-mix(in_oklab,var(--accent)_55%,transparent)] hover:bg-action-hover sm:w-auto">
                   {primaryCta.label}
                   <ArrowRight className="size-4" />
                 </Button>
@@ -157,7 +157,7 @@ export function ProductHero({
                 <Link href={secondaryCta.href} className="inline-flex w-full sm:w-auto">
                   <Button
                     variant="outline"
-                    className="h-12 w-full rounded-xl border-white/15 bg-white/3 px-6 text-surface-ink-foreground hover:border-accent/40 hover:bg-white/6 hover:text-surface-ink-foreground sm:w-auto"
+                    className="h-12 w-full rounded-xl border-brand-off-white/15 bg-brand-off-white/3 px-6 text-surface-ink-foreground hover:border-accent/40 hover:bg-brand-off-white/6 hover:text-surface-ink-foreground sm:w-auto"
                   >
                     {secondaryCta.label}
                   </Button>

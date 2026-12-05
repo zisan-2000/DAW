@@ -24,6 +24,9 @@
   },
   "nav": {
     "signIn": "Iniciar sesión",
+    "accountMenu": "Menú de cuenta",
+    "dashboard": "Panel de control",
+    "signOut": "Cerrar sesión",
     "home": "Inicio",
     "services": "Servicios",
     "industries": "Industrias",

@@ -77,15 +77,15 @@ export function BlogPreviewSection({ posts }: { posts: BlogPreview[] }) {
                   <div className="absolute inset-0 bg-[radial-gradient(ellipse_90%_80%_at_15%_20%,color-mix(in_oklab,var(--accent)_36%,transparent),transparent_58%),linear-gradient(130deg,color-mix(in_oklab,var(--accent)_12%,transparent),transparent_55%)]" />
                   <div className="bg-grid-fade absolute inset-0 opacity-35" />
                   <div className="absolute inset-0">
-                    <div className="absolute top-8 left-8 h-28 w-28 rounded-full border border-white/10" />
-                    <div className="absolute right-10 bottom-8 h-24 w-24 rounded-full border border-white/10" />
-                    <div className="absolute top-1/2 left-[22%] h-px w-[42%] rotate-[-14deg] bg-linear-to-r from-white/0 via-accent/70 to-white/0" />
+                    <div className="absolute top-8 left-8 h-28 w-28 rounded-full border border-brand-off-white/10" />
+                    <div className="absolute right-10 bottom-8 h-24 w-24 rounded-full border border-brand-off-white/10" />
+                    <div className="absolute top-1/2 left-[22%] h-px w-[42%] rotate-[-14deg] bg-linear-to-r from-brand-off-white/0 via-accent/70 to-brand-off-white/0" />
                   </div>
                 </div>
 
                 <div className="flex flex-1 flex-col p-7 md:p-8">
-                  {primary.category && <p className="mb-2 text-xs font-semibold text-accent">{primary.category}</p>}
-                  <h3 className="mt-4 max-w-2xl font-display text-2xl font-semibold tracking-tight text-foreground transition-colors group-hover:text-accent sm:text-[2rem]">
+                  {primary.category && <p className="mb-2 text-xs font-semibold text-accent-text">{primary.category}</p>}
+                  <h3 className="mt-4 max-w-2xl font-display text-2xl font-semibold tracking-tight text-foreground transition-colors group-hover:text-accent-text sm:text-[2rem]">
                     {primary.title}
                   </h3>
                   <p className="mt-4 max-w-2xl flex-1 text-sm leading-relaxed text-muted-foreground sm:text-[15px]">
@@ -100,7 +100,7 @@ export function BlogPreviewSection({ posts }: { posts: BlogPreview[] }) {
                     </time>
                   </div>
 
-                  <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-accent">
+                  <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-accent-text">
                     {t('readArticle')}
                     <ArrowUpRight className="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </span>
@@ -123,8 +123,8 @@ export function BlogPreviewSection({ posts }: { posts: BlogPreview[] }) {
                     </div>
 
                     <div className="flex flex-1 flex-col p-6">
-                      {post.category && <p className="mb-2 text-xs font-semibold text-accent">{post.category}</p>}
-                      <h3 className="font-display text-xl font-semibold tracking-tight text-foreground transition-colors group-hover:text-accent">
+                      {post.category && <p className="mb-2 text-xs font-semibold text-accent-text">{post.category}</p>}
+                      <h3 className="font-display text-xl font-semibold tracking-tight text-foreground transition-colors group-hover:text-accent-text">
                         {post.title}
                       </h3>
                       <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">

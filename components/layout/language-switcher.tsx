@@ -24,7 +24,7 @@ export function LanguageSwitcher() {
     <div className="group relative">
       <button
         type="button"
-        className="inline-flex items-center gap-1.5 rounded-lg px-2 py-2 text-sm font-medium text-foreground transition-colors hover:text-accent"
+        className="inline-flex items-center gap-1.5 rounded-lg px-2 py-2 text-sm font-medium text-foreground transition-colors hover:text-accent-text"
         aria-haspopup="true"
         aria-label="Change language"
       >
@@ -42,14 +42,14 @@ export function LanguageSwitcher() {
           group-focus-within:opacity-100
         "
       >
-        <div className="overflow-hidden rounded-xl border border-border bg-card p-1 shadow-2xl shadow-black/10">
+        <div className="overflow-hidden rounded-xl border border-border bg-card p-1 shadow-2xl shadow-shadow-ink/10">
           {locales.map((l) => (
             <button
               key={l}
               type="button"
               onClick={() => handleChange(l)}
-              className={`block w-full rounded-lg px-3 py-2 text-left text-sm transition-colors hover:bg-muted hover:text-accent ${
-                l === locale ? 'font-semibold text-accent' : 'text-foreground'
+              className={`block w-full rounded-lg px-3 py-2 text-left text-sm transition-colors hover:bg-muted hover:text-accent-text ${
+                l === locale ? 'font-semibold text-accent-text' : 'text-foreground'
               }`}
             >
               {localeNames[l]}

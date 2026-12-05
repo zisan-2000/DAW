@@ -86,8 +86,8 @@ export default function FixMySearchResultsPage() {
         <div className="relative mx-auto flex min-h-[720px] max-w-7xl items-center px-4 py-24 sm:px-6 lg:px-8">
           <div className="grid w-full items-center gap-16 lg:grid-cols-[1.15fr_0.85fr]">
             <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.06] px-4 py-2 text-sm font-medium text-surface-ink-foreground backdrop-blur-xl">
-                <ShieldCheck className="size-4 text-accent" />
+              <div className="inline-flex items-center gap-2 rounded-full border border-brand-off-white/10 bg-brand-off-white/[0.06] px-4 py-2 text-sm font-medium text-surface-ink-foreground backdrop-blur-xl">
+                <ShieldCheck className="size-4 text-accent-text" />
                 {t('hero.eyebrow')}
               </div>
 
@@ -102,7 +102,7 @@ export default function FixMySearchResultsPage() {
               <div className="mt-10 flex flex-col gap-4 sm:flex-row">
                 <Link
                   href="/contact?type=consultation"
-                  className="group inline-flex min-h-13 items-center justify-center gap-2 rounded-full bg-accent px-7 py-3.5 text-sm font-semibold text-accent-foreground shadow-[0_18px_50px_color-mix(in_oklab,var(--accent)_30%,transparent)] transition duration-300 hover:-translate-y-0.5 hover:brightness-105"
+                  className="group inline-flex min-h-13 items-center justify-center gap-2 rounded-full bg-action px-7 py-3.5 text-sm font-semibold text-action-foreground shadow-[0_18px_50px_color-mix(in_oklab,var(--accent)_30%,transparent)] transition duration-300 hover:-translate-y-0.5 hover:brightness-105"
                 >
                   {t('hero.primaryCta')}
                   <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
@@ -110,21 +110,21 @@ export default function FixMySearchResultsPage() {
 
                 <Link
                   href="#process"
-                  className="inline-flex min-h-13 items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.05] px-7 py-3.5 text-sm font-semibold text-surface-ink-foreground backdrop-blur-xl transition duration-300 hover:border-accent/50 hover:bg-accent/10"
+                  className="inline-flex min-h-13 items-center justify-center gap-2 rounded-full border border-brand-off-white/15 bg-brand-off-white/[0.05] px-7 py-3.5 text-sm font-semibold text-surface-ink-foreground backdrop-blur-xl transition duration-300 hover:border-accent/50 hover:bg-accent/10"
                 >
                   {t('hero.secondaryCta')}
                   <ChevronRight className="size-4" />
                 </Link>
               </div>
 
-              <div className="mt-12 flex flex-wrap gap-x-8 gap-y-4 border-t border-white/10 pt-7">
+              <div className="mt-12 flex flex-wrap gap-x-8 gap-y-4 border-t border-brand-off-white/10 pt-7">
                 {['confidential', 'strategic', 'resultsFocused'].map((item) => (
                   <div
                     key={item}
                     className="flex items-center gap-2 text-sm text-surface-ink-foreground/65"
                   >
                     <span className="flex size-5 items-center justify-center rounded-full bg-accent/15">
-                      <Check className="size-3 text-accent" />
+                      <Check className="size-3 text-accent-text" />
                     </span>
                     {t(`hero.badges.${item}`)}
                   </div>
@@ -162,7 +162,7 @@ export default function FixMySearchResultsPage() {
 
         <div className="relative mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-[0.82fr_1.18fr] lg:px-8">
           <div>
-            <div className="inline-flex items-center gap-2 rounded-full border border-accent/20 bg-accent/10 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-accent">
+            <div className="inline-flex items-center gap-2 rounded-full border border-accent/20 bg-accent/10 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-accent-text">
               <Search className="size-3.5" />
               {t('intro.eyebrow')}
             </div>
@@ -183,7 +183,7 @@ export default function FixMySearchResultsPage() {
       <section className="border-y border-border bg-surface-muted py-24 sm:py-32">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-3xl text-center">
-            <div className="inline-flex items-center gap-2 rounded-full border border-accent/20 bg-accent/10 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-accent">
+            <div className="inline-flex items-center gap-2 rounded-full border border-accent/20 bg-accent/10 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-accent-text">
               <Sparkles className="size-3.5" />
               {t('benefits.eyebrow')}
             </div>
@@ -213,7 +213,7 @@ export default function FixMySearchResultsPage() {
                   </span>
 
                   <div className="relative">
-                    <div className="flex size-14 items-center justify-center rounded-2xl border border-accent/15 bg-accent/10 text-accent transition duration-300 group-hover:bg-accent group-hover:text-accent-foreground">
+                    <div className="flex size-14 items-center justify-center rounded-2xl border border-accent/15 bg-accent/10 text-accent-text transition duration-300 group-hover:bg-action group-hover:text-action-foreground">
                       <Icon className="size-6" />
                     </div>
 
@@ -225,7 +225,7 @@ export default function FixMySearchResultsPage() {
                       {t(`benefits.${benefit.key}.description`)}
                     </p>
 
-                    <div className="mt-7 flex items-center gap-2 text-sm font-semibold text-accent opacity-70 transition group-hover:opacity-100">
+                    <div className="mt-7 flex items-center gap-2 text-sm font-semibold text-accent-text opacity-70 transition group-hover:opacity-100">
                       {common('learnMore')}
                       <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
                     </div>
@@ -254,7 +254,7 @@ export default function FixMySearchResultsPage() {
 
             <div className="absolute -bottom-8 -right-2 hidden max-w-[270px] rounded-3xl border border-border bg-card p-6 shadow-2xl sm:block lg:-right-8">
               <div className="flex items-center gap-4">
-                <div className="flex size-12 items-center justify-center rounded-2xl bg-accent text-accent-foreground">
+                <div className="flex size-12 items-center justify-center rounded-2xl bg-action text-action-foreground">
                   <Eye className="size-5" />
                 </div>
 
@@ -269,7 +269,7 @@ export default function FixMySearchResultsPage() {
           </div>
 
           <div>
-            <div className="inline-flex items-center gap-2 rounded-full border border-accent/20 bg-accent/10 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-accent">
+            <div className="inline-flex items-center gap-2 rounded-full border border-accent/20 bg-accent/10 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-accent-text">
               <ShieldCheck className="size-3.5" />
               {t('difference.eyebrow')}
             </div>
@@ -289,7 +289,7 @@ export default function FixMySearchResultsPage() {
                   key={point}
                   className="group flex items-start gap-3 rounded-2xl border border-border bg-surface-muted p-4 transition hover:border-accent/30 hover:bg-accent/5"
                 >
-                  <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-accent text-accent-foreground">
+                  <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-action text-action-foreground">
                     <Check className="size-3.5" />
                   </span>
 
@@ -314,7 +314,7 @@ export default function FixMySearchResultsPage() {
 
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-3xl text-center">
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.06] px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-accent">
+            <div className="inline-flex items-center gap-2 rounded-full border border-brand-off-white/10 bg-brand-off-white/[0.06] px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-accent-text">
               <Layers3 className="size-3.5" />
               {t('process.eyebrow')}
             </div>
@@ -323,7 +323,7 @@ export default function FixMySearchResultsPage() {
               {t('process.title')}
             </h2>
 
-            <p className="text-lede mt-6 text-surface-ink-foreground/60">
+            <p className="text-lede mt-6 text-surface-ink-foreground/75">
               {t('process.subtitle')}
             </p>
           </div>
@@ -336,7 +336,7 @@ export default function FixMySearchResultsPage() {
               return (
                 <article
                   key={step.number}
-                  className="group grid overflow-hidden rounded-4xl border border-white/10 bg-white/[0.045] shadow-2xl backdrop-blur-xl lg:grid-cols-2"
+                  className="group grid overflow-hidden rounded-4xl border border-brand-off-white/10 bg-brand-off-white/[0.045] shadow-2xl backdrop-blur-xl lg:grid-cols-2"
                 >
                   <div
                     className={`relative min-h-[360px] overflow-hidden ${
@@ -350,12 +350,12 @@ export default function FixMySearchResultsPage() {
                     />
 
                     <div className="absolute inset-0 bg-gradient-to-t from-surface-ink/85 via-surface-ink/15 to-transparent" />
-                    <span className="absolute left-7 top-6 text-7xl font-semibold tracking-tighter text-white/20">
+                    <span className="absolute left-7 top-6 text-7xl font-semibold tracking-tighter text-brand-off-white/20">
                       {step.number}
                     </span>
 
-                    <div className="absolute bottom-6 left-6 flex items-center gap-3 rounded-2xl border border-white/10 bg-surface-ink/65 px-4 py-3 backdrop-blur-xl">
-                      <Icon className="size-5 text-accent" />
+                    <div className="absolute bottom-6 left-6 flex items-center gap-3 rounded-2xl border border-brand-off-white/10 bg-surface-ink/65 px-4 py-3 backdrop-blur-xl">
+                      <Icon className="size-5 text-accent-text" />
                       <span className="text-sm font-semibold text-surface-ink-foreground">
                         {t(`process.steps.${step.key}.eyebrow`)}
                       </span>
@@ -367,11 +367,11 @@ export default function FixMySearchResultsPage() {
                       reverse ? 'lg:order-1' : ''
                     }`}
                   >
-                    <div className="flex size-13 items-center justify-center rounded-2xl bg-accent text-accent-foreground shadow-lg">
+                    <div className="flex size-13 items-center justify-center rounded-2xl bg-action text-action-foreground shadow-lg">
                       <Icon className="size-5" />
                     </div>
 
-                    <p className="mt-7 text-xs font-semibold uppercase tracking-[0.2em] text-accent">
+                    <p className="mt-7 text-xs font-semibold uppercase tracking-[0.2em] text-accent-text">
                       {t('process.stepLabel', {
                         number: step.number,
                         eyebrow: t(`process.steps.${step.key}.eyebrow`),
@@ -382,7 +382,7 @@ export default function FixMySearchResultsPage() {
                       {t(`process.steps.${step.key}.title`)}
                     </h3>
 
-                    <p className="mt-5 leading-8 text-surface-ink-foreground/60">
+                    <p className="mt-5 leading-8 text-surface-ink-foreground/75">
                       {t(`process.steps.${step.key}.description`)}
                     </p>
 
@@ -393,7 +393,7 @@ export default function FixMySearchResultsPage() {
                           className="flex items-center gap-3 text-sm text-surface-ink-foreground/75"
                         >
                           <span className="flex size-5 shrink-0 items-center justify-center rounded-full border border-accent/40 bg-accent/10">
-                            <Check className="size-3 text-accent" />
+                            <Check className="size-3 text-accent-text" />
                           </span>
 
                           {t(`process.steps.${step.key}.points.${pointIndex}`)}
@@ -408,7 +408,7 @@ export default function FixMySearchResultsPage() {
         </div>
       </section>
 
-      <section className="relative overflow-hidden bg-accent py-20 text-accent-foreground sm:py-24">
+      <section className="relative overflow-hidden bg-action py-20 text-action-foreground sm:py-24">
         <div className="absolute -left-24 -top-24 size-80 rounded-full border border-accent-foreground/10" />
         <div className="absolute -bottom-40 right-12 size-[420px] rounded-full border border-accent-foreground/10" />
         <div className="absolute right-1/3 top-0 size-64 rounded-full bg-background/10 blur-3xl" />

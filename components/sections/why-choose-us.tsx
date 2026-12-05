@@ -98,7 +98,7 @@ export function WhyChooseUsSection() {
 
         <div className="absolute -bottom-56 -left-44 size-[520px] rounded-full bg-surface-ink/[0.045] blur-[130px]" />
 
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,color-mix(in_oklab,var(--border)_22%,transparent)_1px,transparent_1px),linear-gradient(to_bottom,color-mix(in_oklab,var(--border)_18%,transparent)_1px,transparent_1px)] bg-[size:82px_82px] opacity-25 [mask-image:radial-gradient(ellipse_78%_70%_at_50%_45%,black,transparent)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,color-mix(in_oklab,var(--border)_22%,transparent)_1px,transparent_1px),linear-gradient(to_bottom,color-mix(in_oklab,var(--border)_18%,transparent)_1px,transparent_1px)] bg-[size:82px_82px] opacity-25 [mask-image:radial-gradient(ellipse_78%_70%_at_50%_45%,var(--color-espresso),transparent)]" />
       </div>
 
       <Container className="relative z-10">
@@ -145,27 +145,27 @@ export function WhyChooseUsSection() {
 
             <div
               aria-hidden="true"
-              className="absolute -bottom-28 -right-24 size-80 rounded-full border border-white/[0.06]"
+              className="absolute -bottom-28 -right-24 size-80 rounded-full border border-brand-off-white/[0.06]"
             />
 
             <div
               aria-hidden="true"
-              className="absolute -bottom-16 -right-12 size-56 rounded-full border border-white/[0.05]"
+              className="absolute -bottom-16 -right-12 size-56 rounded-full border border-brand-off-white/[0.05]"
             />
 
             <div className="relative z-10 flex h-full min-h-[500px] flex-col p-7 sm:p-9">
               <div className="flex items-start justify-between gap-5">
-                <div className="flex size-14 items-center justify-center rounded-2xl border border-white/12 bg-white/[0.07] text-accent shadow-[0_18px_45px_color-mix(in_oklab,var(--accent)_18%,transparent)] backdrop-blur-sm">
+                <div className="flex size-14 items-center justify-center rounded-2xl border border-brand-off-white/12 bg-brand-off-white/[0.07] text-accent-text shadow-[0_18px_45px_color-mix(in_oklab,var(--accent)_18%,transparent)] backdrop-blur-sm">
                   <LeadIcon className="size-6" strokeWidth={1.8} />
                 </div>
 
-                <span className="font-mono text-xs font-semibold tracking-[0.2em] text-surface-ink-foreground/40">
+                <span className="font-mono text-xs font-semibold tracking-[0.2em] text-surface-ink-foreground/75">
                   01
                 </span>
               </div>
 
               <div className="mt-12 max-w-2xl">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-accent">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-accent-text">
                   Partnership standard
                 </p>
 
@@ -187,9 +187,9 @@ export function WhyChooseUsSection() {
                 ].map((item) => (
                   <div
                     key={item}
-                    className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.05] px-4 py-3.5 backdrop-blur-sm"
+                    className="flex items-center gap-3 rounded-2xl border border-brand-off-white/10 bg-brand-off-white/[0.05] px-4 py-3.5 backdrop-blur-sm"
                   >
-                    <CheckCircle2 className="size-4 shrink-0 text-accent" />
+                    <CheckCircle2 className="size-4 shrink-0 text-accent-text" />
 
                     <span className="text-sm text-surface-ink-foreground/78">
                       {item}
@@ -199,8 +199,8 @@ export function WhyChooseUsSection() {
               </div>
 
               <div className="mt-auto grid grid-cols-2 gap-3 pt-10">
-                <div className="rounded-2xl border border-white/10 bg-white/[0.055] p-4 backdrop-blur-sm">
-                  <p className="text-xs text-surface-ink-foreground/42">
+                <div className="rounded-2xl border border-brand-off-white/10 bg-brand-off-white/[0.055] p-4 backdrop-blur-sm">
+                  <p className="text-xs text-surface-ink-foreground/75">
                     Primary focus
                   </p>
 
@@ -209,8 +209,8 @@ export function WhyChooseUsSection() {
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-white/10 bg-white/[0.055] p-4 backdrop-blur-sm">
-                  <p className="text-xs text-surface-ink-foreground/42">
+                <div className="rounded-2xl border border-brand-off-white/10 bg-brand-off-white/[0.055] p-4 backdrop-blur-sm">
+                  <p className="text-xs text-surface-ink-foreground/75">
                     Delivery model
                   </p>
 
@@ -263,21 +263,21 @@ export function WhyChooseUsSection() {
 
                 <div className="relative z-10 flex h-full min-h-[270px] flex-col p-6">
                   <div className="flex items-start justify-between gap-4">
-                    <div className="flex size-12 items-center justify-center rounded-2xl border border-border bg-surface-muted text-accent shadow-sm transition-all duration-500 group-hover:scale-105 group-hover:border-accent/35 group-hover:bg-accent/10">
+                    <div className="flex size-12 items-center justify-center rounded-2xl border border-border bg-surface-muted text-accent-text shadow-sm transition-all duration-500 group-hover:scale-105 group-hover:border-accent/35 group-hover:bg-accent/10">
                       <Icon className="size-5" strokeWidth={1.8} />
                     </div>
 
                     <div className="text-right">
-                      <span className="font-mono text-[10px] font-semibold tracking-[0.18em] text-muted-foreground/50">
+                      <span className="font-mono text-[10px] font-semibold tracking-[0.18em] text-muted-foreground">
                         {String(index + 1).padStart(2, '0')}
                       </span>
 
-                      <ArrowUpRight className="ml-auto mt-2 size-4 text-muted-foreground/40 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent" />
+                      <ArrowUpRight className="ml-auto mt-2 size-4 text-muted-foreground/40 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent-text" />
                     </div>
                   </div>
 
                   <div className="mt-8">
-                    <p className="text-[10px] font-semibold uppercase tracking-[0.17em] text-accent">
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.17em] text-accent-text">
                       {meta?.eyebrow}
                     </p>
 

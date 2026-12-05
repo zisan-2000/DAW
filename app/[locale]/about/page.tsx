@@ -36,7 +36,7 @@ export default function AboutPage() {
             </div>
             <div className="border border-border bg-card p-2">
               <div className="border border-border p-6 md:p-8">
-                <p className="mb-6 font-mono text-xs uppercase tracking-[0.18em] text-accent">Explore the agency</p>
+                <p className="mb-6 font-mono text-xs uppercase tracking-[0.18em] text-accent-text">Explore the agency</p>
                 <nav className="divide-y divide-border" aria-label="About pages">
                   {[
                     ['/about/our-story', 'Our story', '01'],
@@ -46,7 +46,7 @@ export default function AboutPage() {
                     ['/about/faq', 'Frequently asked questions', '05'],
                     ['/about/case-studies', 'Case studies', '06'],
                   ].map(([href, label, index]) => (
-                    <Link key={href} href={href} className="group flex items-center justify-between gap-4 py-3 text-sm text-foreground transition-colors hover:text-accent">
+                    <Link key={href} href={href} className="group flex items-center justify-between gap-4 py-3 text-sm text-foreground transition-colors hover:text-accent-text">
                       <span>{label}</span>
                       <span className="font-mono text-[10px] text-muted-foreground transition-transform group-hover:translate-x-1">{index} / →</span>
                     </Link>
@@ -63,19 +63,19 @@ export default function AboutPage() {
         <div className="mx-auto max-w-7xl px-4 md:px-6">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8 text-center">
             <div>
-              <p className="text-3xl md:text-4xl font-bold text-accent">{AGENCY_CONFIG.yearsOfExperience}+</p>
+              <p className="text-3xl md:text-4xl font-bold text-accent-text">{AGENCY_CONFIG.yearsOfExperience}+</p>
               <p className="text-muted-foreground mt-2">Years of Experience</p>
             </div>
             <div>
-              <p className="text-3xl md:text-4xl font-bold text-accent">{AGENCY_CONFIG.projectsCompleted}+</p>
+              <p className="text-3xl md:text-4xl font-bold text-accent-text">{AGENCY_CONFIG.projectsCompleted}+</p>
               <p className="text-muted-foreground mt-2">Projects Completed</p>
             </div>
             <div>
-              <p className="text-3xl md:text-4xl font-bold text-accent">{AGENCY_CONFIG.clientsServed}+</p>
+              <p className="text-3xl md:text-4xl font-bold text-accent-text">{AGENCY_CONFIG.clientsServed}+</p>
               <p className="text-muted-foreground mt-2">Clients Served</p>
             </div>
             <div>
-              <p className="text-3xl md:text-4xl font-bold text-accent">{AGENCY_CONFIG.countriesServed}+</p>
+              <p className="text-3xl md:text-4xl font-bold text-accent-text">{AGENCY_CONFIG.countriesServed}+</p>
               <p className="text-muted-foreground mt-2">Countries Served</p>
             </div>
           </div>
@@ -106,7 +106,7 @@ export default function AboutPage() {
         <div className="mx-auto max-w-7xl px-4 md:px-6 text-center">
           <h2 className="text-3xl font-bold text-foreground mb-6">Let's Work Together</h2>
           <Link href="/contact?type=consultation">
-            <Button className="bg-accent hover:bg-accent/90 text-accent-foreground">
+            <Button className="bg-action hover:bg-action-hover text-action-foreground">
               Get in Touch
               <ArrowRight className="ml-2 h-4 w-4" />
             </Button>

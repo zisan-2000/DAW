@@ -22,8 +22,8 @@ export default function IndustriesPage() {
             {INDUSTRIES.map(industry => (
               <Link key={industry.id} href={`/industries/${industry.slug}`}>
                 <div className="p-6 border border-border rounded-xl bg-card hover:border-accent/50 transition-all cursor-pointer h-full">
-                  <h3 className="font-semibold text-foreground hover:text-accent">{industry.name}</h3>
-                  <p className="text-sm text-accent mt-2">Learn more →</p>
+                  <h3 className="font-semibold text-foreground hover:text-accent-text">{industry.name}</h3>
+                  <p className="text-sm text-accent-text mt-2">Learn more →</p>
                 </div>
               </Link>
             ))}

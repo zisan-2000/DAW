@@ -61,7 +61,7 @@ const AdminHeader = ({ toggleSidebar, user }: AdminHeaderProps) => {
             <Menu size={20} />
           </button>
 
-          <span className="hidden size-10 shrink-0 items-center justify-center rounded-xl bg-primary text-white shadow-[0_10px_20px_-12px_#7c4dcc] sm:flex">
+          <span className="hidden size-10 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-[0_10px_20px_-12px_var(--shadow-ink)] sm:flex">
             <Icon size={19} />
           </span>
           <div className="min-w-0 leading-tight">
@@ -94,7 +94,7 @@ const AdminHeader = ({ toggleSidebar, user }: AdminHeaderProps) => {
                 className="size-9 rounded-xl object-cover"
               />
             ) : (
-              <span className="flex size-9 items-center justify-center rounded-full bg-primary text-xs font-bold text-white">
+              <span className="flex size-9 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">
                 {initials(user?.name)}
               </span>
             )}

@@ -22,14 +22,14 @@ export function ProductBreadcrumbs({
   const t = useTranslations('products.ui')
   const muted =
     tone === 'ink'
-      ? 'text-surface-ink-foreground/45'
+      ? 'text-surface-ink-foreground/75'
       : 'text-muted-foreground'
   const current =
     tone === 'ink'
       ? 'text-surface-ink-foreground/80'
       : 'text-foreground'
   const hover =
-    tone === 'ink' ? 'hover:text-accent' : 'hover:text-accent'
+    tone === 'ink' ? 'hover:text-accent-text' : 'hover:text-accent-text'
 
   return (
     <nav aria-label={t('breadcrumbAria')} className={cn('mb-8', className)}>

@@ -45,7 +45,7 @@ export function Footer() {
   ];
 
   return (
-    <footer className="relative bg-surface-ink border-t border-white/5">
+    <footer className="relative bg-surface-ink text-surface-ink-foreground border-t border-brand-off-white/5">
       {/* Background Gradient */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className="absolute -top-40 -left-40 h-[500px] w-[500px] rounded-full bg-accent/5 blur-3xl" />
@@ -69,27 +69,27 @@ export function Footer() {
                 <span className="font-['Playfair_Display'] text-xl font-semibold text-surface-ink-foreground">
                   {AGENCY_CONFIG.shortName}
                 </span>
-                <p className="text-xs font-medium uppercase tracking-wider text-accent mt-0.5">
+                <p className="text-xs font-medium uppercase tracking-wider text-accent-text mt-0.5">
                   {AGENCY_CONFIG.name}
                 </p>
               </div>
             </div>
-            <p className="text-sm font-light text-surface-ink-foreground/60 leading-relaxed mb-8 max-w-sm">
+            <p className="text-sm font-light text-surface-ink-foreground/75 leading-relaxed mb-8 max-w-sm">
               {AGENCY_CONFIG.tagline}
             </p>
 
             {/* Newsletter Signup */}
             <div className="mb-8 max-w-sm">
-              <label className="block text-xs font-medium uppercase tracking-wider text-surface-ink-foreground/60 mb-3">
+              <label className="block text-xs font-medium uppercase tracking-wider text-surface-ink-foreground/75 mb-3">
                 {t("newsletter.label")}
               </label>
               <div className="flex gap-2">
                 <input
                   type="email"
                   placeholder={t("newsletter.placeholder")}
-                  className="flex-1 bg-white/5 border border-white/10 rounded-sm px-4 py-2.5 text-sm text-surface-ink-foreground placeholder:text-surface-ink-foreground/40 focus:border-accent focus:outline-none transition-colors"
+                  className="flex-1 bg-brand-off-white/5 border border-brand-off-white/10 rounded-sm px-4 py-2.5 text-sm text-surface-ink-foreground placeholder:text-surface-ink-foreground/75 focus:border-accent focus:outline-none transition-colors"
                 />
-                <button className="px-4 py-2.5 bg-accent text-accent-foreground font-medium text-sm rounded-sm hover:bg-transparent hover:text-accent border border-accent transition-all duration-300">
+                <button className="px-4 py-2.5 bg-action text-action-foreground font-medium text-sm rounded-sm hover:bg-transparent hover:text-accent-text border border-accent transition-all duration-300">
                   {t("newsletter.subscribe")}
                 </button>
               </div>
@@ -106,7 +106,7 @@ export function Footer() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={social.label}
-                      className="flex size-10 items-center justify-center rounded-full border border-white/10 text-surface-ink-foreground/60 hover:text-accent hover:border-accent transition-all duration-300"
+                      className="flex size-10 items-center justify-center rounded-full border border-brand-off-white/10 text-surface-ink-foreground/75 hover:text-accent-text hover:border-accent transition-all duration-300"
                     >
                       <social.icon size={16} />
                     </a>
@@ -125,7 +125,7 @@ export function Footer() {
                 <li key={service.id}>
                   <Link
                     href={`/services/${service.slug}`}
-                    className="group flex items-center gap-2 text-sm font-light text-surface-ink-foreground/60 hover:text-accent transition-colors"
+                    className="group flex items-center gap-2 text-sm font-light text-surface-ink-foreground/75 hover:text-accent-text transition-colors"
                   >
                     <span className="w-0 h-px bg-accent transition-all duration-300 group-hover:w-3" />
                     {service.title}
@@ -151,7 +151,7 @@ export function Footer() {
                 <li key={link.key}>
                   <Link
                     href={link.href}
-                    className="group flex items-center gap-2 text-sm font-light text-surface-ink-foreground/60 hover:text-accent transition-colors"
+                    className="group flex items-center gap-2 text-sm font-light text-surface-ink-foreground/75 hover:text-accent-text transition-colors"
                   >
                     <span className="w-0 h-px bg-accent transition-all duration-300 group-hover:w-3" />
                     {t(`companyLinks.${link.key}`)}
@@ -171,11 +171,11 @@ export function Footer() {
                 <li>
                   <a
                     href={`mailto:${AGENCY_CONFIG.email}`}
-                    className="group flex items-start gap-3 text-sm font-light text-surface-ink-foreground/60 hover:text-accent transition-colors"
+                    className="group flex items-start gap-3 text-sm font-light text-surface-ink-foreground/75 hover:text-accent-text transition-colors"
                   >
                     <Mail
                       size={16}
-                      className="mt-0.5 flex-shrink-0 text-surface-ink-foreground/40 group-hover:text-accent transition-colors"
+                      className="mt-0.5 flex-shrink-0 text-surface-ink-foreground/75 group-hover:text-accent-text transition-colors"
                     />
                     <span>{AGENCY_CONFIG.email}</span>
                   </a>
@@ -185,11 +185,11 @@ export function Footer() {
                 <li>
                   <a
                     href={`tel:${AGENCY_CONFIG.phone}`}
-                    className="group flex items-start gap-3 text-sm font-light text-surface-ink-foreground/60 hover:text-accent transition-colors"
+                    className="group flex items-start gap-3 text-sm font-light text-surface-ink-foreground/75 hover:text-accent-text transition-colors"
                   >
                     <Phone
                       size={16}
-                      className="mt-0.5 flex-shrink-0 text-surface-ink-foreground/40 group-hover:text-accent transition-colors"
+                      className="mt-0.5 flex-shrink-0 text-surface-ink-foreground/75 group-hover:text-accent-text transition-colors"
                     />
                     <span>{AGENCY_CONFIG.phone}</span>
                   </a>
@@ -197,10 +197,10 @@ export function Footer() {
               )}
               {AGENCY_CONFIG.address !==
                 "[Your Office Address, City, Country]" && (
-                <li className="group flex items-start gap-3 text-sm font-light text-surface-ink-foreground/60">
+                <li className="group flex items-start gap-3 text-sm font-light text-surface-ink-foreground/75">
                   <MapPin
                     size={16}
-                    className="mt-0.5 flex-shrink-0 text-surface-ink-foreground/40"
+                    className="mt-0.5 flex-shrink-0 text-surface-ink-foreground/75"
                   />
                   <span>{AGENCY_CONFIG.address}</span>
                 </li>
@@ -208,7 +208,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-2 mt-2 px-4 py-2 text-xs font-medium uppercase tracking-wider text-accent border border-accent/30 rounded-sm hover:bg-accent hover:text-accent-foreground transition-all duration-300"
+                  className="inline-flex items-center gap-2 mt-2 px-4 py-2 text-xs font-medium uppercase tracking-wider text-accent-text border border-accent/30 rounded-sm hover:bg-action hover:text-action-foreground transition-all duration-300"
                 >
                   {t("getInTouch")} <ArrowUpRight size={14} />
                 </Link>
@@ -218,34 +218,34 @@ export function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="border-t border-white/5 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-xs font-light text-surface-ink-foreground/40">
+        <div className="border-t border-brand-off-white/5 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+          <p className="text-xs font-light text-surface-ink-foreground/75">
             © {new Date().getFullYear()} {AGENCY_CONFIG.name}.{" "}
             {t("rightsReserved")}
           </p>
           <div className="flex items-center gap-6">
             <Link
               href="/privacy"
-              className="text-xs font-light text-surface-ink-foreground/40 hover:text-accent transition-colors"
+              className="text-xs font-light text-surface-ink-foreground/75 hover:text-accent-text transition-colors"
             >
               {t("privacyPolicy")}
             </Link>
             <Link
               href="/terms"
-              className="text-xs font-light text-surface-ink-foreground/40 hover:text-accent transition-colors"
+              className="text-xs font-light text-surface-ink-foreground/75 hover:text-accent-text transition-colors"
             >
               {t("termsOfService")}
             </Link>
             <Link
               href="/cookies"
-              className="text-xs font-light text-surface-ink-foreground/40 hover:text-accent transition-colors"
+              className="text-xs font-light text-surface-ink-foreground/75 hover:text-accent-text transition-colors"
             >
               {t("cookiePolicy")}
             </Link>
           </div>
-          <p className="flex items-center gap-1.5 text-xs font-light text-surface-ink-foreground/40">
+          <p className="flex items-center gap-1.5 text-xs font-light text-surface-ink-foreground/75">
             {t("madeWith")}{" "}
-            <Heart size={12} className="text-accent fill-accent" />{" "}
+            <Heart size={12} className="text-accent-text fill-accent" />{" "}
             {AGENCY_CONFIG.shortName}
           </p>
         </div>
@@ -258,7 +258,7 @@ export function Footer() {
       {showBackToTop && (
         <button
           onClick={scrollToTop}
-          className="fixed bottom-8 right-8 z-50 flex size-12 items-center justify-center rounded-full bg-accent text-accent-foreground shadow-lg transition-all duration-300 hover:scale-110"
+          className="fixed bottom-8 right-8 z-50 flex size-12 items-center justify-center rounded-full bg-action text-action-foreground shadow-lg transition-all duration-300 hover:scale-110"
           aria-label={t("backToTop")}
         >
           <ArrowUp size={20} />

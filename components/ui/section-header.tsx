@@ -33,7 +33,7 @@ export function SectionHeader({
         <p
           className={cn(
             'mb-4 text-xs font-semibold tracking-[0.18em] uppercase',
-            'text-accent',
+            'text-accent-text',
           )}
         >
           {eyebrow}

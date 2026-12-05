@@ -186,24 +186,24 @@ export default function CrisisManagementPage() {
             <div>
               <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-accent/30 bg-accent/5 backdrop-blur-sm mb-8">
                 <span className="flex size-2 rounded-full bg-accent animate-pulse" />
-                <span className="font-mono text-xs font-semibold uppercase tracking-wider text-accent">
+                <span className="font-mono text-xs font-semibold uppercase tracking-wider text-accent-text">
                   {t("hero.status")}
                 </span>
               </div>
               <h1 className="mt-4 font-['Playfair_Display'] text-5xl font-bold leading-[1.05] text-foreground md:text-7xl lg:text-8xl">
                 {t("hero.title")}
                 <br />
-                <span className="italic text-accent">
+                <span className="italic text-accent-text">
                   {t("hero.titleAccent")}
                 </span>
               </h1>
-              <p className="mt-8 text-lg font-light text-foreground/60 md:text-xl leading-relaxed max-w-xl">
+              <p className="mt-8 text-lg font-light text-muted-foreground md:text-xl leading-relaxed max-w-xl">
                 {t("hero.description")}
               </p>
               <div className="mt-12 flex flex-wrap items-center gap-4">
                 <Link
                   href="#consultation"
-                  className="group relative inline-flex items-center gap-3 px-10 py-4 bg-accent text-accent-foreground font-semibold rounded-sm overflow-hidden transition-all duration-500 hover:shadow-2xl hover:shadow-accent/25"
+                  className="group relative inline-flex items-center gap-3 px-10 py-4 bg-action text-action-foreground font-semibold rounded-sm overflow-hidden transition-all duration-500 hover:shadow-2xl hover:shadow-accent/25"
                 >
                   <span className="absolute inset-0 bg-foreground/20 translate-y-full group-hover:translate-y-0 transition-transform duration-500" />
                   <span className="relative flex items-center gap-3">
@@ -216,7 +216,7 @@ export default function CrisisManagementPage() {
                 </Link>
                 <Link
                   href="#process"
-                  className="inline-flex items-center gap-2 px-10 py-4 border border-border text-foreground font-medium rounded-sm hover:border-accent/50 hover:text-accent transition-all duration-300"
+                  className="inline-flex items-center gap-2 px-10 py-4 border border-border text-foreground font-medium rounded-sm hover:border-accent/50 hover:text-accent-text transition-all duration-300"
                 >
                   {t("hero.secondaryCta")}
                 </Link>
@@ -230,18 +230,18 @@ export default function CrisisManagementPage() {
                 <div className="relative rounded-3xl border border-border bg-foreground/[0.03] backdrop-blur-xl p-10">
                   {/* Response Time Counter */}
                   <div className="text-center mb-10">
-                    <p className="text-xs font-semibold uppercase tracking-[0.2em] text-foreground/40 mb-4">
+                    <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground mb-4">
                       {t("hero.responseLabel")}
                     </p>
                     <div className="flex items-baseline justify-center gap-2">
                       <span className="font-mono text-8xl font-bold text-foreground tabular-nums">
                         {responseTime}
                       </span>
-                      <span className="font-mono text-3xl font-light text-accent">
+                      <span className="font-mono text-3xl font-light text-accent-text">
                         min
                       </span>
                     </div>
-                    <p className="mt-3 text-sm text-foreground/60">
+                    <p className="mt-3 text-sm text-muted-foreground">
                       {t("hero.responseDescription")}
                     </p>
                   </div>
@@ -251,7 +251,7 @@ export default function CrisisManagementPage() {
 
                   {/* Live Phase Indicator */}
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-[0.2em] text-foreground/40 mb-6 text-center">
+                    <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground mb-6 text-center">
                       {t("hero.crisisPhases")}
                     </p>
                     <div className="grid grid-cols-4 gap-2">
@@ -271,14 +271,14 @@ export default function CrisisManagementPage() {
                               size={20}
                               className={`mx-auto mb-2 transition-colors ${
                                 activePhase === index
-                                  ? "text-accent"
-                                  : "text-foreground/40"
+                                  ? "text-accent-text"
+                                  : "text-muted-foreground"
                               }`}
                             />
-                            <p className="text-[10px] font-semibold uppercase tracking-wider text-foreground/60">
+                            <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
                               {phase.phase}
                             </p>
-                            <p className="text-xs font-mono text-accent mt-1">
+                            <p className="text-xs font-mono text-accent-text mt-1">
                               {phase.time}
                             </p>
                           </div>
@@ -287,7 +287,7 @@ export default function CrisisManagementPage() {
                     </div>
                     {/* Active Phase Description */}
                     <div className="mt-6 p-4 rounded-xl bg-foreground/[0.02] border border-border min-h-[80px] flex items-center">
-                      <p className="text-sm text-foreground/60 text-center w-full">
+                      <p className="text-sm text-muted-foreground text-center w-full">
                         {phases[activePhase].description}
                       </p>
                     </div>
@@ -295,10 +295,10 @@ export default function CrisisManagementPage() {
 
                   {/* Decorative Elements */}
                   <div className="absolute -top-2 -right-2 h-16 w-16 rounded-full border border-accent/20 bg-background/50 backdrop-blur-sm flex items-center justify-center">
-                    <Shield size={24} className="text-accent" />
+                    <Shield size={24} className="text-accent-text" />
                   </div>
                   <div className="absolute -bottom-2 -left-2 h-12 w-12 rounded-full border border-accent/20 bg-background/50 backdrop-blur-sm flex items-center justify-center">
-                    <Clock size={18} className="text-accent" />
+                    <Clock size={18} className="text-accent-text" />
                   </div>
                 </div>
 
@@ -306,10 +306,10 @@ export default function CrisisManagementPage() {
                 <div className="absolute -top-6 -left-6 rounded-2xl border border-border bg-foreground/[0.05] backdrop-blur-md px-5 py-3 shadow-2xl">
                   <div className="flex items-center gap-3">
                     <div className="flex size-10 items-center justify-center rounded-full bg-accent/10">
-                      <Activity size={18} className="text-accent" />
+                      <Activity size={18} className="text-accent-text" />
                     </div>
                     <div>
-                      <p className="text-xs text-foreground/60">
+                      <p className="text-xs text-muted-foreground">
                         {t("hero.monitoringLabel")}
                       </p>
                       <p className="text-sm font-semibold text-foreground">
@@ -321,10 +321,10 @@ export default function CrisisManagementPage() {
                 <div className="absolute -bottom-4 -right-4 rounded-2xl border border-border bg-foreground/[0.05] backdrop-blur-md px-5 py-3 shadow-2xl">
                   <div className="flex items-center gap-3">
                     <div className="flex size-10 items-center justify-center rounded-full bg-accent/10">
-                      <Globe size={18} className="text-accent" />
+                      <Globe size={18} className="text-accent-text" />
                     </div>
                     <div>
-                      <p className="text-xs text-foreground/60">
+                      <p className="text-xs text-muted-foreground">
                         {t("hero.coverageLabel")}
                       </p>
                       <p className="text-sm font-semibold text-foreground">
@@ -343,14 +343,14 @@ export default function CrisisManagementPage() {
       <section className="border-y border-border bg-foreground/[0.01]">
         <div className="container mx-auto px-4 md:px-6 py-8">
           <div className="flex flex-wrap items-center justify-between gap-6">
-            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-foreground/30">
+            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
               {t("trustBar.label")}
             </span>
             <div className="flex flex-wrap items-center gap-10">
               {["wsj", "bloomberg", "reuters", "cnn", "bbc"].map((source) => (
                 <span
                   key={source}
-                  className="text-sm font-medium text-foreground/30 transition hover:text-foreground/60"
+                  className="text-sm font-medium text-muted-foreground transition hover:text-muted-foreground"
                 >
                   {t(`trustBar.${source}`)}
                 </span>
@@ -366,7 +366,7 @@ export default function CrisisManagementPage() {
           <div className="mb-20">
             <div className="flex items-end justify-between">
               <div>
-                <span className="inline-block font-mono text-xs font-semibold uppercase tracking-[0.15em] text-accent mb-4">
+                <span className="inline-block font-mono text-xs font-semibold uppercase tracking-[0.15em] text-accent-text mb-4">
                   {t("services.eyebrow")}
                 </span>
                 <h2 className="font-['Playfair_Display'] text-5xl md:text-6xl font-semibold leading-tight text-foreground">
@@ -375,7 +375,7 @@ export default function CrisisManagementPage() {
               </div>
               <Link
                 href="#consultation"
-                className="hidden md:inline-flex items-center gap-2 text-sm font-medium text-accent hover:text-foreground transition-colors"
+                className="hidden md:inline-flex items-center gap-2 text-sm font-medium text-accent-text hover:text-foreground transition-colors"
               >
                 {t("common.viewAll")} <ChevronRight size={16} />
               </Link>
@@ -392,13 +392,13 @@ export default function CrisisManagementPage() {
                 >
                   <div className="flex items-start justify-between mb-6">
                     <div className="flex size-14 items-center justify-center rounded-2xl bg-accent/10 group-hover:bg-accent/20 transition-colors">
-                      <Icon size={24} className="text-accent" />
+                      <Icon size={24} className="text-accent-text" />
                     </div>
                     <div className="text-right">
-                      <span className="block font-mono text-2xl font-bold text-accent">
+                      <span className="block font-mono text-2xl font-bold text-accent-text">
                         {service.stat}
                       </span>
-                      <span className="text-xs text-foreground/40">
+                      <span className="text-xs text-muted-foreground">
                         {service.statLabel}
                       </span>
                     </div>
@@ -406,12 +406,12 @@ export default function CrisisManagementPage() {
                   <h3 className="font-['Playfair_Display'] text-xl font-semibold text-foreground mb-3">
                     {service.title}
                   </h3>
-                  <p className="text-sm font-light text-foreground/60 leading-relaxed mb-6">
+                  <p className="text-sm font-light text-muted-foreground leading-relaxed mb-6">
                     {service.description}
                   </p>
                   <Link
                     href="#consultation"
-                    className="inline-flex items-center gap-2 text-sm font-medium text-foreground/40 group-hover:text-accent transition-colors"
+                    className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground group-hover:text-accent-text transition-colors"
                   >
                     {t("common.learnMore")}
                     <ChevronRight
@@ -433,7 +433,7 @@ export default function CrisisManagementPage() {
       >
         <div className="container mx-auto px-4 md:px-6">
           <div className="mb-20 text-center">
-            <span className="inline-block font-mono text-xs font-semibold uppercase tracking-[0.15em] text-accent mb-4">
+            <span className="inline-block font-mono text-xs font-semibold uppercase tracking-[0.15em] text-accent-text mb-4">
               {t("process.eyebrow")}
             </span>
             <h2 className="font-['Playfair_Display'] text-5xl md:text-6xl font-semibold leading-tight text-foreground">
@@ -451,7 +451,7 @@ export default function CrisisManagementPage() {
 
                 {/* Step Number */}
                 <div className="relative flex-shrink-0">
-                  <div className="flex size-14 items-center justify-center rounded-full border-2 border-accent/30 bg-background font-mono text-lg font-bold text-accent">
+                  <div className="flex size-14 items-center justify-center rounded-full border-2 border-accent/30 bg-background font-mono text-lg font-bold text-accent-text">
                     {String(step).padStart(2, "0")}
                   </div>
                 </div>
@@ -462,11 +462,11 @@ export default function CrisisManagementPage() {
                     <h3 className="font-['Playfair_Display'] text-2xl font-semibold text-foreground">
                       {t(`process.step${step}.title`)}
                     </h3>
-                    <span className="px-2 py-0.5 rounded-full bg-accent/10 text-xs font-mono text-accent">
+                    <span className="px-2 py-0.5 rounded-full bg-accent/10 text-xs font-mono text-accent-text">
                       {t(`process.step${step}.time`)}
                     </span>
                   </div>
-                  <p className="text-sm font-light text-foreground/60 leading-relaxed max-w-lg">
+                  <p className="text-sm font-light text-muted-foreground leading-relaxed max-w-lg">
                     {t(`process.step${step}.description`)}
                   </p>
                 </div>
@@ -480,7 +480,7 @@ export default function CrisisManagementPage() {
       <section className="py-24 md:py-32">
         <div className="container mx-auto px-4 md:px-6">
           <div className="mb-20 text-center">
-            <span className="inline-block font-mono text-xs font-semibold uppercase tracking-[0.15em] text-accent mb-4">
+            <span className="inline-block font-mono text-xs font-semibold uppercase tracking-[0.15em] text-accent-text mb-4">
               {t("testimonials.eyebrow")}
             </span>
             <h2 className="font-['Playfair_Display'] text-5xl md:text-6xl font-semibold leading-tight text-foreground">
@@ -500,7 +500,7 @@ export default function CrisisManagementPage() {
                 </div>
 
                 <div className="relative">
-                  <div className="flex items-center gap-1 text-accent mb-6">
+                  <div className="flex items-center gap-1 text-accent-text mb-6">
                     {[...Array(5)].map((_, i) => (
                       <svg
                         key={i}
@@ -521,15 +521,15 @@ export default function CrisisManagementPage() {
                       <p className="font-semibold text-foreground">
                         {testimonial.name}
                       </p>
-                      <p className="text-xs text-foreground/40 mt-1">
+                      <p className="text-xs text-muted-foreground mt-1">
                         {testimonial.role}
                       </p>
                     </div>
                     <div className="text-right">
-                      <span className="block font-mono text-lg font-bold text-accent">
+                      <span className="block font-mono text-lg font-bold text-accent-text">
                         {testimonial.metric}
                       </span>
-                      <span className="text-xs text-foreground/40">
+                      <span className="text-xs text-muted-foreground">
                         {testimonial.metricLabel}
                       </span>
                     </div>
@@ -552,10 +552,10 @@ export default function CrisisManagementPage() {
               { value: "24/7/365", label: t("stats.availability") },
             ].map((stat, index) => (
               <div key={index} className="text-center">
-                <span className="block font-mono text-4xl md:text-5xl font-bold text-accent mb-3">
+                <span className="block font-mono text-4xl md:text-5xl font-bold text-accent-text mb-3">
                   {stat.value}
                 </span>
-                <span className="text-sm text-foreground/40">
+                <span className="text-sm text-muted-foreground">
                   {stat.label}
                 </span>
               </div>
@@ -575,14 +575,14 @@ export default function CrisisManagementPage() {
               <div className="text-center mb-12">
                 <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-accent/30 bg-accent/5 backdrop-blur-sm mb-6">
                   <span className="flex size-2 rounded-full bg-accent animate-pulse" />
-                  <span className="font-mono text-xs font-semibold uppercase tracking-wider text-accent">
+                  <span className="font-mono text-xs font-semibold uppercase tracking-wider text-accent-text">
                     {t("consultation.eyebrow")}
                   </span>
                 </span>
                 <h2 className="font-['Playfair_Display'] text-5xl md:text-6xl font-semibold leading-tight text-foreground mb-6">
                   {t("consultation.title")}
                 </h2>
-                <p className="text-lg text-foreground/60 max-w-2xl mx-auto font-light">
+                <p className="text-lg text-muted-foreground max-w-2xl mx-auto font-light">
                   {t("consultation.description")}
                 </p>
               </div>
@@ -595,7 +595,7 @@ export default function CrisisManagementPage() {
                   >
                     <CheckCircle
                       size={24}
-                      className="mx-auto mb-3 text-accent"
+                      className="mx-auto mb-3 text-accent-text"
                     />
                     <p className="text-sm font-medium text-foreground">
                       {t(`consultation.benefits.${item}`)}
@@ -609,13 +609,13 @@ export default function CrisisManagementPage() {
                   <input
                     type="email"
                     placeholder={t("consultation.form.emailPlaceholder")}
-                    className="flex-1 bg-foreground/5 border border-border rounded-xl px-6 py-4 text-foreground placeholder:text-foreground/30 focus:border-accent focus:outline-none transition-colors"
+                    className="flex-1 bg-foreground/5 border border-border rounded-xl px-6 py-4 text-foreground placeholder:text-muted-foreground focus:border-accent focus:outline-none transition-colors"
                   />
-                  <button className="px-8 py-4 bg-accent text-accent-foreground font-semibold rounded-xl hover:bg-accent/90 transition-all duration-300 hover:shadow-lg hover:shadow-accent/25">
+                  <button className="px-8 py-4 bg-action text-action-foreground font-semibold rounded-xl hover:bg-action-hover transition-all duration-300 hover:shadow-lg hover:shadow-accent/25">
                     {t("consultation.form.submit")}
                   </button>
                 </div>
-                <p className="text-center text-xs text-foreground/40 mt-4">
+                <p className="text-center text-xs text-muted-foreground mt-4">
                   {t("consultation.form.disclaimer")}
                 </p>
               </div>

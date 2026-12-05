@@ -49,7 +49,7 @@ function StatItem({
       variants={statCardVariant}
       className={cn(
         "relative px-4 py-2 text-center sm:px-6",
-        index > 0 && "sm:border-l sm:border-white/10",
+        index > 0 && "sm:border-l sm:border-brand-off-white/10",
       )}
     >
       <p
@@ -57,18 +57,18 @@ function StatItem({
         className="font-display text-4xl font-semibold tracking-tight text-surface-ink-foreground tabular-nums sm:text-5xl lg:text-6xl"
       >
         {value}
-        <span className="text-accent">{suffix}</span>
+        <span className="text-accent-text">{suffix}</span>
       </p>
       <motion.p
         initial={{ opacity: 0 }}
         animate={startCounting ? { opacity: 1 } : { opacity: 0 }}
         transition={{ delay: 0.3, duration: 0.5 }}
-        className="mt-3 text-sm text-surface-ink-foreground/55"
+        className="mt-3 text-sm text-surface-ink-foreground/75"
       >
         {label}
       </motion.p>
       {isPlaceholder ? (
-        <p className="mt-1 text-[10px] tracking-[0.14em] text-surface-ink-foreground/35 uppercase">
+        <p className="mt-1 text-[10px] tracking-[0.14em] text-surface-ink-foreground/75 uppercase">
           Placeholder · editable
         </p>
       ) : null}

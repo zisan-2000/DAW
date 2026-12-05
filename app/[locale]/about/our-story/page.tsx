@@ -31,7 +31,7 @@ export default async function OurStoryPage() {
       {/* Hero */}
       <section className="py-20 md:py-32 bg-gradient-to-b from-accent/10 to-background">
         <div className="mx-auto max-w-7xl px-4 md:px-6">
-          <span className="inline-block text-xs font-semibold uppercase tracking-[0.16em] text-accent mb-4">
+          <span className="inline-block text-xs font-semibold uppercase tracking-[0.16em] text-accent-text mb-4">
             {t("hero.eyebrow")}
           </span>
           <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-4 max-w-3xl">
@@ -47,7 +47,7 @@ export default async function OurStoryPage() {
       <section className="py-20 md:py-32 border-t border-border">
         <div className="mx-auto max-w-7xl px-4 md:px-6">
           <div className="mb-16 text-center">
-            <span className="inline-block text-xs font-semibold uppercase tracking-[0.16em] text-accent mb-4">
+            <span className="inline-block text-xs font-semibold uppercase tracking-[0.16em] text-accent-text mb-4">
               {t("timeline.eyebrow")}
             </span>
             <h2 className="text-3xl md:text-4xl font-bold text-foreground">
@@ -62,12 +62,12 @@ export default async function OurStoryPage() {
                   <div className="absolute left-[27px] top-16 bottom-0 w-px bg-border" />
                 )}
                 <div className="relative flex-shrink-0">
-                  <div className="flex size-14 items-center justify-center rounded-full border-2 border-accent/30 bg-card font-mono text-sm font-bold text-accent">
+                  <div className="flex size-14 items-center justify-center rounded-full border-2 border-accent/30 bg-card font-mono text-sm font-bold text-accent-text">
                     {String(index + 1).padStart(2, "0")}
                   </div>
                 </div>
                 <div className="pt-3">
-                  <span className="text-xs font-semibold uppercase tracking-wider text-accent">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-accent-text">
                     {milestone.year}
                   </span>
                   <h3 className="text-xl font-semibold text-foreground mt-1 mb-2">
@@ -86,7 +86,7 @@ export default async function OurStoryPage() {
       {/* Mission */}
       <section className="py-20 md:py-32 bg-card/50 border-y border-border">
         <div className="mx-auto max-w-4xl px-4 md:px-6 text-center">
-          <span className="inline-block text-xs font-semibold uppercase tracking-[0.16em] text-accent mb-4">
+          <span className="inline-block text-xs font-semibold uppercase tracking-[0.16em] text-accent-text mb-4">
             {t("mission.eyebrow")}
           </span>
           <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-6">
@@ -102,7 +102,7 @@ export default async function OurStoryPage() {
       <section className="py-20 md:py-32">
         <div className="mx-auto max-w-7xl px-4 md:px-6">
           <div className="mb-16 text-center">
-            <span className="inline-block text-xs font-semibold uppercase tracking-[0.16em] text-accent mb-4">
+            <span className="inline-block text-xs font-semibold uppercase tracking-[0.16em] text-accent-text mb-4">
               {t("values.eyebrow")}
             </span>
             <h2 className="text-3xl md:text-4xl font-bold text-foreground">
@@ -115,7 +115,7 @@ export default async function OurStoryPage() {
               return (
                 <div key={i} className="p-6 border border-border rounded-xl bg-card">
                   <div className="flex size-11 items-center justify-center rounded-lg bg-accent/10 mb-4">
-                    <Icon size={20} className="text-accent" />
+                    <Icon size={20} className="text-accent-text" />
                   </div>
                   <h3 className="font-semibold text-foreground text-lg mb-2">{value.title}</h3>
                   <p className="text-muted-foreground">{value.description}</p>
@@ -132,7 +132,7 @@ export default async function OurStoryPage() {
           <h2 className="text-3xl font-bold text-foreground mb-4">{t("cta.title")}</h2>
           <p className="text-muted-foreground max-w-xl mx-auto mb-8">{t("cta.description")}</p>
           <Link href="/contact?type=consultation">
-            <Button className="bg-accent hover:bg-accent/90 text-accent-foreground">
+            <Button className="bg-action hover:bg-action-hover text-action-foreground">
               {t("cta.button")}
               <ArrowRight className="ml-2 h-4 w-4" />
             </Button>

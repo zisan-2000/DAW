@@ -92,7 +92,7 @@ function isAbortError(err: unknown) {
 // ---------- Skeleton helpers ----------
 const SkeletonBox: React.FC<{ className?: string }> = React.memo(
   function SkeletonBox({ className = "" }) {
-    return <div className={`animate-pulse bg-gray-200 rounded ${className}`} />;
+    return <div className={`animate-pulse bg-muted rounded ${className}`} />;
   },
 );
 SkeletonBox.displayName = "SkeletonBox";
@@ -145,16 +145,7 @@ const pct = (part: number, total: number) =>
   total <= 0 ? 0 : Math.round((part / total) * 1000) / 10;
 
 // One brand hue in steps (no rainbow).
-const PIE_COLORS = [
-  "#7c4dcc",
-  "#a283e0",
-  "#c7b3ef",
-  "#5a33a3",
-  "#8e6bd6",
-  "#3f2475",
-  "#b49ae8",
-  "#e2d7f7",
-];
+const PIE_COLORS = Array.from({ length: 8 }, (_, index) => "var(--chart-" + (index + 1) + ")");
 
 const BD_TIMEZONE = "Asia/Dhaka";
 
@@ -620,7 +611,7 @@ const AdminDashboard: React.FC = () => {
         </div>
 
         {analyticsError && (
-          <div className="mt-4 text-sm text-red-600">{analyticsError}</div>
+          <div className="mt-4 text-sm text-error">{analyticsError}</div>
         )}
 
         {/* Tabs */}
@@ -662,7 +653,7 @@ const AdminDashboard: React.FC = () => {
                     </p>
                   </div>
                   <div className="w-10 h-10 rounded-full bg-ring flex items-center justify-center">
-                    <FaEye className="text-white text-sm" />
+                    <FaEye className="text-action-foreground text-sm" />
                   </div>
                 </div>
                 <div className="h-[260px]">
@@ -681,12 +672,12 @@ const AdminDashboard: React.FC = () => {
                         >
                           <stop
                             offset="5%"
-                            stopColor="#7c4dcc"
+                            stopColor="var(--chart-1)"
                             stopOpacity={0.3}
                           />
                           <stop
                             offset="95%"
-                            stopColor="#7c4dcc"
+                            stopColor="var(--chart-1)"
                             stopOpacity={0}
                           />
                         </linearGradient>
@@ -694,7 +685,7 @@ const AdminDashboard: React.FC = () => {
                       <CartesianGrid
                         strokeDasharray="3 3"
                         vertical={false}
-                        stroke="hsl(var(--border))"
+                        stroke="var(--border)"
                         strokeOpacity={0.5}
                       />
                       <XAxis
@@ -702,7 +693,7 @@ const AdminDashboard: React.FC = () => {
                         tickLine={false}
                         axisLine={false}
                         tick={{
-                          fill: "hsl(var(--muted-foreground))",
+                          fill: "var(--muted-foreground)",
                           fontSize: 11,
                         }}
                         tickFormatter={(value) => {
@@ -715,17 +706,18 @@ const AdminDashboard: React.FC = () => {
                         tickLine={false}
                         axisLine={false}
                         tick={{
-                          fill: "hsl(var(--muted-foreground))",
+                          fill: "var(--muted-foreground)",
                           fontSize: 11,
                         }}
                       />
                       <Tooltip
+                        cursor={{ fill: "var(--muted)", stroke: "var(--border)" }}
                         contentStyle={{
                           borderRadius: "8px",
-                          border: "1px solid hsl(var(--border))",
-                          backgroundColor: "hsl(var(--popover))",
-                          color: "hsl(var(--popover-foreground))",
-                          boxShadow: "0 10px 30px rgba(0,0,0,0.25)",
+                          border: "1px solid var(--border)",
+                          backgroundColor: "var(--popover)",
+                          color: "var(--popover-foreground)",
+                          boxShadow: "0 10px 30px color-mix(in srgb, var(--shadow-ink) 25%, transparent)",
                           fontSize: "12px",
                         }}
                         formatter={(value) => [value, tr("traffic.visitorsSeries")]}
@@ -736,12 +728,12 @@ const AdminDashboard: React.FC = () => {
                       <Area
                         type="monotone"
                         dataKey="visitors"
-                        stroke="#7c4dcc"
+                        stroke="var(--chart-1)"
                         strokeWidth={3}
                         fillOpacity={1}
                         fill="url(#visitorsGradient)"
-                        dot={{ stroke: "#7c4dcc", strokeWidth: 2, r: 3 }}
-                        activeDot={{ r: 6, strokeWidth: 2, stroke: "#fff" }}
+                        dot={{ stroke: "var(--chart-1)", strokeWidth: 2, r: 3 }}
+                        activeDot={{ r: 6, strokeWidth: 2, stroke: "var(--card)" }}
                       />
                     </ComposedChart>
                   </ResponsiveContainer>
@@ -770,7 +762,7 @@ const AdminDashboard: React.FC = () => {
                     </p>
                   </div>
                   <div className="w-10 h-10 rounded-full bg-ring flex items-center justify-center">
-                    <FaRegChartBar className="text-white text-sm" />
+                    <FaRegChartBar className="text-action-foreground text-sm" />
                   </div>
                 </div>
                 <div className="h-[260px]">
@@ -789,12 +781,12 @@ const AdminDashboard: React.FC = () => {
                         >
                           <stop
                             offset="5%"
-                            stopColor="#7c4dcc"
+                            stopColor="var(--chart-1)"
                             stopOpacity={0.8}
                           />
                           <stop
                             offset="95%"
-                            stopColor="#7c4dcc"
+                            stopColor="var(--chart-1)"
                             stopOpacity={0.2}
                           />
                         </linearGradient>
@@ -802,7 +794,7 @@ const AdminDashboard: React.FC = () => {
                       <CartesianGrid
                         strokeDasharray="3 3"
                         vertical={false}
-                        stroke="hsl(var(--border))"
+                        stroke="var(--border)"
                         strokeOpacity={0.5}
                       />
                       <XAxis
@@ -810,7 +802,7 @@ const AdminDashboard: React.FC = () => {
                         tickLine={false}
                         axisLine={false}
                         tick={{
-                          fill: "hsl(var(--muted-foreground))",
+                          fill: "var(--muted-foreground)",
                           fontSize: 11,
                         }}
                         tickFormatter={(value) => {
@@ -823,17 +815,18 @@ const AdminDashboard: React.FC = () => {
                         tickLine={false}
                         axisLine={false}
                         tick={{
-                          fill: "hsl(var(--muted-foreground))",
+                          fill: "var(--muted-foreground)",
                           fontSize: 11,
                         }}
                       />
                       <Tooltip
+                        cursor={{ fill: "var(--muted)", stroke: "var(--border)" }}
                         contentStyle={{
                           borderRadius: "8px",
-                          border: "1px solid hsl(var(--border))",
-                          backgroundColor: "hsl(var(--popover))",
-                          color: "hsl(var(--popover-foreground))",
-                          boxShadow: "0 10px 30px rgba(0,0,0,0.25)",
+                          border: "1px solid var(--border)",
+                          backgroundColor: "var(--popover)",
+                          color: "var(--popover-foreground)",
+                          boxShadow: "0 10px 30px color-mix(in srgb, var(--shadow-ink) 25%, transparent)",
                           fontSize: "12px",
                         }}
                         formatter={(value) => [value, tr("traffic.pageViewsSeries")]}
@@ -906,12 +899,12 @@ const AdminDashboard: React.FC = () => {
                         >
                           <stop
                             offset="5%"
-                            stopColor="#7c4dcc"
+                            stopColor="var(--chart-1)"
                             stopOpacity={0.8}
                           />
                           <stop
                             offset="95%"
-                            stopColor="#7c4dcc"
+                            stopColor="var(--chart-1)"
                             stopOpacity={0.3}
                           />
                         </linearGradient>
@@ -919,14 +912,14 @@ const AdminDashboard: React.FC = () => {
                       <CartesianGrid
                         strokeDasharray="3 3"
                         vertical={false}
-                        stroke="#e5e7eb"
+                        stroke="var(--border)"
                         strokeOpacity={0.5}
                       />
                       <XAxis
                         dataKey="name"
                         tickLine={false}
                         axisLine={false}
-                        tick={{ fill: "#6b7280", fontSize: 11 }}
+                        tick={{ fill: "var(--muted-foreground)", fontSize: 11 }}
                         angle={-45}
                         textAnchor="end"
                         height={60}
@@ -935,13 +928,14 @@ const AdminDashboard: React.FC = () => {
                         allowDecimals={false}
                         tickLine={false}
                         axisLine={false}
-                        tick={{ fill: "#6b7280", fontSize: 11 }}
+                        tick={{ fill: "var(--muted-foreground)", fontSize: 11 }}
                       />
                       <Tooltip
+                        cursor={{ fill: "var(--muted)", stroke: "var(--border)" }}
                         contentStyle={{
                           borderRadius: "8px",
-                          border: "1px solid #e5e7eb",
-                          boxShadow: "0 4px 12px rgba(0,0,0,0.05)",
+                          border: "1px solid var(--border)",
+                          boxShadow: "0 4px 12px color-mix(in srgb, var(--shadow-ink) 5%, transparent)",
                           fontSize: "12px",
                         }}
                         formatter={(value) => [value, tr("sources.visits")]}
@@ -1064,7 +1058,7 @@ const AdminDashboard: React.FC = () => {
                               <span className="text-sm font-semibold text-foreground">
                                 {numberFormatter.format(c.count)}
                               </span>
-                              <div className="w-32 bg-gray-200 rounded-full h-2">
+                              <div className="w-32 bg-muted rounded-full h-2">
                                 <div
                                   className="bg-primary h-2 rounded-full transition-all duration-500"
                                   style={{
@@ -1149,12 +1143,13 @@ const AdminDashboard: React.FC = () => {
                             </Pie>
 
                             <Tooltip
+                              cursor={{ fill: "var(--muted)", stroke: "var(--border)" }}
                               contentStyle={{
                                 borderRadius: "8px",
-                                border: "1px solid hsl(var(--border))",
-                                backgroundColor: "hsl(var(--popover))",
-                                color: "hsl(var(--popover-foreground))",
-                                boxShadow: "0 10px 30px rgba(0,0,0,0.25)",
+                                border: "1px solid var(--border)",
+                                backgroundColor: "var(--popover)",
+                                color: "var(--popover-foreground)",
+                                boxShadow: "0 10px 30px color-mix(in srgb, var(--shadow-ink) 25%, transparent)",
                                 fontSize: "12px",
                               }}
                               formatter={(value, name) => [
@@ -1207,7 +1202,7 @@ const AdminDashboard: React.FC = () => {
                                     <div className="text-sm font-semibold text-foreground">
                                       {b.name}
                                     </div>
-                                    {/* <div className="text-xs text-gray-500">
+                                    {/* <div className="text-xs text-muted-foreground">
                                       {numberFormatter.format(b.count)} users
                                     </div> */}
                                   </div>

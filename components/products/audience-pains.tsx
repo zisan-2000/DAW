@@ -40,11 +40,11 @@ export function AudiencePains({
               )}
             >
               {variant === 'stacked' ? (
-                <span className="font-display text-sm text-accent">
+                <span className="font-display text-sm text-accent-text">
                   {String(index + 1).padStart(2, '0')}
                 </span>
               ) : (
-                <AlertCircle className="mt-0.5 size-5 shrink-0 text-accent" aria-hidden />
+                <AlertCircle className="mt-0.5 size-5 shrink-0 text-accent-text" aria-hidden />
               )}
               <span className="text-sm leading-relaxed text-muted-foreground">
                 {item}

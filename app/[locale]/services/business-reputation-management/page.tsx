@@ -70,8 +70,8 @@ export default function BusinessReputationManagementPage() {
 
         <div className="relative mx-auto grid min-h-[680px] max-w-7xl items-center gap-14 px-4 py-24 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:px-8">
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.06] px-4 py-2 text-sm font-medium backdrop-blur-xl">
-              <ShieldCheck className="size-4 text-accent" />
+            <div className="inline-flex items-center gap-2 rounded-full border border-brand-off-white/10 bg-brand-off-white/[0.06] px-4 py-2 text-sm font-medium backdrop-blur-xl">
+              <ShieldCheck className="size-4 text-accent-text" />
               {t('hero.eyebrow')}
             </div>
 
@@ -86,7 +86,7 @@ export default function BusinessReputationManagementPage() {
             <div className="mt-10 flex flex-col gap-4 sm:flex-row">
               <Link
                 href="/contact?type=consultation"
-                className="group inline-flex min-h-13 items-center justify-center gap-2 rounded-full bg-accent px-7 py-3.5 text-sm font-semibold text-accent-foreground shadow-2xl transition duration-300 hover:-translate-y-0.5 hover:brightness-105"
+                className="group inline-flex min-h-13 items-center justify-center gap-2 rounded-full bg-action px-7 py-3.5 text-sm font-semibold text-action-foreground shadow-2xl transition duration-300 hover:-translate-y-0.5 hover:brightness-105"
               >
                 {t('hero.primaryCta')}
 
@@ -95,20 +95,20 @@ export default function BusinessReputationManagementPage() {
 
               <Link
                 href="#business-solutions"
-                className="inline-flex min-h-13 items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.05] px-7 py-3.5 text-sm font-semibold backdrop-blur-xl transition hover:border-accent/50 hover:bg-accent/10"
+                className="inline-flex min-h-13 items-center justify-center gap-2 rounded-full border border-brand-off-white/15 bg-brand-off-white/[0.05] px-7 py-3.5 text-sm font-semibold backdrop-blur-xl transition hover:border-accent/50 hover:bg-accent/10"
               >
                 {t('hero.secondaryCta')}
               </Link>
             </div>
 
-            <div className="mt-12 flex flex-wrap gap-x-8 gap-y-4 border-t border-white/10 pt-7">
+            <div className="mt-12 flex flex-wrap gap-x-8 gap-y-4 border-t border-brand-off-white/10 pt-7">
               {heroBadges.map((key) => (
                 <div
                   key={key}
                   className="flex items-center gap-2 text-sm text-surface-ink-foreground/65"
                 >
                   <span className="flex size-5 items-center justify-center rounded-full bg-accent/15">
-                    <Check className="size-3 text-accent" />
+                    <Check className="size-3 text-accent-text" />
                   </span>
 
                   {t(`hero.badges.${key}`)}
@@ -121,16 +121,16 @@ export default function BusinessReputationManagementPage() {
             <div className="absolute -inset-12 rounded-full bg-accent/10 blur-3xl" />
 
             {/* <div className="relative mx-auto max-w-[470px]">
-              <div className="overflow-hidden rounded-[2.5rem] border border-white/10 bg-white/[0.06] p-3 shadow-2xl backdrop-blur-xl">
+              <div className="overflow-hidden rounded-[2.5rem] border border-brand-off-white/10 bg-brand-off-white/[0.06] p-3 shadow-2xl backdrop-blur-xl">
                 <img
                   src="/images/reputation/business/hero-card.jpg"
                   alt={t('hero.imageAlt')}
                   className="aspect-[4/4.6] w-full rounded-[2rem] object-cover"
                 />
 
-                <div className="absolute inset-x-8 bottom-8 rounded-2xl border border-white/10 bg-surface-ink/75 p-5 backdrop-blur-xl">
+                <div className="absolute inset-x-8 bottom-8 rounded-2xl border border-brand-off-white/10 bg-surface-ink/75 p-5 backdrop-blur-xl">
                   <div className="flex items-center gap-4">
-                    <div className="flex size-12 items-center justify-center rounded-2xl bg-accent text-accent-foreground">
+                    <div className="flex size-12 items-center justify-center rounded-2xl bg-action text-action-foreground">
                       <BarChart3 className="size-6" />
                     </div>
 
@@ -140,7 +140,7 @@ export default function BusinessReputationManagementPage() {
                         {t('introduction.metricLabel')}
                       </p>
 
-                      <p className="mt-1 text-sm text-surface-ink-foreground/55">
+                      <p className="mt-1 text-sm text-surface-ink-foreground/75">
                         Search, reviews, media and sentiment
                       </p>
                     </div>
@@ -148,9 +148,9 @@ export default function BusinessReputationManagementPage() {
                 </div>
               </div>
 
-              <div className="absolute -left-8 top-20 rounded-2xl border border-white/10 bg-surface-ink/75 px-5 py-4 shadow-xl backdrop-blur-xl">
-                <p className="text-2xl font-semibold text-accent">24/7</p>
-                <p className="mt-1 text-xs text-surface-ink-foreground/60">
+              <div className="absolute -left-8 top-20 rounded-2xl border border-brand-off-white/10 bg-surface-ink/75 px-5 py-4 shadow-xl backdrop-blur-xl">
+                <p className="text-2xl font-semibold text-accent-text">24/7</p>
+                <p className="mt-1 text-xs text-surface-ink-foreground/75">
                   Reputation monitoring
                 </p>
               </div>
@@ -177,7 +177,7 @@ export default function BusinessReputationManagementPage() {
 
             <div className="absolute -bottom-8 -right-3 hidden rounded-3xl border border-border bg-card p-5 shadow-2xl sm:block">
               <div className="flex items-center gap-4">
-                <div className="flex size-12 items-center justify-center rounded-2xl bg-accent text-accent-foreground">
+                <div className="flex size-12 items-center justify-center rounded-2xl bg-action text-action-foreground">
                   <Eye className="size-6" />
                 </div>
 
@@ -195,7 +195,7 @@ export default function BusinessReputationManagementPage() {
           </div>
 
           <div>
-            <div className="inline-flex items-center gap-2 rounded-full border border-accent/20 bg-accent/10 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-accent">
+            <div className="inline-flex items-center gap-2 rounded-full border border-accent/20 bg-accent/10 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-accent-text">
               <ShieldCheck className="size-3.5" />
               {t('introduction.eyebrow')}
             </div>
@@ -217,7 +217,7 @@ export default function BusinessReputationManagementPage() {
       <section className="border-y border-border bg-surface-muted py-24 sm:py-28">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-4xl text-center">
-            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
+            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-accent-text">
               {t('overview.eyebrow')}
             </span>
 
@@ -228,7 +228,7 @@ export default function BusinessReputationManagementPage() {
 
           <div className="mt-12 grid gap-8 lg:grid-cols-[0.72fr_1.28fr]">
             <div className="rounded-[2rem] bg-surface-ink p-8 text-surface-ink-foreground sm:p-10">
-              <div className="flex size-14 items-center justify-center rounded-2xl bg-accent text-accent-foreground">
+              <div className="flex size-14 items-center justify-center rounded-2xl bg-action text-action-foreground">
                 <Sparkles className="size-6" />
               </div>
 
@@ -266,7 +266,7 @@ export default function BusinessReputationManagementPage() {
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-3xl text-center">
-            <div className="inline-flex items-center gap-2 rounded-full border border-accent/20 bg-accent/10 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-accent">
+            <div className="inline-flex items-center gap-2 rounded-full border border-accent/20 bg-accent/10 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-accent-text">
               <Sparkles className="size-3.5" />
               {t('solutions.eyebrow')}
             </div>
@@ -306,12 +306,12 @@ export default function BusinessReputationManagementPage() {
 
                       <div className="absolute inset-0 bg-gradient-to-t from-surface-ink/75 via-surface-ink/10 to-transparent" />
 
-                      <span className="absolute left-7 top-6 text-7xl font-semibold tracking-tighter text-white/25">
+                      <span className="absolute left-7 top-6 text-7xl font-semibold tracking-tighter text-brand-off-white/25">
                         {solution.number}
                       </span>
 
-                      <div className="absolute bottom-6 left-6 flex items-center gap-3 rounded-2xl border border-white/10 bg-surface-ink/75 px-4 py-3 text-surface-ink-foreground backdrop-blur-xl">
-                        <Icon className="size-5 text-accent" />
+                      <div className="absolute bottom-6 left-6 flex items-center gap-3 rounded-2xl border border-brand-off-white/10 bg-surface-ink/75 px-4 py-3 text-surface-ink-foreground backdrop-blur-xl">
+                        <Icon className="size-5 text-accent-text" />
 
                         <span className="text-sm font-semibold">
                           {t(
@@ -331,11 +331,11 @@ export default function BusinessReputationManagementPage() {
                       </div>
 
                       <div className="relative">
-                        <div className="flex size-13 items-center justify-center rounded-2xl border border-accent/20 bg-accent/10 text-accent">
+                        <div className="flex size-13 items-center justify-center rounded-2xl border border-accent/20 bg-accent/10 text-accent-text">
                           <Icon className="size-5" />
                         </div>
 
-                        <span className="mt-7 block text-xs font-semibold uppercase tracking-[0.18em] text-accent">
+                        <span className="mt-7 block text-xs font-semibold uppercase tracking-[0.18em] text-accent-text">
                           {t(
                             `solutions.items.${solution.key}.eyebrow`,
                           )}
@@ -358,7 +358,7 @@ export default function BusinessReputationManagementPage() {
                               className="flex items-start gap-3 rounded-xl bg-surface-muted px-4 py-3 text-sm text-muted-foreground"
                             >
                               <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-accent/15">
-                                <Check className="size-3 text-accent" />
+                                <Check className="size-3 text-accent-text" />
                               </span>
 
                               {t(
@@ -389,7 +389,7 @@ export default function BusinessReputationManagementPage() {
 
             <div className="relative grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
               <div>
-                <span className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
+                <span className="text-xs font-semibold uppercase tracking-[0.2em] text-accent-text">
                   {t('cta.eyebrow')}
                 </span>
 
@@ -397,13 +397,13 @@ export default function BusinessReputationManagementPage() {
                   {t('cta.title')}
                 </h2>
 
-                <p className="mt-6 max-w-2xl leading-8 text-surface-ink-foreground/60">
+                <p className="mt-6 max-w-2xl leading-8 text-surface-ink-foreground/75">
                   {t('cta.description')}
                 </p>
 
                 <Link
                   href="/contact?type=consultation"
-                  className="group mt-9 inline-flex min-h-14 items-center justify-center gap-2 rounded-full bg-accent px-8 py-4 text-sm font-semibold text-accent-foreground shadow-2xl transition hover:-translate-y-0.5 hover:brightness-105"
+                  className="group mt-9 inline-flex min-h-14 items-center justify-center gap-2 rounded-full bg-action px-8 py-4 text-sm font-semibold text-action-foreground shadow-2xl transition hover:-translate-y-0.5 hover:brightness-105"
                 >
                   {t('cta.primaryCta')}
 
@@ -434,15 +434,15 @@ export default function BusinessReputationManagementPage() {
                   return (
                     <article
                       key={item.title}
-                      className="flex gap-4 rounded-2xl border border-white/10 bg-white/[0.05] p-5 backdrop-blur-xl"
+                      className="flex gap-4 rounded-2xl border border-brand-off-white/10 bg-brand-off-white/[0.05] p-5 backdrop-blur-xl"
                     >
-                      <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-accent/15 text-accent">
+                      <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-accent/15 text-accent-text">
                         <Icon className="size-5" />
                       </div>
 
                       <div>
                         <h3 className="font-semibold">{item.title}</h3>
-                        <p className="mt-1 text-sm leading-6 text-surface-ink-foreground/55">
+                        <p className="mt-1 text-sm leading-6 text-surface-ink-foreground/75">
                           {item.text}
                         </p>
                       </div>

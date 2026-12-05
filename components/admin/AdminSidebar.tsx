@@ -79,7 +79,7 @@ const AdminSidebar = ({
           className="flex min-w-0 items-center gap-3"
           title={t("shell.brandTitle")}
         >
-          <span className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white shadow-[0_0_0_3px_#ffffff26]">
+          <span className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-brand-off-white shadow-[0_0_0_3px_color-mix(in_srgb,var(--color-off-white)_15%,transparent)]">
             <Image
               src="/logo.png"
               alt=""
@@ -194,7 +194,7 @@ const AdminSidebar = ({
               className="size-9 shrink-0 rounded-lg object-cover"
             />
           ) : (
-            <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary text-xs font-bold text-white">
+            <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary text-xs font-bold text-primary-foreground">
               {initials(user?.name)}
             </span>
           )}

@@ -20,11 +20,6 @@ export const AGENCY_CONFIG = {
     youtube: "https://youtube.com",
   },
   calendly: "[https://calendly.com/your-calendar]",
-  colors: {
-    primary: "#1a1f2e",
-    secondary: "#f3f5f8",
-    accent: "#2eb8a6",
-  },
 };
 
 /** Homepage copy — edit in one place */

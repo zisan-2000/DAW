@@ -33,8 +33,8 @@ export default async function BlogPostPage({ params }: BlogPostProps) {
     <article>
       <header className="border-b border-border py-16 md:py-20">
         <div className="mx-auto max-w-2xl px-4 md:px-6">
-          <Link href="/blog" className="text-sm font-medium text-accent hover:underline">Back to blog</Link>
-          {post.category && <p className="mt-4 text-sm font-semibold text-accent">{post.category}</p>}
+          <Link href="/blog" className="text-sm font-medium text-accent-text hover:underline">Back to blog</Link>
+          {post.category && <p className="mt-4 text-sm font-semibold text-accent-text">{post.category}</p>}
           <h1 className="my-4 text-4xl font-bold text-foreground md:text-5xl">{post.title}</h1>
           <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
             <time className="flex items-center gap-2" dateTime={post.date.toISOString()}>

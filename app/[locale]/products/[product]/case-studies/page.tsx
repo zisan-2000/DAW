@@ -137,7 +137,7 @@ export default async function ProductCaseStudiesPage({ params }: PageProps) {
       <section className="border-t border-border/70 py-16 md:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-10">
-            <p className="text-[11px] tracking-[0.16em] text-accent uppercase">
+            <p className="text-[11px] tracking-[0.16em] text-accent-text uppercase">
               {t('ui.archiveEntries', { count: studies.length })}
             </p>
             <h2 className="font-display mt-2 text-3xl font-semibold tracking-tight text-foreground">

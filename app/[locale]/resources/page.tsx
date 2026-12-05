@@ -40,7 +40,7 @@ export default async function ResourcesPage() {
       {/* Hero */}
       <section className="py-20 md:py-32 bg-gradient-to-b from-accent/10 to-background">
         <div className="mx-auto max-w-7xl px-4 md:px-6">
-          <span className="inline-block text-xs font-semibold uppercase tracking-[0.16em] text-accent mb-4">
+          <span className="inline-block text-xs font-semibold uppercase tracking-[0.16em] text-accent-text mb-4">
             {t("hero.eyebrow")}
           </span>
           <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-4 max-w-3xl">
@@ -56,7 +56,7 @@ export default async function ResourcesPage() {
       <section className="py-20 md:py-32 border-t border-border">
         <div className="mx-auto max-w-7xl px-4 md:px-6">
           <div className="mb-16 text-center">
-            <span className="inline-block text-xs font-semibold uppercase tracking-[0.16em] text-accent mb-4">
+            <span className="inline-block text-xs font-semibold uppercase tracking-[0.16em] text-accent-text mb-4">
               {t("categories.eyebrow")}
             </span>
             <h2 className="text-3xl md:text-4xl font-bold text-foreground">
@@ -72,7 +72,7 @@ export default async function ResourcesPage() {
                   className="group p-6 border border-border rounded-xl bg-card transition-colors hover:border-accent/40"
                 >
                   <div className="flex size-11 items-center justify-center rounded-lg bg-accent/10 mb-4">
-                    <Icon size={20} className="text-accent" />
+                    <Icon size={20} className="text-accent-text" />
                   </div>
                   <h3 className="font-semibold text-foreground text-lg mb-2">
                     {category.title}
@@ -89,7 +89,7 @@ export default async function ResourcesPage() {
       <section className="py-20 md:py-32 bg-card/50 border-y border-border">
         <div className="mx-auto max-w-4xl px-4 md:px-6">
           <div className="mb-16 text-center">
-            <span className="inline-block text-xs font-semibold uppercase tracking-[0.16em] text-accent mb-4">
+            <span className="inline-block text-xs font-semibold uppercase tracking-[0.16em] text-accent-text mb-4">
               {t("articles.eyebrow")}
             </span>
             <h2 className="text-3xl md:text-4xl font-bold text-foreground">
@@ -112,7 +112,7 @@ export default async function ResourcesPage() {
                     {article.readTime}
                   </span>
                 </div>
-                <ArrowRight size={18} className="mt-1 shrink-0 text-accent" />
+                <ArrowRight size={18} className="mt-1 shrink-0 text-accent-text" />
               </div>
             ))}
           </div>
@@ -125,7 +125,7 @@ export default async function ResourcesPage() {
           <h2 className="text-3xl font-bold text-foreground mb-4">{t("cta.title")}</h2>
           <p className="text-muted-foreground max-w-xl mx-auto mb-8">{t("cta.description")}</p>
           <Link href="/contact">
-            <Button className="bg-accent hover:bg-accent/90 text-accent-foreground">
+            <Button className="bg-action hover:bg-action-hover text-action-foreground">
               {t("cta.button")}
               <ArrowRight className="ml-2 h-4 w-4" />
             </Button>

@@ -51,14 +51,14 @@ const AdminHeaderMobile = ({ toggleSidebar, title, user }: AdminHeaderMobileProp
 
           <button className="relative p-2 rounded-lg hover:bg-muted transition">
             <Bell size={18} />
-            <span className="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full" />
+            <span className="absolute top-1 right-1 w-2 h-2 bg-brand-orange rounded-full" />
           </button>
 
           <div
             className="ml-1 w-8 h-8 rounded-full flex items-center justify-center overflow-hidden"
             style={{
               background:
-                'linear-gradient(135deg, hsl(var(--primary)), hsl(var(--chart-2)))',
+                'linear-gradient(135deg, var(--action), var(--action-hover))',
             }}
           >
             {user?.image ? (
@@ -68,7 +68,7 @@ const AdminHeaderMobile = ({ toggleSidebar, title, user }: AdminHeaderMobileProp
                 className="w-full h-full object-cover"
               />
             ) : (
-              <User size={16} className="text-white" />
+              <User size={16} className="text-action-foreground" />
             )}
           </div>
         </div>

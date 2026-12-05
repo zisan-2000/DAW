@@ -155,8 +155,8 @@ export function ServicesGridSection() {
                     className={cn(
                       'flex size-9 shrink-0 items-center justify-center rounded-full border transition-all',
                       isActive
-                        ? 'border-transparent bg-accent text-accent-foreground'
-                        : 'border-border text-muted-foreground group-hover:border-accent/30 group-hover:text-accent',
+                        ? 'border-transparent bg-action text-action-foreground'
+                        : 'border-border text-muted-foreground group-hover:border-accent/30 group-hover:text-accent-text',
                     )}
                   >
                     <ArrowUpRight className="size-4" aria-hidden />
@@ -192,7 +192,7 @@ export function ServicesGridSection() {
 
                             <Link
                               href={service.href}
-                              className="inline-flex shrink-0 items-center justify-center rounded-full bg-accent px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-accent-foreground transition-transform hover:scale-[1.03]"
+                              className="inline-flex shrink-0 items-center justify-center rounded-full bg-action px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-action-foreground transition-transform hover:scale-[1.03]"
                             >
                               {t('learnMore')}
                             </Link>
@@ -205,7 +205,7 @@ export function ServicesGridSection() {
                                   <span className="flex items-center justify-between gap-3 py-3 text-sm font-medium text-surface-ink-foreground/85">
                                     {capability}
                                     <ArrowUpRight
-                                      className="size-3.5 shrink-0 text-surface-ink-foreground/40"
+                                      className="size-3.5 shrink-0 text-surface-ink-foreground/75"
                                       aria-hidden
                                     />
                                   </span>

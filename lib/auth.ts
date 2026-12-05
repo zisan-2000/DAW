@@ -98,7 +98,7 @@ export const authOptions: NextAuthOptions = {
       // reset from Admin → Users takes effect immediately instead of when the JWT expires.
       const current = await db.user.findUnique({
         where: { id: token.id },
-        select: { role: true, isActive: true, sessionVersion: true, name: true, email: true },
+        select: { role: true, isActive: true, sessionVersion: true, name: true, email: true, image: true },
       });
       if (!current || !current.isActive || current.sessionVersion !== (token.sv ?? 0)) {
         return { revoked: true };
@@ -106,6 +106,7 @@ export const authOptions: NextAuthOptions = {
       token.role = current.role;
       token.name = current.name;
       token.email = current.email;
+      token.picture = current.image;
       return token;
     },
 

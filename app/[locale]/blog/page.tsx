@@ -27,7 +27,7 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {posts.map((post) => (
                 <Link key={post.slug} href={`/blog/${encodeURIComponent(post.slug)}`} className="flex h-full flex-col rounded-xl border border-border bg-card p-6 transition-colors hover:border-accent/50">
-                  {post.category && <p className="mb-2 text-xs font-semibold text-accent">{post.category}</p>}
+                  {post.category && <p className="mb-2 text-xs font-semibold text-accent-text">{post.category}</p>}
                   <h2 className="mb-3 font-semibold text-foreground">{post.title}</h2>
                   <p className="mb-4 flex-1 text-sm text-muted-foreground">{post.summary}</p>
                   <time dateTime={post.date} className="flex items-center gap-2 border-t border-border pt-4 text-xs text-muted-foreground">

@@ -71,7 +71,7 @@ export default async function ServicePage({ params }: PageProps) {
             {service.description}
           </p>
           <Link href="/contact?type=consultation">
-            <Button className="bg-accent text-accent-foreground hover:bg-accent/90">
+            <Button className="bg-action text-action-foreground hover:bg-action-hover">
               Start Your Project
               <ArrowRight className="ml-2 h-4 w-4" />
             </Button>
@@ -89,7 +89,7 @@ export default async function ServicePage({ params }: PageProps) {
               <ul className="space-y-4">
                 {service.capabilities.slice(0, 4).map((cap) => (
                   <li key={cap} className="flex gap-3">
-                    <span className="text-accent">✓</span>
+                    <span className="text-accent-text">✓</span>
                     <span className="text-muted-foreground">{cap}</span>
                   </li>
                 ))}
@@ -118,13 +118,13 @@ export default async function ServicePage({ params }: PageProps) {
               {relatedCaseStudies.map((cs) => (
                 <Link key={cs.id} href={`/about/case-studies/${cs.slug}`}>
                   <div className="cursor-pointer rounded-xl border border-border bg-background p-6 transition-all hover:border-accent/50">
-                    <h3 className="mb-2 font-semibold text-foreground hover:text-accent">
+                    <h3 className="mb-2 font-semibold text-foreground hover:text-accent-text">
                       {cs.title}
                     </h3>
                     <p className="mb-4 text-sm text-muted-foreground">
                       {cs.summary}
                     </p>
-                    <p className="text-sm text-accent">View Case Study →</p>
+                    <p className="text-sm text-accent-text">View Case Study →</p>
                   </div>
                 </Link>
               ))}
@@ -142,7 +142,7 @@ export default async function ServicePage({ params }: PageProps) {
             Let&apos;s discuss how we can help you achieve your goals
           </p>
           <Link href="/contact?type=consultation">
-            <Button className="bg-accent text-accent-foreground hover:bg-accent/90">
+            <Button className="bg-action text-action-foreground hover:bg-action-hover">
               Schedule a Free Consultation
               <ArrowRight className="ml-2 h-4 w-4" />
             </Button>

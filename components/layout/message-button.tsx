@@ -137,7 +137,7 @@ export function MessageButton() {
           setError(false);
           setIsOpen((current) => !current);
         }}
-        className="fixed right-8 bottom-24 z-50 flex size-12 items-center justify-center rounded-full bg-accent text-accent-foreground shadow-lg transition-transform hover:scale-110"
+        className="fixed right-8 bottom-24 z-50 flex size-12 items-center justify-center rounded-full bg-action text-action-foreground shadow-lg transition-transform hover:scale-110"
         aria-label={isOpen ? t("close") : t("open")}
         aria-expanded={isOpen}
       >
@@ -213,7 +213,7 @@ export function MessageButton() {
                     type="submit"
                     disabled={busy}
                     aria-busy={busy}
-                    className="flex w-full items-center justify-center gap-2 rounded-lg bg-accent px-4 py-2.5 text-sm font-semibold text-accent-foreground hover:bg-accent/90 disabled:opacity-60"
+                    className="flex w-full items-center justify-center gap-2 rounded-lg bg-action px-4 py-2.5 text-sm font-semibold text-action-foreground hover:bg-action-hover disabled:opacity-60"
                   >
                     {t("send")} <Send size={15} aria-hidden />
                   </button>

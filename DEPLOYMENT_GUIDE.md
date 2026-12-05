@@ -20,11 +20,7 @@ export const AGENCY_CONFIG = {
 
 ### 2. Update Colors
 
-Edit `/app/globals.css` to change the accent color (currently orange/red):
-
-```css
---accent: oklch(0.6 0.22 30); /* Change this to your brand color */
-```
+The shared palette is defined in `app/theme.css`. Both the public and staff stylesheets import it. Use semantic tokens such as `--background`, `--foreground`, `--accent` and `--ring` for UI colors.
 
 ### 3. Environment Variables
 

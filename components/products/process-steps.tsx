@@ -32,7 +32,7 @@ export function ProcessSteps({
             />
             {steps.map((step, index) => (
               <li key={step.title} className="relative flex gap-5 py-5 md:gap-8">
-                <span className="relative z-10 flex size-11 shrink-0 items-center justify-center rounded-full border border-accent/40 bg-background font-display text-sm font-semibold text-accent shadow-sm">
+                <span className="relative z-10 flex size-11 shrink-0 items-center justify-center rounded-full border border-accent/40 bg-background font-display text-sm font-semibold text-accent-text shadow-sm">
                   {String(index + 1).padStart(2, '0')}
                 </span>
                 <div className="min-w-0 flex-1 rounded-2xl border border-border bg-card p-5 md:p-6">
@@ -87,7 +87,7 @@ export function ProcessSteps({
                   />
                 ) : null}
                 <div className="relative z-10 rounded-2xl border border-accent/20 bg-card p-5 shadow-sm">
-                  <p className="text-[10px] tracking-[0.16em] text-accent uppercase">
+                  <p className="text-[10px] tracking-[0.16em] text-accent-text uppercase">
                     {t('stage', { n: index + 1 })}
                   </p>
                   <h3 className="font-display mt-3 text-base font-semibold text-foreground">

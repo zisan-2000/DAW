@@ -114,7 +114,7 @@ export function FeaturedCaseStudiesSection() {
 
           <div className="absolute -left-44 bottom-40 size-[420px] rounded-full bg-surface-ink/[0.04] blur-[130px]" />
 
-          <div className="absolute inset-0 bg-[linear-gradient(to_right,color-mix(in_oklab,var(--foreground)_3%,transparent)_1px,transparent_1px),linear-gradient(to_bottom,color-mix(in_oklab,var(--foreground)_3%,transparent)_1px,transparent_1px)] bg-[size:72px_72px] [mask-image:linear-gradient(to_bottom,black,transparent_96%)]" />
+          <div className="absolute inset-0 bg-[linear-gradient(to_right,color-mix(in_oklab,var(--foreground)_3%,transparent)_1px,transparent_1px),linear-gradient(to_bottom,color-mix(in_oklab,var(--foreground)_3%,transparent)_1px,transparent_1px)] bg-[size:72px_72px] [mask-image:linear-gradient(to_bottom,var(--color-espresso),transparent_96%)]" />
         </div>
 
         <Container>
@@ -133,7 +133,7 @@ export function FeaturedCaseStudiesSection() {
                 once: true,
                 amount: 0.5,
               }}
-              className="mx-auto mb-5 flex w-fit items-center gap-2 rounded-full border border-accent/20 bg-accent/[0.07] px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-accent"
+              className="mx-auto mb-5 flex w-fit items-center gap-2 rounded-full border border-accent/20 bg-accent/[0.07] px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-accent-text"
             >
               <Sparkles className="size-3.5" />
               {t('eyebrow')}
@@ -359,22 +359,22 @@ function CaseStudyCard({
         <div className="absolute inset-0 bg-gradient-to-r from-surface-ink/25 via-transparent to-accent/[0.08]" />
 
         <div className="absolute left-6 top-6 z-10 flex items-center gap-3 sm:left-8 sm:top-8">
-          <span className="flex size-11 items-center justify-center rounded-xl border border-white/20 bg-black/25 text-white shadow-xl backdrop-blur-md">
+          <span className="flex size-11 items-center justify-center rounded-xl border border-brand-off-white/20 bg-overlay/25 text-brand-off-white shadow-xl backdrop-blur-md">
             <Icon className="size-5" />
           </span>
 
-          <span className="rounded-full border border-white/20 bg-black/25 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-white backdrop-blur-md">
+          <span className="rounded-full border border-brand-off-white/20 bg-overlay/25 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-brand-off-white backdrop-blur-md">
             {translations.category}
           </span>
         </div>
 
         <div className="absolute inset-x-0 bottom-0 z-10 p-7 sm:p-9 lg:p-10">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-accent">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-accent-text">
             {translations.caseStudy}{' '}
             {String(index + 1).padStart(2, '0')}
           </p>
 
-          <h3 className="mt-3 max-w-md font-display text-2xl font-semibold leading-tight tracking-[-0.035em] text-white sm:text-3xl">
+          <h3 className="mt-3 max-w-md font-display text-2xl font-semibold leading-tight tracking-[-0.035em] text-brand-off-white sm:text-3xl">
             {translations.title}
           </h3>
 
@@ -400,7 +400,7 @@ function CaseStudyCard({
         </span>
 
         <div className="relative z-10">
-          <span className="inline-flex items-center gap-2 rounded-full border border-accent/20 bg-accent/[0.07] px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-accent">
+          <span className="inline-flex items-center gap-2 rounded-full border border-accent/20 bg-accent/[0.07] px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-accent-text">
             <ShieldCheck className="size-3" />
             {translations.reputationCaseStudy}
           </span>
@@ -473,7 +473,7 @@ function CaseStudyContentBlock({
           className={cn(
             'font-display text-xs font-semibold',
             highlighted
-              ? 'text-accent'
+              ? 'text-accent-text'
               : 'text-muted-foreground',
           )}
         >
@@ -490,7 +490,7 @@ function CaseStudyContentBlock({
         />
 
         {highlighted ? (
-          <ShieldCheck className="size-4 text-accent" />
+          <ShieldCheck className="size-4 text-accent-text" />
         ) : null}
       </div>
 
@@ -511,7 +511,7 @@ function ResultBadge({
   value: string
 }) {
   return (
-    <span className="rounded-full border border-white/20 bg-black/30 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.11em] text-white backdrop-blur-md">
+    <span className="rounded-full border border-brand-off-white/20 bg-overlay/30 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.11em] text-brand-off-white backdrop-blur-md">
       {value}
     </span>
   )

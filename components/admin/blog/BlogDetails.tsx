@@ -61,11 +61,11 @@ function sanitizeBlogHtml(value: string) {
 const RelatedBlogsCard = () => (
   <div className="sticky top-6 rounded-2xl border border-border bg-card backdrop-blur-sm shadow-sm overflow-hidden">
     {/* Header */}
-    <div className="flex items-center gap-3 px-6 py-5 border-b border-white/10 bg-primary">
+    <div className="flex items-center gap-3 px-6 py-5 border-b border-brand-off-white/10 bg-primary">
       <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-card/15">
-        <BookOpen className="h-5 w-5 text-white" />
+        <BookOpen className="h-5 w-5 text-primary-foreground" />
       </div>
-      <h3 className="text-base font-semibold tracking-wide text-white">
+      <h3 className="text-base font-semibold tracking-wide text-primary-foreground">
         Related Reading
       </h3>
     </div>

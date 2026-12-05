@@ -2,6 +2,8 @@
 import { cn } from "@/lib/utils";
 import React, { useEffect, useRef, useState, useCallback } from "react";
 
+const defaultColors = ["var(--foreground)", "var(--accent)", "var(--muted-foreground)"];
+
 interface CanvasTextProps {
   text: string;
   className?: string;
@@ -28,8 +30,8 @@ function resolveColor(color: string): string {
 export function CanvasText({
   text,
   className = "",
-  backgroundClassName = "bg-white dark:bg-neutral-950",
-  colors = ["#ff6b6b", "#4ecdc4", "#45b7d1", "#96ceb4", "#ffeaa7", "#dfe6e9"],
+  backgroundClassName = "bg-background",
+  colors = defaultColors,
   animationDuration = 5,
   lineWidth = 1.5,
   lineGap = 10,
@@ -41,7 +43,7 @@ export function CanvasText({
   const bgRef = useRef<HTMLSpanElement>(null);
   const animationRef = useRef<number>(0);
   const startTimeRef = useRef<number>(0);
-  const [bgColor, setBgColor] = useState("#0a0a0a");
+  const [bgColor, setBgColor] = useState("");
   const [resolvedColors, setResolvedColors] = useState<string[]>([]);
   const [dimensions, setDimensions] = useState({ width: 0, height: 0 });
   const [font, setFont] = useState("");
@@ -95,6 +97,7 @@ export function CanvasText({
     const canvas = canvasRef.current;
     if (
       !canvas ||
+      !bgColor ||
       resolvedColors.length === 0 ||
       dimensions.width === 0 ||
       !font
@@ -130,7 +133,7 @@ export function CanvasText({
       ctx.font = font;
       ctx.textBaseline = "alphabetic";
       ctx.textAlign = "left";
-      ctx.fillStyle = "#000";
+      ctx.fillStyle = resolvedColors[0];
       ctx.fillText(text, 0, baselineY);
 
       ctx.globalCompositeOperation = "source-in";

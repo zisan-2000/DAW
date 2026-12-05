@@ -113,7 +113,7 @@ export function TestimonialsSection() {
             Client testimonials carousel
           </p>
 
-          <div className="overflow-hidden rounded-3xl border border-white/10 bg-white/3">
+          <div className="overflow-hidden rounded-3xl border border-brand-off-white/10 bg-brand-off-white/3">
             <AnimatePresence mode="wait">
               <motion.blockquote
                 key={active.id}
@@ -124,7 +124,7 @@ export function TestimonialsSection() {
                 className="px-6 py-8 sm:px-10 sm:py-12 lg:px-14"
               >
                 {active.isSample ? (
-                  <p className="mb-5 text-[10px] tracking-[0.16em] text-accent uppercase">
+                  <p className="mb-5 text-[10px] tracking-[0.16em] text-accent-text uppercase">
                     {t('sampleBadge')}
                   </p>
                 ) : null}
@@ -135,19 +135,19 @@ export function TestimonialsSection() {
 
                 <footer className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                   <div className="flex items-center gap-3">
-                    <span className="flex size-11 items-center justify-center rounded-full border border-accent/30 bg-accent/10 font-display text-sm font-semibold text-accent">
+                    <span className="flex size-11 items-center justify-center rounded-full border border-accent/30 bg-accent/10 font-display text-sm font-semibold text-accent-text">
                       {active.initials}
                     </span>
                     <div>
                       <cite className="font-display not-italic text-base font-semibold text-surface-ink-foreground">
                         {activeName}
                       </cite>
-                      <p className="text-sm text-surface-ink-foreground/55">
+                      <p className="text-sm text-surface-ink-foreground/75">
                         {tItem(`${activeId}.role`)}, {tItem(`${activeId}.company`)}
                       </p>
                     </div>
                   </div>
-                  <span className="w-fit rounded-full border border-white/15 px-3 py-1 text-xs text-surface-ink-foreground/60">
+                  <span className="w-fit rounded-full border border-brand-off-white/15 px-3 py-1 text-xs text-surface-ink-foreground/75">
                     {tItem(`${activeId}.serviceCategory`)}
                   </span>
                 </footer>
@@ -169,7 +169,7 @@ export function TestimonialsSection() {
                     'h-2.5 rounded-full transition-all',
                     i === index
                       ? 'w-8 bg-accent'
-                      : 'w-2.5 bg-white/20 hover:bg-white/40',
+                      : 'w-2.5 bg-brand-off-white/20 hover:bg-brand-off-white/40',
                   )}
                 />
               ))}
@@ -180,7 +180,7 @@ export function TestimonialsSection() {
                 type="button"
                 onClick={prev}
                 aria-label="Previous testimonial"
-                className="flex size-10 items-center justify-center rounded-full border border-white/15 text-surface-ink-foreground transition-colors hover:border-accent/40 hover:text-accent"
+                className="flex size-10 items-center justify-center rounded-full border border-brand-off-white/15 text-surface-ink-foreground transition-colors hover:border-accent/40 hover:text-accent-text"
               >
                 <ChevronLeft className="size-4" />
               </button>
@@ -188,7 +188,7 @@ export function TestimonialsSection() {
                 type="button"
                 onClick={next}
                 aria-label="Next testimonial"
-                className="flex size-10 items-center justify-center rounded-full border border-white/15 text-surface-ink-foreground transition-colors hover:border-accent/40 hover:text-accent"
+                className="flex size-10 items-center justify-center rounded-full border border-brand-off-white/15 text-surface-ink-foreground transition-colors hover:border-accent/40 hover:text-accent-text"
               >
                 <ChevronRight className="size-4" />
               </button>

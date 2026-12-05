@@ -55,7 +55,7 @@ export function FinalCtaSection() {
         >
           <motion.p
             variants={fadeUp}
-            className="mb-4 text-xs font-semibold tracking-[0.18em] text-accent uppercase"
+            className="mb-4 text-xs font-semibold tracking-[0.18em] text-accent-text uppercase"
           >
             {t('eyebrow')}
           </motion.p>
@@ -82,7 +82,7 @@ export function FinalCtaSection() {
             <Link href={finalCta.primaryCta.href} className="w-full sm:w-auto">
               <Button
                 size="lg"
-                className="h-12 w-full rounded-xl bg-accent px-6 text-[15px] font-semibold text-accent-foreground hover:bg-accent/90 sm:min-w-60"
+                className="h-12 w-full rounded-xl bg-action px-6 text-[15px] font-semibold text-action-foreground hover:bg-action-hover sm:min-w-60"
               >
                 {t('primaryCta')}
                 <ArrowRight className="size-4" />
@@ -99,7 +99,7 @@ export function FinalCtaSection() {
                 <Button
                   size="lg"
                   variant="outline"
-                  className="h-12 w-full rounded-xl border-white/15 bg-white/3 px-6 text-[15px] text-surface-ink-foreground hover:border-accent/40 hover:bg-white/6 hover:text-surface-ink-foreground sm:min-w-50"
+                  className="h-12 w-full rounded-xl border-brand-off-white/15 bg-brand-off-white/3 px-6 text-[15px] text-surface-ink-foreground hover:border-accent/40 hover:bg-brand-off-white/6 hover:text-surface-ink-foreground sm:min-w-50"
                 >
                   <MessageCircle className="size-4" />
                   {t('secondaryCta')}
@@ -110,7 +110,7 @@ export function FinalCtaSection() {
                 <Button
                   size="lg"
                   variant="outline"
-                  className="h-12 w-full rounded-xl border-white/15 bg-white/3 px-6 text-[15px] text-surface-ink-foreground hover:border-accent/40 hover:bg-white/6 hover:text-surface-ink-foreground sm:min-w-50"
+                  className="h-12 w-full rounded-xl border-brand-off-white/15 bg-brand-off-white/3 px-6 text-[15px] text-surface-ink-foreground hover:border-accent/40 hover:bg-brand-off-white/6 hover:text-surface-ink-foreground sm:min-w-50"
                 >
                   <MessageCircle className="size-4" />
                   {t('secondaryCta')}
@@ -121,14 +121,14 @@ export function FinalCtaSection() {
 
           <motion.p
             variants={fadeUp}
-            className="mx-auto mt-6 max-w-md text-sm text-surface-ink-foreground/45"
+            className="mx-auto mt-6 max-w-md text-sm text-surface-ink-foreground/75"
           >
             {t('reassurance')}
           </motion.p>
 
           <motion.p
             variants={fadeUp}
-            className="mt-3 text-xs text-surface-ink-foreground/30"
+            className="mt-3 text-xs text-surface-ink-foreground/75"
           >
             {AGENCY_CONFIG.shortName} · Response typically within one business day
             (editable)

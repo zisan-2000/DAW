@@ -21,13 +21,16 @@ export default function ContactPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
+    if (status === 'sending') return
+
+    const isConsultation = new URLSearchParams(window.location.search).get('type') === 'consultation'
     setStatus('sending')
     setError('')
     try {
       const response = await fetch('/api/enquiry', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...formData, kind: 'contact', locale }),
+        body: JSON.stringify({ ...formData, kind: 'contact', locale, type: isConsultation ? 'Consultation' : undefined }),
       })
       if (!response.ok) {
         const data = await response.json().catch(() => null)
@@ -64,8 +67,8 @@ export default function ContactPage() {
               <h2 className="text-2xl font-bold text-foreground mb-8">{t('infoHeading')}</h2>
               <div className="space-y-6">
                 {AGENCY_CONFIG.email !== '[contact@agency.com]' && (
-                  <a href={`mailto:${AGENCY_CONFIG.email}`} className="flex gap-4 hover:text-accent transition-colors">
-                    <Mail className="text-accent flex-shrink-0 mt-1" />
+                  <a href={`mailto:${AGENCY_CONFIG.email}`} className="flex gap-4 hover:text-accent-text transition-colors">
+                    <Mail className="text-accent-text flex-shrink-0 mt-1" />
                     <div>
                       <p className="font-semibold text-foreground">{t('emailLabel')}</p>
                       <p className="text-muted-foreground">{AGENCY_CONFIG.email}</p>
@@ -73,8 +76,8 @@ export default function ContactPage() {
                   </a>
                 )}
                 {AGENCY_CONFIG.phone !== '[+1 (XXX) XXX-XXXX]' && (
-                  <a href={`tel:${AGENCY_CONFIG.phone}`} className="flex gap-4 hover:text-accent transition-colors">
-                    <Phone className="text-accent flex-shrink-0 mt-1" />
+                  <a href={`tel:${AGENCY_CONFIG.phone}`} className="flex gap-4 hover:text-accent-text transition-colors">
+                    <Phone className="text-accent-text flex-shrink-0 mt-1" />
                     <div>
                       <p className="font-semibold text-foreground">{t('phoneLabel')}</p>
                       <p className="text-muted-foreground">{AGENCY_CONFIG.phone}</p>
@@ -83,7 +86,7 @@ export default function ContactPage() {
                 )}
                 {AGENCY_CONFIG.address !== '[Your Office Address, City, Country]' && (
                   <div className="flex gap-4">
-                    <MapPin className="text-accent flex-shrink-0 mt-1" />
+                    <MapPin className="text-accent-text flex-shrink-0 mt-1" />
                     <div>
                       <p className="font-semibold text-foreground">{t('addressLabel')}</p>
                       <p className="text-muted-foreground">{AGENCY_CONFIG.address}</p>
@@ -104,7 +107,7 @@ export default function ContactPage() {
                     required
                     value={formData.name}
                     onChange={(e) => setFormData({...formData, name: e.target.value})}
-                    className="w-full px-4 py-2 rounded-lg border border-border bg-card text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-accent"
+                    className="w-full px-4 py-2 rounded-lg border border-input bg-card text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-accent"
                     placeholder={t('form.namePlaceholder')}
                   />
                 </div>
@@ -117,7 +120,7 @@ export default function ContactPage() {
                       required
                       value={formData.email}
                       onChange={(e) => setFormData({...formData, email: e.target.value})}
-                      className="w-full px-4 py-2 rounded-lg border border-border bg-card text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-accent"
+                      className="w-full px-4 py-2 rounded-lg border border-input bg-card text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-accent"
                       placeholder={t('form.emailPlaceholder')}
                     />
                   </div>
@@ -127,7 +130,7 @@ export default function ContactPage() {
                       type="tel"
                       value={formData.phone}
                       onChange={(e) => setFormData({...formData, phone: e.target.value})}
-                      className="w-full px-4 py-2 rounded-lg border border-border bg-card text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-accent"
+                      className="w-full px-4 py-2 rounded-lg border border-input bg-card text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-accent"
                       placeholder={t('form.phonePlaceholder')}
                     />
                   </div>
@@ -139,7 +142,7 @@ export default function ContactPage() {
                     type="text"
                     value={formData.company}
                     onChange={(e) => setFormData({...formData, company: e.target.value})}
-                    className="w-full px-4 py-2 rounded-lg border border-border bg-card text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-accent"
+                    className="w-full px-4 py-2 rounded-lg border border-input bg-card text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-accent"
                     placeholder={t('form.companyPlaceholder')}
                   />
                 </div>
@@ -151,12 +154,12 @@ export default function ContactPage() {
                     value={formData.message}
                     onChange={(e) => setFormData({...formData, message: e.target.value})}
                     rows={5}
-                    className="w-full px-4 py-2 rounded-lg border border-border bg-card text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-accent"
+                    className="w-full px-4 py-2 rounded-lg border border-input bg-card text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-accent"
                     placeholder={t('form.messagePlaceholder')}
                   />
                 </div>
 
-                <Button type="submit" disabled={status === "sending"} className="w-full bg-accent hover:bg-accent/90 text-accent-foreground">
+                <Button type="submit" disabled={status === "sending"} className="w-full bg-action hover:bg-action-hover text-action-foreground">
                   {t('form.submit')}
                 </Button>
                 {status === "sent" && <p role="status">{t("form.successMessage")}</p>}

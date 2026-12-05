@@ -36,10 +36,10 @@ export function RelatedLinks({
                 className="group flex h-full flex-col rounded-2xl border border-border bg-card p-5 transition-colors hover:border-accent/40"
               >
                 <span className="flex items-start justify-between gap-3">
-                  <span className="font-display font-semibold text-foreground transition-colors group-hover:text-accent">
+                  <span className="font-display font-semibold text-foreground transition-colors group-hover:text-accent-text">
                     {link.label}
                   </span>
-                  <ArrowUpRight className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent" />
+                  <ArrowUpRight className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent-text" />
                 </span>
                 {link.description ? (
                   <span className="mt-2 line-clamp-3 text-sm text-muted-foreground">

@@ -24,14 +24,14 @@ export default async function EditBlogPage({ params }: EditBlogPageProps) {
   }
 
   return (
-    <div className="min-h-screen bg-linear-to-br from-[#F4F8F7] to-[#EEEFE0] p-4 sm:p-6">
+    <div className="min-h-screen bg-linear-to-br from-background to-surface-muted p-4 sm:p-6">
       <div className="space-y-6">
         {/* Header */}
-        <div className="bg-linear-to-r from-[#0E4B4B] to-[#086666] rounded-2xl shadow-lg p-6 border border-[#F4F8F7]/10">
+        <div className="bg-linear-to-r from-surface-ink to-[var(--chart-6)] rounded-2xl shadow-lg p-6 border border-brand-off-white/10">
           <div className="flex items-center space-x-4">
-            <div className="bg-linear-to-br from-[#F4F8F7]/20 to-[#EEEFE0]/20 p-3 rounded-xl border border-[#F4F8F7]/30">
+            <div className="bg-linear-to-br from-brand-off-white/20 to-brand-off-white/15 p-3 rounded-xl border border-brand-off-white/30">
               <svg
-                className="w-6 h-6 text-[#F4F8F7]"
+                className="w-6 h-6 text-brand-off-white"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -45,37 +45,37 @@ export default async function EditBlogPage({ params }: EditBlogPageProps) {
               </svg>
             </div>
             <div>
-              <h1 className="text-2xl sm:text-3xl font-bold text-[#F4F8F7]">
+              <h1 className="text-2xl sm:text-3xl font-bold text-brand-off-white">
                 {t("title")}
               </h1>
-              <p className="text-[#F4F8F7]/70 text-sm mt-1">
+              <p className="text-brand-off-white/70 text-sm mt-1">
                 {t("subtitle")}
               </p>
             </div>
           </div>
 
           {/* Breadcrumb */}
-          <nav className="flex space-x-2 text-sm text-[#F4F8F7]/70 mt-4">
+          <nav className="flex space-x-2 text-sm text-brand-off-white/70 mt-4">
             <Link
               href="/admin"
-              className="hover:text-[#F4F8F7] transition-colors duration-300"
+              className="hover:text-brand-off-white transition-colors duration-300"
             >
               {t("dashboard")}
             </Link>
             <span>/</span>
             <Link
               href="/admin/blog"
-              className="hover:text-[#F4F8F7] transition-colors duration-300"
+              className="hover:text-brand-off-white transition-colors duration-300"
             >
               {t("blogs")}
             </Link>
             <span>/</span>
-            <span className="text-[#F4F8F7] font-medium">Edit</span>
+            <span className="text-brand-off-white font-medium">Edit</span>
           </nav>
         </div>
 
         {/* Blog Form */}
-        <div className="bg-white/90 backdrop-blur-sm border border-[#D1D8BE] rounded-2xl shadow-lg p-6">
+        <div className="bg-card/90 backdrop-blur-sm border border-border rounded-2xl shadow-lg p-6">
           <BlogForm key={blog.id} blog={blog} />
         </div>
       </div>

@@ -14,7 +14,7 @@ function persistTheme(theme: Theme) {
   document.cookie = `${THEME_COOKIE}=${theme}; path=/; max-age=31536000; SameSite=Lax`
 }
 
-/** Light ↔ dusk (copper indigo) — no flat black theme. */
+/** Toggle the shared light and dark color modes. */
 export function ThemeToggle() {
   const [theme, setTheme] = useState<Theme | null>(null)
 
@@ -40,9 +40,9 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={toggleTheme}
-      className="inline-flex size-10 items-center justify-center rounded-xl border border-border bg-card text-foreground transition-colors hover:border-accent hover:text-accent"
-      aria-label={isDusk ? 'Switch to light theme' : 'Switch to dusk theme'}
-      title={isDusk ? 'Light theme' : 'Dusk theme'}
+      className="inline-flex size-10 items-center justify-center rounded-xl border border-border bg-card text-foreground transition-colors hover:border-accent hover:text-accent-text"
+      aria-label={isDusk ? 'Switch to light theme' : 'Switch to dark theme'}
+      title={isDusk ? 'Light theme' : 'Dark theme'}
     >
       {theme === null ? (
         <span className="size-[18px]" aria-hidden="true" />

@@ -78,19 +78,19 @@ export function ProductCaseStudyCards({
             className="rounded-xl border border-border bg-card p-5"
           >
             <div className="flex flex-wrap items-center gap-2">
-              <span className="font-display text-xs text-accent">
+              <span className="font-display text-xs text-accent-text">
                 #{index + 1}
               </span>
               <span className="text-[11px] tracking-wide text-muted-foreground uppercase">
                 {study.industryLabel}
               </span>
               {study.isSample ? (
-                <span className="text-[11px] text-muted-foreground/70 uppercase">
+                <span className="text-[11px] text-muted-foreground uppercase">
                   {t('sample')}
                 </span>
               ) : null}
             </div>
-            <h3 className="font-display mt-2 text-lg font-semibold text-accent">
+            <h3 className="font-display mt-2 text-lg font-semibold text-accent-text">
               {study.title}
             </h3>
             <p className="mt-1 text-sm text-muted-foreground">{study.summary}</p>
@@ -145,7 +145,7 @@ function CaseCard({
         )}
       >
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-[11px] tracking-[0.14em] text-accent uppercase">
+          <span className="text-[11px] tracking-[0.14em] text-accent-text uppercase">
             {study.industryLabel}
           </span>
           {study.isSample ? (
@@ -168,7 +168,7 @@ function CaseCard({
         <div className="mt-auto grid grid-cols-3 gap-3 border-t border-border pt-5">
           {study.results.map((metric) => (
             <div key={metric.label}>
-              <p className="font-display text-base font-semibold text-accent">
+              <p className="font-display text-base font-semibold text-accent-text">
                 {metric.value}
               </p>
               <p className="mt-0.5 text-[11px] text-muted-foreground">
@@ -191,7 +191,7 @@ function CaseCard({
     >
       <div className={cn(horizontal && 'md:flex-1')}>
         <div className="flex flex-wrap items-center gap-2">
-          <span className="rounded-full border border-accent/30 px-2.5 py-0.5 text-[11px] tracking-wide text-accent uppercase">
+          <span className="rounded-full border border-accent/30 px-2.5 py-0.5 text-[11px] tracking-wide text-accent-text uppercase">
             {study.industryLabel}
           </span>
           {study.isSample ? (
@@ -237,7 +237,7 @@ function CaseCard({
         >
           {study.results.map((metric) => (
             <div key={metric.label}>
-              <p className="font-display text-base font-semibold text-accent">
+              <p className="font-display text-base font-semibold text-accent-text">
                 {metric.value}
               </p>
               <p className="mt-0.5 text-[11px] leading-snug text-muted-foreground">
@@ -250,7 +250,7 @@ function CaseCard({
       <Link
         href="/contact?type=consultation"
         className={cn(
-          'mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-accent',
+          'mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-accent-text',
           horizontal && 'md:hidden',
         )}
       >

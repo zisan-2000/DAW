@@ -124,13 +124,13 @@ function ProductCard({
           alt={product.title}
         />
       </a>
-      <div className="pointer-events-none absolute inset-0 h-full w-full rounded-xl bg-black opacity-0 transition-opacity duration-300 group-hover/product:opacity-70" />
+      <div className="pointer-events-none absolute inset-0 h-full w-full rounded-xl bg-overlay opacity-0 transition-opacity duration-300 group-hover/product:opacity-70" />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col gap-1 p-4 opacity-0 transition-opacity duration-300 group-hover/product:opacity-100">
-        <h2 className="text-sm font-semibold text-white sm:text-base">
+        <h2 className="text-sm font-semibold text-brand-off-white sm:text-base">
           {product.title}
         </h2>
         {product.description ? (
-          <p className="text-xs text-white/80 sm:text-sm">
+          <p className="text-xs text-brand-off-white/80 sm:text-sm">
             {product.description}
           </p>
         ) : null}

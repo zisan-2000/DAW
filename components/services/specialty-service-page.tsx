@@ -131,7 +131,7 @@ export function SpecialtyServicePage({ service }: { service: ServiceDefinition }
           </p>
           <Link
             href="/contact?type=consultation"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent-text"
           >
             Talk to a specialist
             <ArrowUpRight className="size-3.5" />

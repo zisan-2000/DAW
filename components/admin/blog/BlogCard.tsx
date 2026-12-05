@@ -97,13 +97,13 @@ function Author({ blog, light }: { blog: Blog; light?: boolean }) {
     <span
       className={cn(
         "flex items-center gap-2 text-xs font-medium",
-        light ? "text-white/85" : "text-muted-foreground",
+        light ? "text-brand-off-white/85" : "text-muted-foreground",
       )}
     >
       <span
         className={cn(
           "flex size-6 items-center justify-center rounded-full text-[10px] font-bold",
-          light ? "bg-white/20 text-white" : "bg-primary/10 text-foreground",
+          light ? "bg-brand-off-white/20 text-brand-off-white" : "bg-primary/10 text-foreground",
         )}
       >
         {initialsOf(blog.author)}
@@ -131,10 +131,10 @@ function Actions({
   const base =
     "flex size-9 items-center justify-center rounded-xl transition-colors";
   const edit = floating
-    ? "bg-white/90 text-slate-800 shadow-md backdrop-blur hover:bg-white hover:text-primary"
+    ? "bg-brand-off-white/90 text-brand-espresso shadow-md backdrop-blur hover:bg-brand-off-white hover:text-primary"
     : "bg-muted text-muted-foreground hover:bg-primary/10 hover:text-primary";
   const del = floating
-    ? "bg-white/90 text-slate-800 shadow-md backdrop-blur hover:bg-destructive hover:text-white"
+    ? "bg-brand-off-white/90 text-muted-foreground shadow-md backdrop-blur hover:bg-destructive hover:text-destructive-foreground"
     : "bg-muted text-muted-foreground hover:bg-destructive/10 hover:text-destructive";
   return (
     <div
@@ -180,7 +180,7 @@ function FeaturedCard({
         blog={blog}
         className="absolute inset-0 transition-transform duration-700 group-hover:scale-105"
       />
-      <div className="absolute inset-0 bg-linear-to-t from-black/85 via-black/40 to-black/5" />
+      <div className="absolute inset-0 bg-linear-to-t from-overlay/85 via-overlay/40 to-overlay/5" />
       <Link
         href={`/admin/blog/edit/${blog.id}`}
         aria-label={t("editPost", { title: blog.title })}
@@ -188,13 +188,13 @@ function FeaturedCard({
       />
       <Actions blog={blog} onDelete={onDelete} floating />
       <div className="pointer-events-none relative z-0 flex h-full min-h-80 flex-col justify-end gap-3 p-6 md:p-8">
-        <span className="w-fit rounded-full bg-muted px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
+        <span className="w-fit rounded-full bg-action px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-action-foreground">
           {t("latest")}
         </span>
-        <h3 className="line-clamp-2 text-2xl font-bold leading-tight text-white md:text-3xl">
+        <h3 className="line-clamp-2 text-2xl font-bold leading-tight text-brand-off-white md:text-3xl">
           {blog.title}
         </h3>
-        <p className="line-clamp-2 max-w-2xl text-sm text-white/75">
+        <p className="line-clamp-2 max-w-2xl text-sm text-brand-off-white/75">
           {processBlogSummary(blog.summary, 180)}
         </p>
         <Author blog={blog} light />
@@ -594,7 +594,7 @@ export default function BlogCard() {
                 event.preventDefault();
                 void confirmDelete();
               }}
-              className="bg-destructive text-white hover:bg-destructive/90"
+              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
             >
               {deleting ? t("deleting") : t("delete")}
             </AlertDialogAction>

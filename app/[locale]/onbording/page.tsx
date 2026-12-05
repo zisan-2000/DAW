@@ -25,8 +25,8 @@ export default function OnboardingPage() {
 
         <div className="mx-auto max-w-4xl px-4 text-center md:px-6">
           <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/5 px-4 py-1.5">
-            <Sparkles size={14} className="text-accent" />
-            <span className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">
+            <Sparkles size={14} className="text-accent-text" />
+            <span className="text-xs font-semibold uppercase tracking-[0.16em] text-accent-text">
               {t("hero.eyebrow")}
             </span>
           </div>
@@ -45,7 +45,7 @@ export default function OnboardingPage() {
                 key={label}
                 className="flex items-center gap-2 text-sm font-medium text-muted-foreground"
               >
-                <Icon size={16} className="text-accent" />
+                <Icon size={16} className="text-accent-text" />
                 {label}
               </div>
             ))}

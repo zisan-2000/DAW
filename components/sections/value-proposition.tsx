@@ -67,7 +67,7 @@ export function ValuePropositionSection() {
 
         <div className="absolute bottom-[-180px] right-[-120px] size-[460px] rounded-full bg-accent/[0.06] blur-[130px]" />
 
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,color-mix(in_oklab,var(--foreground)_4%,transparent)_1px,transparent_1px),linear-gradient(to_bottom,color-mix(in_oklab,var(--foreground)_4%,transparent)_1px,transparent_1px)] bg-[size:72px_72px] [mask-image:linear-gradient(to_bottom,black,transparent_94%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,color-mix(in_oklab,var(--foreground)_4%,transparent)_1px,transparent_1px),linear-gradient(to_bottom,color-mix(in_oklab,var(--foreground)_4%,transparent)_1px,transparent_1px)] bg-[size:72px_72px] [mask-image:linear-gradient(to_bottom,var(--color-espresso),transparent_94%)]" />
       </div>
 
       <Container>
@@ -81,7 +81,7 @@ export function ValuePropositionSection() {
         >
           <motion.div
             variants={fadeUp}
-            className="mx-auto mb-5 flex w-fit items-center gap-2 rounded-full border border-accent/20 bg-accent/[0.07] px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-accent"
+            className="mx-auto mb-5 flex w-fit items-center gap-2 rounded-full border border-accent/20 bg-accent/[0.07] px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-accent-text"
           >
             <Sparkles className="size-3.5" />
             {t('eyebrow')}
@@ -234,7 +234,7 @@ export function ValuePropositionSection() {
                 />
                 <stop
                   offset="57%"
-                  stopColor="color-mix(in oklab, var(--accent) 45%, white)"
+                  stopColor="color-mix(in oklab, var(--accent) 45%, var(--color-off-white))"
                   stopOpacity="0.95"
                 />
                 <stop
@@ -274,7 +274,7 @@ export function ValuePropositionSection() {
                 />
                 <stop
                   offset="57%"
-                  stopColor="color-mix(in oklab, var(--accent) 45%, white)"
+                  stopColor="color-mix(in oklab, var(--accent) 45%, var(--color-off-white))"
                   stopOpacity="0.95"
                 />
                 <stop
@@ -314,7 +314,7 @@ export function ValuePropositionSection() {
                 />
                 <stop
                   offset="57%"
-                  stopColor="color-mix(in oklab, var(--accent) 45%, white)"
+                  stopColor="color-mix(in oklab, var(--accent) 45%, var(--color-off-white))"
                   stopOpacity="0.95"
                 />
                 <stop
@@ -602,7 +602,7 @@ export function ValuePropositionSection() {
                 className={cn(
                   'absolute left-[7px] top-8 z-20 flex size-9 items-center justify-center rounded-full border bg-background text-xs font-semibold sm:hidden',
                   activeStep === index
-                    ? 'border-accent bg-accent text-accent-foreground'
+                    ? 'border-accent bg-action text-action-foreground'
                     : 'border-border text-muted-foreground',
                 )}
               >
@@ -692,7 +692,7 @@ function WorkflowCard({
               className={cn(
                 'inline-flex items-center rounded-full border px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em]',
                 active
-                  ? 'border-accent/30 bg-accent/[0.08] text-accent'
+                  ? 'border-accent/30 bg-accent/[0.08] text-accent-text'
                   : 'border-border bg-secondary/60 text-muted-foreground',
               )}
             >
@@ -703,7 +703,7 @@ function WorkflowCard({
               className={cn(
                 'flex size-10 items-center justify-center rounded-xl border transition-all duration-300',
                 active
-                  ? 'border-accent/35 bg-accent/[0.09] text-accent shadow-[0_8px_22px_color-mix(in_oklab,var(--accent)_14%,transparent)]'
+                  ? 'border-accent/35 bg-accent/[0.09] text-accent-text shadow-[0_8px_22px_color-mix(in_oklab,var(--accent)_14%,transparent)]'
                   : 'border-border bg-secondary/50 text-muted-foreground',
               )}
             >
@@ -861,7 +861,7 @@ function CenterHub() {
           repeat: Infinity,
           ease: 'easeInOut',
         }}
-        className="relative z-10 flex size-11 items-center justify-center rounded-full border border-accent/30 bg-card text-accent shadow-[0_10px_24px_color-mix(in_oklab,var(--accent)_18%,transparent)]"
+        className="relative z-10 flex size-11 items-center justify-center rounded-full border border-accent/30 bg-card text-accent-text shadow-[0_10px_24px_color-mix(in_oklab,var(--accent)_18%,transparent)]"
       >
         <Sparkles className="size-5" />
       </motion.div>

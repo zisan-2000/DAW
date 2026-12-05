@@ -24,6 +24,9 @@
   },
   "nav": {
     "signIn": "تسجيل الدخول",
+    "accountMenu": "قائمة الحساب",
+    "dashboard": "لوحة التحكم",
+    "signOut": "تسجيل الخروج",
     "home": "الرئيسية",
     "services": "الخدمات",
     "industries": "القطاعات",

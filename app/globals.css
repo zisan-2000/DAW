@@ -1,83 +1,8 @@
 @import "tailwindcss";
-
-/* =====================================================================
-   SURAKSHA — BRAND PALETTE
-   ---------------------------------------------------------------------
-   Change ONLY the 5 colors below. Every shade (50 → 900), hover state,
-   tint, border and text-on-color in the whole site is derived from them
-   automatically, so any color you put here will fit.
-   ===================================================================== */
-:root {
-  --brand-primary: #7c4dcc; /* main brand color: buttons, links, headings accents */
-  --brand-secondary: #f0603a; /* warm support color: highlights, badges, icons */
-  --brand-accent: #ffc23d; /* playful pop: small details, underlines, stars */
-  --brand-ink: #2a1d3f; /* main text color */
-  --brand-surface: #fffaf4; /* page background */
-}
-
-/* ---------------------------------------------------------------------
-   Derived tokens (no need to edit)
-   --------------------------------------------------------------------- */
-:root {
-  /* Text color that sits ON a brand color: picks dark or light automatically */
-  --on-primary: #fff;
-  --on-secondary: #fff;
-  --on-accent: var(--brand-ink);
-}
-@supports (color: oklch(from red l c h)) {
-  :root {
-    --on-primary: oklch(
-      from var(--brand-primary) clamp(0, (0.68 - l) * 1000, 1) 0 0
-    );
-    --on-secondary: oklch(
-      from var(--brand-secondary) clamp(0, (0.68 - l) * 1000, 1) 0 0
-    );
-    --on-accent: oklch(
-      from var(--brand-accent) clamp(0, (0.68 - l) * 1000, 1) 0 0
-    );
-  }
-}
+@import "tw-animate-css";
+@import "./theme.css";
 
 @theme inline {
-  /* Primary scale */
-  --color-primary-50: color-mix(in oklab, var(--brand-primary) 7%, white);
-  --color-primary-100: color-mix(in oklab, var(--brand-primary) 14%, white);
-  --color-primary-200: color-mix(in oklab, var(--brand-primary) 30%, white);
-  --color-primary-300: color-mix(in oklab, var(--brand-primary) 50%, white);
-  --color-primary-400: color-mix(in oklab, var(--brand-primary) 75%, white);
-  --color-primary: var(--brand-primary);
-  --color-primary-600: color-mix(in oklab, var(--brand-primary) 88%, black);
-  --color-primary-700: color-mix(in oklab, var(--brand-primary) 80%, black);
-  --color-primary-800: color-mix(in oklab, var(--brand-primary) 66%, black);
-  --color-primary-900: color-mix(in oklab, var(--brand-primary) 54%, black);
-  --color-on-primary: var(--on-primary);
-
-  /* Secondary scale */
-  --color-secondary-50: color-mix(in oklab, var(--brand-secondary) 8%, white);
-  --color-secondary-100: color-mix(in oklab, var(--brand-secondary) 16%, white);
-  --color-secondary-200: color-mix(in oklab, var(--brand-secondary) 32%, white);
-  --color-secondary-300: color-mix(in oklab, var(--brand-secondary) 55%, white);
-  --color-secondary: var(--brand-secondary);
-  --color-secondary-600: color-mix(in oklab, var(--brand-secondary) 85%, black);
-  --color-secondary-700: color-mix(in oklab, var(--brand-secondary) 70%, black);
-  --color-on-secondary: var(--on-secondary);
-
-  /* Accent scale */
-  --color-accent-50: color-mix(in oklab, var(--brand-accent) 10%, white);
-  --color-accent-100: color-mix(in oklab, var(--brand-accent) 20%, white);
-  --color-accent-200: color-mix(in oklab, var(--brand-accent) 40%, white);
-  --color-accent: var(--brand-accent);
-  --color-accent-600: color-mix(in oklab, var(--brand-accent) 82%, black);
-  --color-accent-700: color-mix(in oklab, var(--brand-accent) 62%, black);
-  --color-on-accent: var(--on-accent);
-
-  /* Neutrals */
-  --color-ink: var(--brand-ink);
-  --color-ink-soft: color-mix(in oklab, var(--brand-ink) 72%, white);
-  --color-line: color-mix(in oklab, var(--brand-ink) 10%, white);
-  --color-surface: var(--brand-surface);
-  --color-card: #ffffff;
-
   /* Type */
   --font-display:
     "Baloo Da 2", "Hind Siliguri", ui-rounded, system-ui, sans-serif;
@@ -87,9 +12,9 @@
   /* Shape & depth */
   --radius-blob: 2.25rem;
   --shadow-soft:
-    0 1px 2px rgb(16 40 58 / 0.04), 0 8px 24px -12px rgb(16 40 58 / 0.12);
+    0 1px 2px color-mix(in srgb, var(--shadow-ink) 4%, transparent), 0 8px 24px -12px color-mix(in srgb, var(--shadow-ink) 12%, transparent);
   --shadow-lift:
-    0 2px 4px rgb(16 40 58 / 0.05), 0 22px 44px -20px rgb(16 40 58 / 0.25);
+    0 2px 4px color-mix(in srgb, var(--shadow-ink) 5%, transparent), 0 22px 44px -20px color-mix(in srgb, var(--shadow-ink) 25%, transparent);
 
   --animate-float: float 7s ease-in-out infinite;
   --animate-fade-up: fade-up 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
@@ -248,62 +173,6 @@
   margin-top: 0;
 }
 
-/* ---------------------------------------------------------------------
-   Staff panel (/admin, /auth) tokens — shadcn-style names mapped to the brand.
-   Public pages never use these names, so nothing here changes the site.
-   --------------------------------------------------------------------- */
-:root {
-  --background: #f7f7f8;
-  --foreground: #202024;
-  --card: #ffffff;
-  --card-foreground: #202024;
-  --popover: #ffffff;
-  --popover-foreground: #202024;
-  --primary: var(--brand-primary);
-  --primary-foreground: var(--on-primary);
-  --secondary: var(--brand-secondary);
-  --muted: #f0f0f2;
-  --muted-foreground: #67676f;
-  --border: #e2e2e6;
-  --input: #d4d4da;
-  --ring: color-mix(in oklab, var(--brand-primary) 60%, white);
-  --destructive: #d92d20;
-}
-.dark {
-  --background: #121214;
-  --foreground: #f4f4f5;
-  --card: #1b1b1e;
-  --card-foreground: #f4f4f5;
-  --popover: #1b1b1e;
-  --popover-foreground: #f4f4f5;
-  --muted: #27272b;
-  --muted-foreground: #a1a1aa;
-  --border: #343439;
-  --input: #414147;
-  --ring: color-mix(in oklab, var(--brand-primary) 70%, white);
-  --destructive: #f0584b;
-}
-.dark {
-  color-scheme: dark;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-card: var(--card);
-  --color-foreground: var(--foreground);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-  --color-destructive: var(--destructive);
-  --color-subtle: color-mix(in oklab, var(--brand-ink) 52%, white);
-}
-
 @utility btn-gradient {
-  background-image: linear-gradient(135deg, #7c4dcc, #a14fd0 55%, #e8479a);
+  background-image: linear-gradient(135deg, var(--color-espresso), var(--chart-6) 55%, var(--color-orange));
 }

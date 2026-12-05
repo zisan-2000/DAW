@@ -288,7 +288,7 @@ export default function AdminChat() {
                   <span className="relative mt-0.5 grid size-10 shrink-0 place-items-center rounded-full bg-primary/10 text-sm font-bold text-primary">
                     {c.visitorName.slice(0, 1).toUpperCase()}
                     <Circle
-                      className={cn("absolute -bottom-0.5 -end-0.5 size-3.5 rounded-full border-2 border-card", c.online ? "fill-green-500 text-green-500" : "fill-muted-foreground/40 text-muted-foreground/40")}
+                      className={cn("absolute -bottom-0.5 -end-0.5 size-3.5 rounded-full border-2 border-card", c.online ? "fill-accent text-accent" : "fill-muted-foreground/40 text-muted-foreground/40")}
                     />
                   </span>
                   <span className="min-w-0 flex-1">
@@ -329,7 +329,7 @@ export default function AdminChat() {
                 <div className="min-w-0 flex-1">
                   <p className="truncate font-bold">{active?.visitorName ?? "…"}</p>
                   <p className="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs text-muted-foreground">
-                    <span className={cn("font-semibold", active?.online ? "text-green-600" : "")}>{active?.online ? "Online" : "Offline"}</span>
+                    <span className={cn("font-semibold", active?.online ? "text-success" : "")}>{active?.online ? "Online" : "Offline"}</span>
                     {active?.visitorPhone && (
                       <a href={`tel:${active.visitorPhone}`} className="inline-flex items-center gap-1 hover:text-foreground">
                         <Phone className="size-3" /> {active.visitorPhone}

@@ -37,7 +37,7 @@ export default function TopPagesTable({
   const to = Math.min(page * PAGE_SIZE, rows.length);
 
   const level = (sec: number) => (sec > 120 ? "high" : sec > 60 ? "medium" : "low");
-  const dot = { high: "bg-emerald-500", medium: "bg-amber-400", low: "bg-muted-foreground/40" } as const;
+  const dot = { high: "bg-success", medium: "border border-dashed border-accent", low: "bg-muted-foreground/40" } as const;
 
   return (
     <div className="lg:col-span-2 overflow-hidden rounded-2xl border border-border bg-card shadow-sm">

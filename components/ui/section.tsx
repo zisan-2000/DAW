@@ -14,7 +14,7 @@ const toneStyles: Record<SectionTone, string> = {
   muted: 'bg-surface-muted text-foreground',
   /* Dusk copper — luminous indigo, not flat black */
   ink: 'bg-surface-ink text-surface-ink-foreground',
-  accent: 'bg-accent text-accent-foreground',
+  accent: 'bg-action text-action-foreground',
 }
 
 const paddingStyles = {

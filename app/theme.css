@@ -1,0 +1,271 @@
+/* Shared by the public and staff root layouts. */
+:root {
+  --color-orange: #CE631F;
+  --color-off-white: #F5F6FA;
+  --color-espresso: #3B241A;
+
+  color-scheme: light;
+  accent-color: var(--color-orange);
+  scrollbar-color: var(--border) var(--background);
+  --background: var(--color-off-white);
+  --foreground: var(--color-espresso);
+  --card: var(--background);
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --primary: var(--foreground);
+  --primary-foreground: var(--background);
+  --secondary: var(--surface-muted);
+  --secondary-foreground: var(--foreground);
+  --muted: color-mix(in srgb, var(--background) 93%, var(--foreground));
+  --muted-foreground: color-mix(in srgb, var(--foreground) 79%, var(--background));
+  --accent: var(--color-orange);
+  --accent-foreground: var(--color-off-white);
+  --accent-text: color-mix(in srgb, currentColor 88%, var(--accent));
+  --action: var(--color-espresso);
+  --action-foreground: var(--color-off-white);
+  --action-hover: color-mix(in srgb, var(--action) 88%, var(--accent));
+  --border: color-mix(in srgb, var(--foreground) 22%, var(--background));
+  --input: color-mix(in srgb, var(--foreground) 56%, var(--background));
+  --ring: var(--color-orange);
+
+  --surface-ink: var(--color-espresso);
+  --surface-ink-foreground: var(--color-off-white);
+  --surface-muted: color-mix(in srgb, var(--background) 95%, var(--foreground));
+  --overlay: var(--color-espresso);
+  --shadow-ink: var(--color-espresso);
+
+  --success: var(--foreground);
+  --warning: color-mix(in srgb, var(--foreground) 85%, var(--accent));
+  --error: color-mix(in srgb, var(--foreground) 75%, var(--accent));
+  --destructive: var(--error);
+  --destructive-foreground: var(--background);
+  --state-success-background: var(--muted);
+  --state-warning-background: color-mix(in srgb, var(--background) 91%, var(--accent));
+  --state-error-background: color-mix(in srgb, var(--background) 82%, var(--accent));
+
+  --sidebar: var(--card);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--muted);
+  --sidebar-accent-foreground: var(--foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+
+  --chart-1: var(--color-orange);
+  --chart-2: var(--foreground);
+  --chart-3: color-mix(in srgb, var(--color-orange) 55%, var(--foreground));
+  --chart-4: color-mix(in srgb, var(--color-orange) 62%, var(--color-off-white));
+  --chart-5: color-mix(in srgb, var(--foreground) 61%, var(--background));
+  --chart-6: color-mix(in srgb, var(--color-orange) 25%, var(--color-espresso));
+  --chart-7: color-mix(in srgb, var(--color-orange) 35%, var(--color-off-white));
+  --chart-8: color-mix(in srgb, var(--foreground) 36%, var(--background));
+
+  --navy: var(--surface-ink);
+  --sand: color-mix(in srgb, var(--color-off-white) 93%, var(--color-espresso));
+  --gold: var(--accent);
+  --slate-muted: var(--muted-foreground);
+  --brand-primary: var(--primary);
+  --brand-surface: var(--background);
+  --brand-ink: var(--foreground);
+  --sun-tint: color-mix(in srgb, var(--color-off-white) 88%, var(--color-orange));
+  --light-tint: color-mix(in srgb, var(--color-off-white) 93%, var(--color-espresso));
+  --muted-on-ink: color-mix(in srgb, var(--color-off-white) 77%, var(--color-espresso));
+}
+
+.dark {
+  color-scheme: dark;
+  --background: var(--color-espresso);
+  --foreground: var(--color-off-white);
+  --card: color-mix(in srgb, var(--background) 96%, var(--foreground));
+  --action: var(--color-off-white);
+  --action-foreground: var(--color-espresso);
+}
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --color-*: initial;
+  --default-ring-color: var(--ring);
+  --default-ring-offset-color: var(--background);
+}
+
+@theme inline {
+  --color-brand-orange: var(--color-orange);
+  --color-brand-off-white: var(--color-off-white);
+  --color-brand-espresso: var(--color-espresso);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-text: var(--accent-text);
+  --color-action: var(--action);
+  --color-action-foreground: var(--action-foreground);
+  --color-action-hover: var(--action-hover);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-surface-ink: var(--surface-ink);
+  --color-surface-ink-foreground: var(--surface-ink-foreground);
+  --color-surface-muted: var(--surface-muted);
+  --color-overlay: var(--overlay);
+  --color-shadow-ink: var(--shadow-ink);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-error: var(--error);
+  --color-state-success: var(--state-success-background);
+  --color-state-warning: var(--state-warning-background);
+  --color-state-error: var(--state-error-background);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-navy: var(--navy);
+  --color-sand: var(--sand);
+  --color-gold: var(--gold);
+  --color-slate-muted: var(--slate-muted);
+  --color-ink: var(--foreground);
+  --color-ink-soft: var(--muted-foreground);
+  --color-surface: var(--background);
+  --color-accent-200: var(--state-warning-background);
+  --color-subtle: var(--muted-foreground);
+  --shadow-2xs: 0 1px color-mix(in srgb, var(--shadow-ink) 6%, transparent);
+  --shadow-xs: 0 1px 2px color-mix(in srgb, var(--shadow-ink) 7%, transparent);
+  --shadow-sm: 0 1px 3px color-mix(in srgb, var(--shadow-ink) 12%, transparent);
+  --shadow-md: 0 4px 6px -1px color-mix(in srgb, var(--shadow-ink) 15%, transparent);
+  --shadow-lg: 0 10px 15px -3px color-mix(in srgb, var(--shadow-ink) 20%, transparent);
+  --shadow-xl: 0 20px 25px -5px color-mix(in srgb, var(--shadow-ink) 22%, transparent);
+  --shadow-2xl: 0 25px 50px -12px color-mix(in srgb, var(--shadow-ink) 30%, transparent);
+  --drop-shadow-sm: 0 1px 2px color-mix(in srgb, var(--shadow-ink) 18%, transparent);
+}
+
+@layer base {
+  :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  ::placeholder {
+    color: var(--muted-foreground);
+  }
+
+  ::selection {
+    background: var(--state-warning-background);
+    color: var(--foreground);
+  }
+}
+/* Keep action outlines, keyboard focus, and component library states on the same palette. */
+.bg-action:where(a, button, [role="button"]):not(:focus-visible) {
+  outline: 1px solid var(--accent);
+  outline-offset: -1px;
+}
+
+:where(a, button, input, select, textarea, [role="button"], [tabindex]):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+[data-sonner-toaster][data-sonner-theme]:is([data-sonner-theme="light"], [data-sonner-theme="dark"]) {
+  --normal-bg: var(--popover);
+  --normal-bg-hover: var(--muted);
+  --normal-border: var(--border);
+  --normal-border-hover: var(--ring);
+  --normal-text: var(--popover-foreground);
+  --success-bg: var(--state-success-background);
+  --success-border: var(--success);
+  --success-text: var(--success);
+  --info-bg: var(--muted);
+  --info-border: var(--border);
+  --info-text: var(--foreground);
+  --warning-bg: var(--state-warning-background);
+  --warning-border: var(--warning);
+  --warning-text: var(--warning);
+  --error-bg: var(--state-error-background);
+  --error-border: var(--error);
+  --error-text: var(--error);
+}
+
+[data-sonner-toast][data-type="warning"] { border-inline-start-style: dashed; }
+[data-sonner-toast][data-type="error"] { border-inline-start-style: double; }
+[data-sonner-toast][data-type="success"] { border-inline-start-style: solid; }
+
+:root:has(.jodit-container) {
+  --jd-color-white: var(--background);
+  --jd-color-gray: var(--border);
+  --jd-color-gray-dark: var(--muted-foreground);
+  --jd-color-dark: var(--foreground);
+  --jd-color-blue: var(--state-warning-background);
+  --jd-color-light-blue: var(--state-warning-background);
+  --jd-color-red: var(--error);
+  --jd-color-light-red: var(--state-error-background);
+  --jd-color-default: var(--foreground);
+  --jd-color-text: var(--foreground);
+  --jd-color-label: var(--muted-foreground);
+  --jd-color-error: var(--error);
+  --jd-color-border: var(--border);
+  --jd-color-border-dark: var(--input);
+  --jd-color-border-selected: var(--ring);
+  --jd-color-border-active: var(--accent);
+  --jd-color-selection: var(--foreground);
+  --jd-color-selection-area: var(--state-warning-background);
+  --jd-color-separator: var(--border);
+  --jd-color-placeholder: var(--muted-foreground);
+  --jd-color-panel: var(--surface-muted);
+  --jd-color-resizer: var(--accent);
+  --jd-color-background-default: var(--background);
+  --jd-color-background-light-gray: var(--muted);
+  --jd-color-background-gray: var(--muted);
+  --jd-color-background-gray-hover: var(--surface-muted);
+  --jd-color-background-button-hover: var(--muted);
+  --jd-color-background-button-hover-opacity30: var(--surface-muted);
+  --jd-color-background-progress: var(--accent);
+  --jd-color-background-active: var(--state-warning-background);
+  --jd-color-background-selection: var(--state-warning-background);
+  --jd-color-text-selection: var(--foreground);
+  --jd-color-background-selection-opacity50: var(--state-warning-background);
+  --jd-color-source-area: var(--surface-ink);
+  --jd-color-button-background-hover: var(--muted);
+  --jd-color-button-background-hover-opacity40: var(--surface-muted);
+  --jd-color-button-background-hover-opacity60: var(--muted);
+  --jd-color-text-icons: var(--foreground);
+  --jd-color-icon: var(--foreground);
+  --jd-focus-input-box-shadow: 0 0 0 2px var(--ring);
+}
+
+.jodit-container .jodit-wysiwyg::selection,
+.jodit-container .jodit-wysiwyg *::selection {
+  background: var(--state-warning-background);
+  color: var(--foreground);
+}
+
+.jodit-container .jodit-wysiwyg:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}
+
+input:autofill, textarea:autofill, select:autofill {
+  box-shadow: inset 0 0 0 1000px var(--card);
+  -webkit-text-fill-color: var(--foreground);
+}

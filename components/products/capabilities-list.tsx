@@ -40,7 +40,7 @@ export function CapabilitiesList({
                   'border-accent/25 bg-accent/5 md:col-span-2 md:py-6',
               )}
             >
-              <span className="font-display text-xs font-semibold tracking-wider text-accent">
+              <span className="font-display text-xs font-semibold tracking-wider text-accent-text">
                 {String(index + 1).padStart(2, '0')}
               </span>
               <span

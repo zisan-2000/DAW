@@ -64,7 +64,7 @@ export function HeroSection() {
           {/* Brand as hero-level signal */}
           <motion.p
             variants={fadeUp}
-            className="font-display text-[clamp(1.65rem,1rem+2.2vw,2.75rem)] font-bold tracking-[-0.03em] text-accent"
+            className="font-display text-[clamp(1.65rem,1rem+2.2vw,2.75rem)] font-bold tracking-[-0.03em] text-accent-text"
           >
             {AGENCY_CONFIG.shortName}
           </motion.p>
@@ -82,7 +82,7 @@ export function HeroSection() {
             className="font-display mt-7 max-w-[18ch] text-[clamp(2.15rem,1.05rem+3.4vw,3.85rem)] leading-[1.2] font-bold tracking-[-0.035em] text-foreground"
           >
             {t('headlineBefore')}{' '}
-            <span className="text-accent">{t('headlineAccent')}</span>{' '}
+            <span className="text-accent-text">{t('headlineAccent')}</span>{' '}
             {t('headlineAfter')}
           </motion.h1>
 
@@ -100,7 +100,7 @@ export function HeroSection() {
             <Link href={hero.primaryCta.href} className="inline-flex w-full sm:w-auto">
               <Button
                 size="lg"
-                className="h-13 w-full gap-2 rounded-xl bg-accent px-7 text-[15px] font-semibold text-accent-foreground transition duration-300 hover:-translate-y-0.5 hover:bg-accent/92 sm:w-auto"
+                className="h-13 w-full gap-2 rounded-xl bg-action px-7 text-[15px] font-semibold text-action-foreground transition duration-300 hover:-translate-y-0.5 hover:bg-action-hover sm:w-auto"
               >
                 {t('primaryCta')}
                 <ArrowRight className="size-4" />
@@ -123,7 +123,7 @@ export function HeroSection() {
 
         <motion.a
           href="#trusted-by"
-          className="absolute bottom-16 left-4 flex items-center gap-3 text-muted-foreground transition-colors hover:text-accent sm:bottom-20 sm:left-6 lg:left-8"
+          className="absolute bottom-16 left-4 flex items-center gap-3 text-muted-foreground transition-colors hover:text-accent-text sm:bottom-20 sm:left-6 lg:left-8"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1, duration: 0.5 }}

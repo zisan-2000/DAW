@@ -59,7 +59,7 @@ export function FaqAccordion({
                     onClick={() => setOpenIndex(isOpen ? null : index)}
                     className="flex w-full items-start justify-between gap-4 text-left"
                   >
-                    <span className="font-display text-base font-medium text-foreground hover:text-accent">
+                    <span className="font-display text-base font-medium text-foreground hover:text-accent-text">
                       {item.question}
                     </span>
                     <ChevronDown
@@ -100,7 +100,7 @@ export function FaqAccordion({
                       aria-expanded={isOpen}
                       aria-controls={panelId}
                       onClick={() => setOpenIndex(isOpen ? null : index)}
-                      className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-foreground transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                      className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-foreground transition-colors hover:text-accent-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                     >
                       <span className="text-sm font-medium sm:text-base">
                         {item.question}

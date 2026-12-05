@@ -42,15 +42,15 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           <h2 className="text-3xl font-bold text-foreground mb-8">Key Results</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div className="p-6 rounded-xl bg-card border border-border">
-              <p className="text-4xl font-bold text-accent mb-2">{caseStudy.results.metric1}</p>
+              <p className="text-4xl font-bold text-accent-text mb-2">{caseStudy.results.metric1}</p>
               <p className="text-muted-foreground">{caseStudy.results.metric1Label}</p>
             </div>
             <div className="p-6 rounded-xl bg-card border border-border">
-              <p className="text-4xl font-bold text-accent mb-2">{caseStudy.results.metric2}</p>
+              <p className="text-4xl font-bold text-accent-text mb-2">{caseStudy.results.metric2}</p>
               <p className="text-muted-foreground">{caseStudy.results.metric2Label}</p>
             </div>
             <div className="p-6 rounded-xl bg-card border border-border">
-              <p className="text-4xl font-bold text-accent mb-2">{caseStudy.results.metric3}</p>
+              <p className="text-4xl font-bold text-accent-text mb-2">{caseStudy.results.metric3}</p>
               <p className="text-muted-foreground">{caseStudy.results.metric3Label}</p>
             </div>
           </div>
@@ -62,7 +62,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
         <div className="mx-auto max-w-7xl px-4 md:px-6 text-center">
           <h2 className="text-3xl font-bold text-foreground mb-6">Ready to Achieve Similar Results?</h2>
           <Link href="/contact?type=consultation">
-            <Button className="bg-accent hover:bg-accent/90 text-accent-foreground">
+            <Button className="bg-action hover:bg-action-hover text-action-foreground">
               Start Your Project
               <ArrowRight className="ml-2 h-4 w-4" />
             </Button>

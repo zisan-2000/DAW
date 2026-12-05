@@ -167,7 +167,7 @@ export default function AllBlogs() {
                           📝
                         </div>
                       )}
-                      <span className="absolute top-4 right-4 bg-primary text-white text-xs px-3 py-1 rounded-full">
+                      <span className="absolute top-4 right-4 bg-primary text-primary-foreground text-xs px-3 py-1 rounded-full">
                         Blog
                       </span>
                     </div>
@@ -199,7 +199,7 @@ export default function AllBlogs() {
             <button
               onClick={() => setPage(page - 1)}
               disabled={page === 1}
-              className="px-6 py-3 rounded-xl bg-primary text-white disabled:opacity-50"
+              className="px-6 py-3 rounded-xl bg-primary text-primary-foreground disabled:opacity-50"
             >
               Previous
             </button>
@@ -207,7 +207,7 @@ export default function AllBlogs() {
             <button
               onClick={() => setPage(page + 1)}
               disabled={page === totalPages}
-              className="px-6 py-3 rounded-xl bg-primary text-white disabled:opacity-50"
+              className="px-6 py-3 rounded-xl bg-primary text-primary-foreground disabled:opacity-50"
             >
               Next
             </button>

@@ -3,9 +3,10 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import NextLink from "next/link";
+import { signOut, useSession } from "next-auth/react";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
-import { Menu, X, ChevronDown, Phone, ArrowRight, LogIn } from "lucide-react";
+import { Menu, X, ChevronDown, Phone, ArrowRight, LayoutDashboard, LogIn, LogOut, UserRound } from "lucide-react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 
 import { AGENCY_CONFIG } from "@/lib/content";
@@ -14,6 +15,7 @@ import { AUDIENCE_IDS } from "@/lib/products/types";
 import { LanguageSwitcher } from "@/components/layout/language-switcher";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { LiquidGradientButton } from "@/components/ui/GitHubButton";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 
 type MenuItem = {
   label: string;
@@ -37,17 +39,54 @@ type NavigationItem = {
 const productSections: MenuSection[] = productNavSections;
 
 const navLinkClass =
-  "inline-flex items-center gap-1.5 whitespace-nowrap text-[13px] font-medium text-foreground transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4";
+  "inline-flex items-center gap-1.5 whitespace-nowrap text-[13px] font-medium text-foreground transition-colors hover:text-accent-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4";
 
-const navLinkActiveClass = "text-accent";
+const navLinkActiveClass = "text-accent-text underline decoration-accent decoration-2 underline-offset-4";
 
-function SignInLink({ compact = false }: { compact?: boolean }) {
+function AccountControl({ compact = false }: { compact?: boolean }) {
   const t = useTranslations("nav");
+  const { data: session, status } = useSession();
+  const [failedImage, setFailedImage] = useState<string | null>(null);
+  const user = session?.user;
+  const image = user?.image;
+
+  if (status === "loading") {
+    return <span className="size-10 shrink-0" aria-hidden />;
+  }
+
+  if (user) {
+    return (
+      <DropdownMenu>
+        <DropdownMenuTrigger
+          type="button"
+          className="inline-flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-full border border-border bg-card text-foreground transition-colors hover:border-accent hover:text-accent-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          aria-label={t("accountMenu")}
+        >
+          {image && image !== failedImage ? (
+            <img src={image} alt="" referrerPolicy="no-referrer" className="size-full object-cover" onError={() => setFailedImage(image)} />
+          ) : (
+            <UserRound size={19} aria-hidden />
+          )}
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end" className="z-[60]">
+          {user.role === "ADMIN" && (
+            <DropdownMenuItem asChild>
+              <NextLink href="/admin"><LayoutDashboard aria-hidden /> {t("dashboard")}</NextLink>
+            </DropdownMenuItem>
+          )}
+          <DropdownMenuItem onSelect={() => void signOut({ callbackUrl: window.location.href })}>
+            <LogOut aria-hidden /> {t("signOut")}
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    );
+  }
+
 
   return (
     <NextLink
       href="/auth/signin"
-      className={'inline-flex h-10 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-border bg-card text-sm font-semibold text-foreground transition-colors hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ' + (compact ? "w-10 sm:w-auto sm:px-3" : "px-3")}
+      className={'inline-flex h-10 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-border bg-card text-sm font-semibold text-foreground transition-colors hover:border-accent hover:text-accent-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ' + (compact ? "w-10 sm:w-auto sm:px-3" : "px-3")}
     >
       <LogIn size={17} aria-hidden />
       <span className={compact ? "sr-only sm:not-sr-only" : undefined}>{t("signIn")}</span>
@@ -137,7 +176,7 @@ function ProductsMegaDropdown({
       >
         <div className="mx-auto max-w-[1600px]">
           <div
-            className={`origin-top overflow-hidden rounded-2xl border border-border/80 bg-card shadow-2xl shadow-black/10 transition-transform duration-200 dark:shadow-black/40 ${
+            className={`origin-top overflow-hidden rounded-2xl border border-border/80 bg-card shadow-2xl shadow-shadow-ink/10 transition-transform duration-200 dark:shadow-shadow-ink/40 ${
               isOpen ? "translate-y-0" : "translate-y-2"
             }`}
           >
@@ -166,8 +205,8 @@ function ProductsMegaDropdown({
                     >
                       <Link
                         href={section.basePath}
-                        className={`group/title flex min-h-11 items-start justify-between gap-2 text-sm font-semibold leading-5 transition-colors hover:text-accent ${
-                          sectionActive ? "text-accent" : "text-foreground"
+                        className={`group/title flex min-h-11 items-start justify-between gap-2 text-sm font-semibold leading-5 transition-colors hover:text-accent-text ${
+                          sectionActive ? "text-accent-text" : "text-foreground"
                         }`}
                       >
                         <span className="text-balance">{sectionLabel}</span>
@@ -190,9 +229,9 @@ function ProductsMegaDropdown({
                             <Link
                               key={item.href}
                               href={item.href}
-                              className={`block rounded-lg px-2 py-2 text-xs font-medium leading-4 transition-colors hover:bg-background hover:text-accent ${
+                              className={`block rounded-lg px-2 py-2 text-xs font-medium leading-4 transition-colors hover:bg-background hover:text-accent-text ${
                                 itemActive
-                                  ? "text-accent"
+                                  ? "text-accent-text"
                                   : "text-muted-foreground"
                               }`}
                             >
@@ -267,7 +306,7 @@ function DesktopDropdown({
           ${panelAlign}
         `}
       >
-        <div className="overflow-hidden rounded-2xl border border-border/80 bg-card p-2 text-card-foreground shadow-2xl shadow-black/10 dark:shadow-black/40">
+        <div className="overflow-hidden rounded-2xl border border-border/80 bg-card p-2 text-card-foreground shadow-2xl shadow-shadow-ink/10 dark:shadow-shadow-ink/40">
           <div className="border-b border-border/70 px-3 py-3">
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
               {item.label}
@@ -282,8 +321,8 @@ function DesktopDropdown({
                 <Link
                   key={subItem.href}
                   href={subItem.href}
-                  className={`group/link flex items-center justify-between rounded-xl px-3 py-2.5 text-sm font-medium transition-colors hover:bg-muted hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
-                    itemActive ? "text-accent" : "text-foreground"
+                  className={`group/link flex items-center justify-between rounded-xl px-3 py-2.5 text-sm font-medium transition-colors hover:bg-muted hover:text-accent-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                    itemActive ? "text-accent-text" : "text-foreground"
                   }`}
                 >
                   <span className="pr-2">{subItem.label}</span>
@@ -487,18 +526,18 @@ export function Header() {
               width={44}
               height={44}
               priority
-              className="size-11 shrink-0 rounded-xl object-contain transition-all duration-500 group-hover:scale-105 group-hover:drop-shadow-[0_0_18px_hsl(var(--accent)/0.45)]"
+              className="size-11 shrink-0 rounded-xl object-contain transition-all duration-500 group-hover:scale-105 group-hover:drop-shadow-[0_0_18px_color-mix(in_srgb,var(--accent)_45%,transparent)]"
             />
 
             <div className="absolute inset-0 -z-10 rounded-xl bg-accent/15 opacity-0 blur-xl transition-all duration-500 group-hover:opacity-100" />
           </div>
 
           <div className="hidden flex-col 2xl:flex">
-            <span className="font-display bg-gradient-to-r from-foreground via-foreground to-accent bg-clip-text text-xl font-bold leading-none tracking-tight text-transparent transition-all duration-300 group-hover:from-accent group-hover:via-accent group-hover:to-sky-400">
+            <span className="font-display bg-gradient-to-r from-foreground via-foreground to-accent bg-clip-text text-xl font-bold leading-none tracking-tight text-transparent transition-all duration-300 group-hover:from-accent group-hover:via-accent group-hover:to-brand-orange">
               {AGENCY_CONFIG.shortName}
             </span>
 
-            <span className="mt-1 max-w-40 text-[11px] font-semibold leading-tight tracking-[0.18em] uppercase text-muted-foreground transition-colors duration-300 group-hover:text-accent">
+            <span className="mt-1 max-w-40 text-[11px] font-semibold leading-tight tracking-[0.18em] uppercase text-muted-foreground transition-colors duration-300 group-hover:text-accent-text">
               {AGENCY_CONFIG.tagline}
             </span>
           </div>
@@ -538,7 +577,7 @@ export function Header() {
 
           <LanguageSwitcher />
 
-          <SignInLink />
+          <AccountControl />
 
           <Link
             href="/onbording"
@@ -551,7 +590,7 @@ export function Header() {
 
           <a
             href={phoneHref}
-            className="group flex items-center gap-2 rounded-xl px-1.5 py-2 text-sm font-semibold text-foreground transition-colors hover:text-accent 2xl:px-2"
+            className="group flex items-center gap-2 rounded-xl px-1.5 py-2 text-sm font-semibold text-foreground transition-colors hover:text-accent-text 2xl:px-2"
             aria-label={tNav("callPhone", { phone: phoneNumber })}
           >
             <span className="flex size-9 items-center justify-center rounded-lg bg-muted transition-colors group-hover:bg-accent/10">
@@ -567,11 +606,11 @@ export function Header() {
 
           <LanguageSwitcher />
 
-          <SignInLink compact />
+          <AccountControl compact />
 
           <a
             href={phoneHref}
-            className="inline-flex size-10 items-center justify-center rounded-xl border border-border bg-card text-foreground transition-colors hover:border-accent hover:text-accent"
+            className="inline-flex size-10 items-center justify-center rounded-xl border border-border bg-card text-foreground transition-colors hover:border-accent hover:text-accent-text"
             aria-label={tNav("callPhone", { phone: phoneNumber })}
           >
             <Phone size={18} />
@@ -580,7 +619,7 @@ export function Header() {
           <button
             type="button"
             onClick={() => setMobileMenuOpen((current) => !current)}
-            className="inline-flex size-10 items-center justify-center rounded-xl border border-border bg-card text-foreground transition-colors hover:border-accent hover:bg-muted hover:text-accent"
+            className="inline-flex size-10 items-center justify-center rounded-xl border border-border bg-card text-foreground transition-colors hover:border-accent hover:bg-muted hover:text-accent-text"
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-navigation"
             aria-label={mobileMenuOpen ? tNav("closeMenu") : tNav("openMenu")}
@@ -627,8 +666,8 @@ export function Header() {
               <Link
                 href="/"
                 onClick={closeMobileMenu}
-                className={`flex min-h-12 items-center rounded-xl px-3 font-medium transition-colors hover:bg-muted hover:text-accent ${
-                  isHomeActive ? "text-accent" : "text-foreground"
+                className={`flex min-h-12 items-center rounded-xl px-3 font-medium transition-colors hover:bg-muted hover:text-accent-text ${
+                  isHomeActive ? "text-accent-text" : "text-foreground"
                 }`}
               >
                 {t("home")}
@@ -638,7 +677,7 @@ export function Header() {
                 <button
                   type="button"
                   onClick={() => toggleMobileSubmenu("products")}
-                  className="flex min-h-12 w-full items-center justify-between gap-4 rounded-xl px-3 text-left font-medium text-foreground transition-colors hover:bg-muted hover:text-accent"
+                  className="flex min-h-12 w-full items-center justify-between gap-4 rounded-xl px-3 text-left font-medium text-foreground transition-colors hover:bg-muted hover:text-accent-text"
                   aria-expanded={activeSubmenu === "products"}
                   aria-controls="products-mobile-submenu"
                 >
@@ -694,7 +733,7 @@ export function Header() {
                               <button
                                 type="button"
                                 onClick={() => toggleProductSection(section.id)}
-                                className="flex min-h-11 w-full items-center justify-between gap-3 px-3 text-left text-sm font-semibold text-foreground transition-colors hover:text-accent"
+                                className="flex min-h-11 w-full items-center justify-between gap-3 px-3 text-left text-sm font-semibold text-foreground transition-colors hover:text-accent-text"
                                 aria-expanded={isSectionOpen}
                               >
                                 <span>{sectionLabel}</span>
@@ -736,7 +775,7 @@ export function Header() {
                                       <Link
                                         href={section.basePath}
                                         onClick={closeMobileMenu}
-                                        className="block rounded-lg px-3 py-2 text-sm font-semibold text-accent hover:bg-background"
+                                        className="block rounded-lg px-3 py-2 text-sm font-semibold text-accent-text hover:bg-background"
                                       >
                                         {t("viewAll")}
                                       </Link>
@@ -758,9 +797,9 @@ export function Header() {
                                             key={item.href}
                                             href={item.href}
                                             onClick={closeMobileMenu}
-                                            className={`block rounded-lg px-3 py-2 text-sm transition-colors hover:bg-background hover:text-accent ${
+                                            className={`block rounded-lg px-3 py-2 text-sm transition-colors hover:bg-background hover:text-accent-text ${
                                               itemActive
-                                                ? "text-accent"
+                                                ? "text-accent-text"
                                                 : "text-muted-foreground"
                                             }`}
                                           >
@@ -793,7 +832,7 @@ export function Header() {
                       <button
                         type="button"
                         onClick={() => toggleMobileSubmenu(item.id)}
-                        className="flex min-h-12 w-full items-center justify-between gap-4 rounded-xl px-3 text-left font-medium text-foreground transition-colors hover:bg-muted hover:text-accent"
+                        className="flex min-h-12 w-full items-center justify-between gap-4 rounded-xl px-3 text-left font-medium text-foreground transition-colors hover:bg-muted hover:text-accent-text"
                         aria-expanded={isOpen}
                         aria-controls={`${item.id}-mobile-submenu`}
                       >
@@ -848,9 +887,9 @@ export function Header() {
                                     key={subItem.href}
                                     href={subItem.href}
                                     onClick={closeMobileMenu}
-                                    className={`block rounded-lg px-3 py-2.5 text-sm transition-colors hover:bg-muted hover:text-accent ${
+                                    className={`block rounded-lg px-3 py-2.5 text-sm transition-colors hover:bg-muted hover:text-accent-text ${
                                       itemActive
-                                        ? "text-accent"
+                                        ? "text-accent-text"
                                         : "text-muted-foreground"
                                     }`}
                                   >
@@ -870,8 +909,8 @@ export function Header() {
               <Link
                 href="/blog"
                 onClick={closeMobileMenu}
-                className={`mt-1 flex min-h-12 items-center rounded-xl px-3 font-medium transition-colors hover:bg-muted hover:text-accent ${
-                  isBlogActive ? "text-accent" : "text-foreground"
+                className={`mt-1 flex min-h-12 items-center rounded-xl px-3 font-medium transition-colors hover:bg-muted hover:text-accent-text ${
+                  isBlogActive ? "text-accent-text" : "text-foreground"
                 }`}
               >
                 {t("blog")}
@@ -890,7 +929,7 @@ export function Header() {
 
                 <a
                   href={phoneHref}
-                  className="mt-3 flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-border bg-card px-4 font-semibold text-foreground transition-colors hover:border-accent hover:text-accent"
+                  className="mt-3 flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-border bg-card px-4 font-semibold text-foreground transition-colors hover:border-accent hover:text-accent-text"
                 >
                   <Phone size={17} />
                   <span>{phoneNumber}</span>

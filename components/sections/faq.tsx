@@ -69,7 +69,7 @@ export function FaqSection() {
                     aria-expanded={isOpen}
                     aria-controls={panelId}
                     onClick={() => setOpenIndex(isOpen ? null : index)}
-                    className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-foreground transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:px-6 sm:py-5"
+                    className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-foreground transition-colors hover:text-accent-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:px-6 sm:py-5"
                   >
                     <span className="font-display text-sm font-medium sm:text-base">
                       {tItem(`${key}.question`)}
@@ -77,7 +77,7 @@ export function FaqSection() {
                     <ChevronDown
                       className={cn(
                         'size-4 shrink-0 text-muted-foreground transition-transform',
-                        isOpen && 'rotate-180 text-accent',
+                        isOpen && 'rotate-180 text-accent-text',
                       )}
                       aria-hidden
                     />

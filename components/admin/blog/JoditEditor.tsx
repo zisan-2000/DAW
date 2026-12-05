@@ -1,4 +1,4 @@
-import React, { useMemo } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import dynamic from "next/dynamic";
 import { useLocale, useTranslations } from "@/lib/admin-intl";
 
@@ -31,6 +31,12 @@ const JoditEditorComponent: React.FC<JoditEditorProps> = ({
   const t = useTranslations("admin.blogForm");
   const locale = useLocale();
   const placeholderText = placeholder ?? t("editorPlaceholder");
+  const [colors, setColors] = useState<string[]>();
+
+  useEffect(() => {
+    const style = getComputedStyle(document.documentElement);
+    setColors(["--color-orange", "--color-off-white", "--color-espresso"].map((token) => style.getPropertyValue(token).trim()));
+  }, []);
 
   const config = useMemo(
     () => ({
@@ -40,17 +46,18 @@ const JoditEditorComponent: React.FC<JoditEditorProps> = ({
       language: JODIT_LANGUAGES[locale] ?? "en",
       direction: locale === "ar" ? ("rtl" as const) : ("ltr" as const),
       height,
+      colors: colors ?? [],
     }),
-    [placeholderText, height, locale]
+    [placeholderText, height, locale, colors]
   );
 
   return (
     <div style={{ width, height }}>
-      <JoditEditor
+      {colors && <JoditEditor
         value={initialValue}
         config={config}
         editorRef={editorRef}
-      />
+      />}
     </div>
   );
 };

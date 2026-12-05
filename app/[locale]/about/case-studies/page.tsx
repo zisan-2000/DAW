@@ -22,15 +22,15 @@ export default function CaseStudiesPage() {
             {CASE_STUDIES.map(cs => (
               <Link key={cs.id} href={`/case-studies/${cs.slug}`}>
                 <div className="p-6 border border-border rounded-xl bg-card hover:border-accent/50 transition-all cursor-pointer h-full">
-                  <h3 className="font-semibold text-foreground mb-2 hover:text-accent">{cs.title}</h3>
+                  <h3 className="font-semibold text-foreground mb-2 hover:text-accent-text">{cs.title}</h3>
                   <p className="text-sm text-muted-foreground mb-4">{cs.summary}</p>
                   <div className="flex gap-4 mb-4">
                     <div>
-                      <p className="text-xl font-bold text-accent">{cs.results.metric1}</p>
+                      <p className="text-xl font-bold text-accent-text">{cs.results.metric1}</p>
                       <p className="text-xs text-muted-foreground">{cs.results.metric1Label}</p>
                     </div>
                   </div>
-                  <p className="text-sm text-accent">View Case Study →</p>
+                  <p className="text-sm text-accent-text">View Case Study →</p>
                 </div>
               </Link>
             ))}

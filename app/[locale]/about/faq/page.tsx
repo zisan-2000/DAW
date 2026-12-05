@@ -19,7 +19,7 @@ export default function FaqPage() {
       {/* Hero */}
       <section className="py-20 md:py-32 bg-gradient-to-b from-accent/10 to-background">
         <div className="mx-auto max-w-7xl px-4 md:px-6">
-          <span className="inline-block text-xs font-semibold uppercase tracking-[0.16em] text-accent mb-4">
+          <span className="inline-block text-xs font-semibold uppercase tracking-[0.16em] text-accent-text mb-4">
             {t("hero.eyebrow")}
           </span>
           <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-4 max-w-3xl">
@@ -49,14 +49,14 @@ export default function FaqPage() {
                       <button
                         type="button"
                         onClick={() => setOpenId(isOpen ? null : id)}
-                        className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left font-medium text-foreground transition-colors hover:text-accent"
+                        className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left font-medium text-foreground transition-colors hover:text-accent-text"
                         aria-expanded={isOpen}
                       >
                         <span>{item.question}</span>
                         <ChevronDown
                           size={18}
                           className={`shrink-0 transition-transform duration-200 ${
-                            isOpen ? "rotate-180 text-accent" : ""
+                            isOpen ? "rotate-180 text-accent-text" : ""
                           }`}
                         />
                       </button>
@@ -80,7 +80,7 @@ export default function FaqPage() {
           <h2 className="text-3xl font-bold text-foreground mb-4">{t("cta.title")}</h2>
           <p className="text-muted-foreground max-w-xl mx-auto mb-8">{t("cta.description")}</p>
           <Link href="/contact">
-            <Button className="bg-accent hover:bg-accent/90 text-accent-foreground">
+            <Button className="bg-action hover:bg-action-hover text-action-foreground">
               {t("cta.button")}
               <ArrowRight className="ml-2 h-4 w-4" />
             </Button>

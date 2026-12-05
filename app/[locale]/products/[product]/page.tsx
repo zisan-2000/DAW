@@ -127,7 +127,7 @@ export default async function ProductHubPage({ params }: PageProps) {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="mb-2 text-[11px] tracking-[0.16em] text-accent uppercase">
+              <p className="mb-2 text-[11px] tracking-[0.16em] text-accent-text uppercase">
                 {designCopy.signalWord}
               </p>
               <h2 className="font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
@@ -136,7 +136,7 @@ export default async function ProductHubPage({ params }: PageProps) {
             </div>
             <Link
               href={productCaseStudiesPath(product.id)}
-              className="text-sm font-semibold text-accent hover:underline"
+              className="text-sm font-semibold text-accent-text hover:underline"
             >
               {t('ui.viewAllCaseStudies')}
             </Link>

@@ -126,8 +126,8 @@ export default function PersonalReputationManagementPage() {
 
         <div className="relative mx-auto flex min-h-[690px] max-w-7xl items-center px-4 py-24 sm:px-6 lg:px-8">
           <div className="max-w-4xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.06] px-4 py-2 text-sm font-medium backdrop-blur-xl">
-              <ShieldCheck className="size-4 text-accent" />
+            <div className="inline-flex items-center gap-2 rounded-full border border-brand-off-white/10 bg-brand-off-white/[0.06] px-4 py-2 text-sm font-medium backdrop-blur-xl">
+              <ShieldCheck className="size-4 text-accent-text" />
               {t('hero.eyebrow')}
             </div>
 
@@ -142,7 +142,7 @@ export default function PersonalReputationManagementPage() {
             <div className="mt-10 flex flex-col gap-4 sm:flex-row">
               <Link
                 href="/contact?type=consultation"
-                className="group inline-flex min-h-13 items-center justify-center gap-2 rounded-full bg-accent px-7 py-3.5 text-sm font-semibold text-accent-foreground shadow-2xl transition duration-300 hover:-translate-y-0.5 hover:brightness-105"
+                className="group inline-flex min-h-13 items-center justify-center gap-2 rounded-full bg-action px-7 py-3.5 text-sm font-semibold text-action-foreground shadow-2xl transition duration-300 hover:-translate-y-0.5 hover:brightness-105"
               >
                 {t('hero.primaryCta')}
 
@@ -151,13 +151,13 @@ export default function PersonalReputationManagementPage() {
 
               <Link
                 href="#services"
-                className="inline-flex min-h-13 items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.05] px-7 py-3.5 text-sm font-semibold backdrop-blur-xl transition hover:border-accent/50 hover:bg-accent/10"
+                className="inline-flex min-h-13 items-center justify-center gap-2 rounded-full border border-brand-off-white/15 bg-brand-off-white/[0.05] px-7 py-3.5 text-sm font-semibold backdrop-blur-xl transition hover:border-accent/50 hover:bg-accent/10"
               >
                 {t('hero.secondaryCta')}
               </Link>
             </div>
 
-            <div className="mt-12 flex flex-wrap gap-x-8 gap-y-4 border-t border-white/10 pt-7">
+            <div className="mt-12 flex flex-wrap gap-x-8 gap-y-4 border-t border-brand-off-white/10 pt-7">
               {[
                 t('hero.badges.confidential'),
                 t('hero.badges.strategyLed'),
@@ -168,7 +168,7 @@ export default function PersonalReputationManagementPage() {
                   className="flex items-center gap-2 text-sm text-surface-ink-foreground/65"
                 >
                   <span className="flex size-5 items-center justify-center rounded-full bg-accent/15">
-                    <Check className="size-3 text-accent" />
+                    <Check className="size-3 text-accent-text" />
                   </span>
 
                   {item}
@@ -197,7 +197,7 @@ export default function PersonalReputationManagementPage() {
 
             <div className="absolute -bottom-7 -right-2 hidden rounded-3xl border border-border bg-card p-5 shadow-2xl sm:block">
               <div className="flex items-center gap-4">
-                <div className="flex size-12 items-center justify-center rounded-2xl bg-accent text-accent-foreground">
+                <div className="flex size-12 items-center justify-center rounded-2xl bg-action text-action-foreground">
                   <Gauge className="size-6" />
                 </div>
 
@@ -215,7 +215,7 @@ export default function PersonalReputationManagementPage() {
           </div>
 
           <div>
-            <div className="inline-flex items-center gap-2 rounded-full border border-accent/20 bg-accent/10 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-accent">
+            <div className="inline-flex items-center gap-2 rounded-full border border-accent/20 bg-accent/10 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-accent-text">
               <Search className="size-3.5" />
               {t('introduction.eyebrow')}
             </div>
@@ -237,7 +237,7 @@ export default function PersonalReputationManagementPage() {
       <section className="border-y border-border bg-surface-muted py-24">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <div className="text-center">
-            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
+            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-accent-text">
               {t('benefits.eyebrow')}
             </span>
 
@@ -252,7 +252,7 @@ export default function PersonalReputationManagementPage() {
                 key={key}
                 className="flex items-start gap-4 rounded-2xl border border-border bg-card p-5 shadow-sm transition hover:border-accent/30 hover:shadow-lg"
               >
-                <span className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full bg-accent text-accent-foreground">
+                <span className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full bg-action text-action-foreground">
                   <Check className="size-4" />
                 </span>
 
@@ -269,7 +269,7 @@ export default function PersonalReputationManagementPage() {
       <section id="services" className="scroll-mt-24 py-24 sm:py-32">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-3xl text-center">
-            <div className="inline-flex items-center gap-2 rounded-full border border-accent/20 bg-accent/10 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-accent">
+            <div className="inline-flex items-center gap-2 rounded-full border border-accent/20 bg-accent/10 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-accent-text">
               <Target className="size-3.5" />
               {t('services.eyebrow')}
             </div>
@@ -301,7 +301,7 @@ export default function PersonalReputationManagementPage() {
                   </span>
 
                   <div className="relative">
-                    <div className="flex size-14 items-center justify-center rounded-2xl border border-accent/20 bg-accent/10 text-accent transition group-hover:bg-accent group-hover:text-accent-foreground">
+                    <div className="flex size-14 items-center justify-center rounded-2xl border border-accent/20 bg-accent/10 text-accent-text transition group-hover:bg-action group-hover:text-action-foreground">
                       <Icon className="size-6" />
                     </div>
 
@@ -327,7 +327,7 @@ export default function PersonalReputationManagementPage() {
 
         <div className="relative mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <div className="text-center">
-            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
+            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-accent-text">
               {t('howItWorks.eyebrow')}
             </span>
 
@@ -340,9 +340,9 @@ export default function PersonalReputationManagementPage() {
             {workStepKeys.map((key) => (
               <article
                 key={key}
-                className="grid gap-5 rounded-3xl border border-white/10 bg-white/[0.045] p-6 backdrop-blur-xl sm:grid-cols-[72px_1fr] sm:p-8"
+                className="grid gap-5 rounded-3xl border border-brand-off-white/10 bg-brand-off-white/[0.045] p-6 backdrop-blur-xl sm:grid-cols-[72px_1fr] sm:p-8"
               >
-                <div className="flex size-12 items-center justify-center rounded-2xl bg-accent font-semibold text-accent-foreground shadow-xl">
+                <div className="flex size-12 items-center justify-center rounded-2xl bg-action font-semibold text-action-foreground shadow-xl">
                   {t(`howItWorks.steps.${key}.number`)}
                 </div>
 
@@ -351,7 +351,7 @@ export default function PersonalReputationManagementPage() {
                     {t(`howItWorks.steps.${key}.title`)}
                   </h3>
 
-                  <p className="mt-2 leading-7 text-surface-ink-foreground/60">
+                  <p className="mt-2 leading-7 text-surface-ink-foreground/75">
                     {t(`howItWorks.steps.${key}.description`)}
                   </p>
                 </div>
@@ -365,7 +365,7 @@ export default function PersonalReputationManagementPage() {
       <section className="bg-surface-muted py-24 sm:py-32">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-3xl text-center">
-            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
+            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-accent-text">
               {t('strategies.eyebrow')}
             </span>
 
@@ -399,8 +399,8 @@ export default function PersonalReputationManagementPage() {
 
                     <div className="absolute inset-0 bg-gradient-to-t from-surface-ink/70 via-transparent to-transparent" />
 
-                    <div className="absolute bottom-6 left-6 flex items-center gap-3 rounded-2xl border border-white/10 bg-surface-ink/70 px-4 py-3 text-surface-ink-foreground backdrop-blur-xl">
-                      <Icon className="size-5 text-accent" />
+                    <div className="absolute bottom-6 left-6 flex items-center gap-3 rounded-2xl border border-brand-off-white/10 bg-surface-ink/70 px-4 py-3 text-surface-ink-foreground backdrop-blur-xl">
+                      <Icon className="size-5 text-accent-text" />
 
                       <span className="text-sm font-semibold">
                         {t(
@@ -415,7 +415,7 @@ export default function PersonalReputationManagementPage() {
                       reverse ? 'lg:order-1' : ''
                     }`}
                   >
-                    <span className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">
+                    <span className="text-xs font-semibold uppercase tracking-[0.18em] text-accent-text">
                       {t(
                         `strategies.items.${strategy.key}.eyebrow`,
                       )}
@@ -438,7 +438,7 @@ export default function PersonalReputationManagementPage() {
                           className="flex items-start gap-3 text-sm text-muted-foreground"
                         >
                           <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-accent/10">
-                            <Check className="size-3 text-accent" />
+                            <Check className="size-3 text-accent-text" />
                           </span>
 
                           {t(
@@ -459,7 +459,7 @@ export default function PersonalReputationManagementPage() {
       <section className="py-24 sm:py-32">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <div className="text-center">
-            <div className="inline-flex items-center gap-2 rounded-full border border-accent/20 bg-accent/10 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-accent">
+            <div className="inline-flex items-center gap-2 rounded-full border border-accent/20 bg-accent/10 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-accent-text">
               <Lightbulb className="size-3.5" />
               {t('faq.eyebrow')}
             </div>
@@ -497,7 +497,7 @@ export default function PersonalReputationManagementPage() {
                     <span
                       className={`flex size-8 shrink-0 items-center justify-center rounded-full transition ${
                         isOpen
-                          ? 'bg-accent text-accent-foreground'
+                          ? 'bg-action text-action-foreground'
                           : 'bg-muted text-muted-foreground'
                       }`}
                     >
@@ -530,7 +530,7 @@ export default function PersonalReputationManagementPage() {
       </section>
 
       {/* CTA */}
-      <section className="relative overflow-hidden bg-accent py-20 text-accent-foreground">
+      <section className="relative overflow-hidden bg-action py-20 text-action-foreground">
         <div className="absolute -left-20 -top-28 size-80 rounded-full border border-accent-foreground/10" />
         <div className="absolute -bottom-40 right-10 size-[430px] rounded-full border border-accent-foreground/10" />
 

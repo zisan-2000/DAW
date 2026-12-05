@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import AuthSessionProvider from "@/lib/session-provider";
 import AnalyticsTracker from "@/components/admin/AnalyticsTracker";
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
@@ -85,10 +86,6 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   colorScheme: "light dark",
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f3f4f8" },
-    { media: "(prefers-color-scheme: dark)", color: "#161225" },
-  ],
 };
 
 export default async function RootLayout({
@@ -133,7 +130,9 @@ export default async function RootLayout({
             <PageSvgBackdrop />
             <SkipLink />
             <AnnouncementBar />
-            <Header />
+            <AuthSessionProvider>
+              <Header />
+            </AuthSessionProvider>
             <main id="main-content" className="relative z-0 flex-1">
               {children}
             </main>

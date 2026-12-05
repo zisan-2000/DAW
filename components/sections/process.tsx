@@ -91,7 +91,7 @@ export function ProcessSection() {
           {/* Progress rail */}
           <div className="hidden lg:col-span-1 lg:block" aria-hidden>
             <div className="sticky top-28 flex flex-col items-center gap-0">
-              <div className="relative h-112 w-px bg-white/10">
+              <div className="relative h-112 w-px bg-brand-off-white/10">
                 <motion.div
                   className="absolute top-0 left-0 w-px origin-top bg-accent"
                   animate={{
@@ -123,10 +123,10 @@ export function ProcessSection() {
                   className={cn(
                     'rounded-2xl border p-5 transition-all duration-300 sm:p-6',
                     isActive
-                      ? 'border-accent/40 bg-white/5'
+                      ? 'border-accent/40 bg-brand-off-white/5'
                       : isPast
-                        ? 'border-white/10 bg-white/2 opacity-70'
-                        : 'border-white/10 bg-transparent opacity-55',
+                        ? 'border-brand-off-white/10 bg-brand-off-white/2 opacity-70'
+                        : 'border-brand-off-white/10 bg-transparent opacity-55',
                   )}
                 >
                   <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:gap-6">
@@ -135,13 +135,13 @@ export function ProcessSection() {
                         className={cn(
                           'flex size-11 items-center justify-center rounded-xl border transition-colors',
                           isActive
-                            ? 'border-accent/40 bg-accent text-accent-foreground'
-                            : 'border-white/15 bg-white/5 text-surface-ink-foreground/70',
+                            ? 'border-accent/40 bg-action text-action-foreground'
+                            : 'border-brand-off-white/15 bg-brand-off-white/5 text-surface-ink-foreground/70',
                         )}
                       >
                         <Icon className="size-5" aria-hidden />
                       </span>
-                      <span className="font-display text-xs tracking-[0.18em] text-accent uppercase">
+                      <span className="font-display text-xs tracking-[0.18em] text-accent-text uppercase">
                         {t('stepLabel')} {String(step.step).padStart(2, '0')}
                       </span>
                     </div>
@@ -150,7 +150,7 @@ export function ProcessSection() {
                       <h3 className="font-display text-lg font-semibold tracking-tight text-surface-ink-foreground sm:text-xl">
                         {tStep(`${stepKey}.title`)}
                       </h3>
-                      <p className="mt-2 max-w-2xl text-sm leading-relaxed text-surface-ink-foreground/60 sm:text-[15px]">
+                      <p className="mt-2 max-w-2xl text-sm leading-relaxed text-surface-ink-foreground/75 sm:text-[15px]">
                         {tStep(`${stepKey}.description`)}
                       </p>
                     </div>

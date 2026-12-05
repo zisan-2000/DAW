@@ -32,7 +32,7 @@ export default function ServicesPage() {
                 <Link key={service.id} href={`/services/${service.slug}`}>
                   <div className="group p-6 rounded-xl border border-border bg-card hover:border-accent/50 hover:bg-card transition-all cursor-pointer h-full">
                     <div className="w-12 h-12 rounded-lg bg-accent/10 flex items-center justify-center mb-4 group-hover:bg-accent/20 transition-colors">
-                      <Icon className="w-6 h-6 text-accent" />
+                      <Icon className="w-6 h-6 text-accent-text" />
                     </div>
                     <h3 className="text-xl font-semibold text-foreground mb-2">{service.title}</h3>
                     <p className="text-sm text-muted-foreground">{service.description}</p>

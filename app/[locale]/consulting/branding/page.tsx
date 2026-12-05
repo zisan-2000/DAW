@@ -144,54 +144,54 @@ export default function BrandingPage() {
           <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
             {/* Left Column */}
             <div>
-              <span className="inline-block font-mono text-xs font-semibold uppercase tracking-[0.15em] text-accent">
+              <span className="inline-block font-mono text-xs font-semibold uppercase tracking-[0.15em] text-accent-text">
                 {t("hero.eyebrow")}
               </span>
               <h1 className="mt-4 font-['Playfair_Display'] text-4xl font-bold leading-[1.05] text-foreground md:text-6xl lg:text-7xl">
                 {t("hero.title")}{" "}
-                <span className="italic text-accent">
+                <span className="italic text-accent-text">
                   {t("hero.titleAccent")}
                 </span>
               </h1>
-              <p className="mt-6 text-lg font-light text-foreground/60 md:text-xl">
+              <p className="mt-6 text-lg font-light text-muted-foreground md:text-xl">
                 {t("hero.description")}
               </p>
               <div className="mt-10 flex flex-wrap items-center gap-4">
                 <Link
                   href="#consultation"
-                  className="inline-flex items-center gap-2 px-8 py-3.5 bg-accent text-accent-foreground font-medium rounded-sm hover:bg-transparent hover:text-accent border border-accent transition-all duration-300"
+                  className="inline-flex items-center gap-2 px-8 py-3.5 bg-action text-action-foreground font-medium rounded-sm hover:bg-transparent hover:text-accent-text border border-accent transition-all duration-300"
                 >
                   {t("hero.cta")} <ArrowRight size={18} />
                 </Link>
                 <Link
                   href="#process"
-                  className="inline-flex items-center gap-2 px-8 py-3.5 border border-border text-foreground font-medium rounded-sm hover:border-accent hover:text-accent transition-all duration-300"
+                  className="inline-flex items-center gap-2 px-8 py-3.5 border border-border text-foreground font-medium rounded-sm hover:border-accent hover:text-accent-text transition-all duration-300"
                 >
                   {t("hero.secondaryCta")}
                 </Link>
               </div>
               <div className="mt-12 flex flex-wrap items-center gap-8">
                 <div>
-                  <span className="font-mono text-2xl font-semibold text-accent">
+                  <span className="font-mono text-2xl font-semibold text-accent-text">
                     15+
                   </span>
-                  <span className="ml-2 text-sm text-foreground/60">
+                  <span className="ml-2 text-sm text-muted-foreground">
                     {t("hero.years")}
                   </span>
                 </div>
                 <div>
-                  <span className="font-mono text-2xl font-semibold text-accent">
+                  <span className="font-mono text-2xl font-semibold text-accent-text">
                     500+
                   </span>
-                  <span className="ml-2 text-sm text-foreground/60">
+                  <span className="ml-2 text-sm text-muted-foreground">
                     {t("hero.brands")}
                   </span>
                 </div>
-                <div className="flex items-center gap-1 text-accent">
+                <div className="flex items-center gap-1 text-accent-text">
                   {[...Array(5)].map((_, i) => (
                     <Sparkles key={i} size={16} fill="currentColor" />
                   ))}
-                  <span className="ml-2 text-sm text-foreground/60">
+                  <span className="ml-2 text-sm text-muted-foreground">
                     4.9/5
                   </span>
                 </div>
@@ -216,13 +216,13 @@ export default function BrandingPage() {
                     >
                       <stop
                         offset="0%"
-                        className="text-accent"
+                        className="text-accent-text"
                         stopColor="currentColor"
                         stopOpacity="0.8"
                       />
                       <stop
                         offset="100%"
-                        className="text-accent"
+                        className="text-accent-text"
                         stopColor="currentColor"
                         stopOpacity="0.2"
                       />
@@ -260,19 +260,19 @@ export default function BrandingPage() {
 
                 {/* Center content */}
                 <div className="absolute inset-0 flex flex-col items-center justify-center">
-                  <Diamond size={36} className="text-accent mb-4" />
+                  <Diamond size={36} className="text-accent-text mb-4" />
                   <div className="flex items-baseline gap-1">
                     <span className="font-mono text-6xl font-bold text-foreground">
                       {brandValue}
                     </span>
-                    <span className="font-mono text-2xl font-semibold text-accent">
+                    <span className="font-mono text-2xl font-semibold text-accent-text">
                       %
                     </span>
                   </div>
-                  <span className="text-sm font-medium uppercase tracking-wider text-accent mt-2">
+                  <span className="text-sm font-medium uppercase tracking-wider text-accent-text mt-2">
                     {t("hero.valueLabel")}
                   </span>
-                  <p className="mt-2 text-center text-xs text-foreground/60">
+                  <p className="mt-2 text-center text-xs text-muted-foreground">
                     {t("hero.valueDescription")}
                   </p>
                 </div>
@@ -298,14 +298,14 @@ export default function BrandingPage() {
       <section className="border-y border-border py-6">
         <div className="container mx-auto px-4 md:px-6">
           <div className="flex flex-wrap items-center justify-center gap-8 md:gap-12">
-            <span className="text-sm font-medium uppercase tracking-wider text-foreground/60">
+            <span className="text-sm font-medium uppercase tracking-wider text-muted-foreground">
               {t("trustBar.label")}
             </span>
             {["brandingMagazine", "designWeek", "creativeReview", "aiga"].map(
               (source) => (
                 <span
                   key={source}
-                  className="font-['Playfair_Display'] text-xl font-semibold text-foreground/60 transition hover:text-foreground/90"
+                  className="font-['Playfair_Display'] text-xl font-semibold text-muted-foreground transition hover:text-foreground/90"
                 >
                   {t(`trustBar.${source}`)}
                 </span>
@@ -319,13 +319,13 @@ export default function BrandingPage() {
       <section id="services" className="py-20 md:py-28">
         <div className="container mx-auto px-4 md:px-6">
           <div className="mb-16 text-center">
-            <span className="inline-block font-mono text-xs font-semibold uppercase tracking-[0.15em] text-accent mb-4">
+            <span className="inline-block font-mono text-xs font-semibold uppercase tracking-[0.15em] text-accent-text mb-4">
               {t("services.eyebrow")}
             </span>
             <h2 className="font-['Playfair_Display'] text-4xl md:text-5xl font-semibold leading-tight text-foreground">
               {t("services.title")}
             </h2>
-            <p className="mt-4 text-lg text-foreground/60 max-w-lg mx-auto font-light">
+            <p className="mt-4 text-lg text-muted-foreground max-w-lg mx-auto font-light">
               {t("services.subtitle")}
             </p>
           </div>
@@ -339,16 +339,16 @@ export default function BrandingPage() {
                   className="group relative overflow-hidden rounded-lg border border-border bg-foreground/[0.02] p-8 transition-all hover:border-accent/30 hover:bg-foreground/[0.05]"
                 >
                   <div className="absolute -right-20 -top-20 h-40 w-40 rounded-full bg-accent/5 opacity-0 transition-opacity group-hover:opacity-100" />
-                  <Icon size={28} className="text-accent" />
+                  <Icon size={28} className="text-accent-text" />
                   <h3 className="mt-4 font-['Playfair_Display'] text-xl font-semibold text-foreground">
                     {service.title}
                   </h3>
-                  <p className="mt-2 text-sm font-light text-foreground/60">
+                  <p className="mt-2 text-sm font-light text-muted-foreground">
                     {service.description}
                   </p>
                   <Link
                     href="#consultation"
-                    className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-accent transition-colors hover:text-foreground"
+                    className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-accent-text transition-colors hover:text-foreground"
                   >
                     {t("common.learnMore")} <ChevronRight size={16} />
                   </Link>
@@ -363,13 +363,13 @@ export default function BrandingPage() {
       <section className="border-t border-border py-20 md:py-28 bg-foreground/[0.02]">
         <div className="container mx-auto px-4 md:px-6">
           <div className="mb-16 text-center">
-            <span className="inline-block font-mono text-xs font-semibold uppercase tracking-[0.15em] text-accent mb-4">
+            <span className="inline-block font-mono text-xs font-semibold uppercase tracking-[0.15em] text-accent-text mb-4">
               {t("elements.eyebrow")}
             </span>
             <h2 className="font-['Playfair_Display'] text-4xl md:text-5xl font-semibold leading-tight text-foreground">
               {t("elements.title")}
             </h2>
-            <p className="mt-4 text-lg text-foreground/60 max-w-lg mx-auto font-light">
+            <p className="mt-4 text-lg text-muted-foreground max-w-lg mx-auto font-light">
               {t("elements.subtitle")}
             </p>
           </div>
@@ -384,11 +384,11 @@ export default function BrandingPage() {
                 >
                   <div className="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-accent/5 opacity-0 transition-opacity group-hover:opacity-100" />
                   <div className="relative z-10">
-                    <Icon size={32} className="text-accent mb-4" />
+                    <Icon size={32} className="text-accent-text mb-4" />
                     <h3 className="font-['Playfair_Display'] text-xl font-semibold text-foreground mb-3">
                       {element.element}
                     </h3>
-                    <p className="text-sm font-light text-foreground/60 leading-relaxed">
+                    <p className="text-sm font-light text-muted-foreground leading-relaxed">
                       {element.description}
                     </p>
                   </div>
@@ -403,13 +403,13 @@ export default function BrandingPage() {
       <section id="process" className="py-20 md:py-28">
         <div className="container mx-auto px-4 md:px-6">
           <div className="mb-16 text-center">
-            <span className="inline-block font-mono text-xs font-semibold uppercase tracking-[0.15em] text-accent mb-4">
+            <span className="inline-block font-mono text-xs font-semibold uppercase tracking-[0.15em] text-accent-text mb-4">
               {t("process.eyebrow")}
             </span>
             <h2 className="font-['Playfair_Display'] text-4xl md:text-5xl font-semibold leading-tight text-foreground">
               {t("process.title")}
             </h2>
-            <p className="mt-4 text-lg text-foreground/60 max-w-lg mx-auto font-light">
+            <p className="mt-4 text-lg text-muted-foreground max-w-lg mx-auto font-light">
               {t("process.subtitle")}
             </p>
           </div>
@@ -418,13 +418,13 @@ export default function BrandingPage() {
             {[1, 2, 3, 4].map((step) => (
               <div key={step} className="relative">
                 <div className="flex flex-col items-center text-center">
-                  <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border border-accent/30 font-mono text-xl font-semibold text-accent mb-4">
+                  <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border border-accent/30 font-mono text-xl font-semibold text-accent-text mb-4">
                     {String(step).padStart(2, "0")}
                   </span>
                   <h3 className="font-['Playfair_Display'] text-lg font-semibold text-foreground">
                     {t(`process.step${step}.title`)}
                   </h3>
-                  <p className="mt-3 text-sm font-light text-foreground/60">
+                  <p className="mt-3 text-sm font-light text-muted-foreground">
                     {t(`process.step${step}.description`)}
                   </p>
                 </div>
@@ -438,7 +438,7 @@ export default function BrandingPage() {
       <section className="bg-foreground/[0.02] py-20 md:py-28">
         <div className="container mx-auto px-4 md:px-6">
           <div className="mb-16 text-center">
-            <span className="inline-block font-mono text-xs font-semibold uppercase tracking-[0.15em] text-accent mb-4">
+            <span className="inline-block font-mono text-xs font-semibold uppercase tracking-[0.15em] text-accent-text mb-4">
               {t("testimonials.eyebrow")}
             </span>
             <h2 className="font-['Playfair_Display'] text-4xl md:text-5xl font-semibold leading-tight text-foreground">
@@ -452,7 +452,7 @@ export default function BrandingPage() {
                 key={index}
                 className="rounded-lg border border-border bg-background/50 p-8 backdrop-blur-sm"
               >
-                <div className="mb-4 flex text-accent">
+                <div className="mb-4 flex text-accent-text">
                   {[...Array(5)].map((_, i) => (
                     <Sparkles key={i} size={16} fill="currentColor" />
                   ))}
@@ -464,7 +464,7 @@ export default function BrandingPage() {
                   <p className="font-semibold text-foreground">
                     {testimonial.name}
                   </p>
-                  <p className="text-xs text-foreground/60">
+                  <p className="text-xs text-muted-foreground">
                     {testimonial.role}
                   </p>
                 </div>
@@ -478,7 +478,7 @@ export default function BrandingPage() {
       <section className="py-20 md:py-28 border-t border-border">
         <div className="container mx-auto px-4 md:px-6">
           <div className="mb-16 text-center">
-            <span className="inline-block font-mono text-xs font-semibold uppercase tracking-[0.15em] text-accent mb-4">
+            <span className="inline-block font-mono text-xs font-semibold uppercase tracking-[0.15em] text-accent-text mb-4">
               {t("portfolio.eyebrow")}
             </span>
             <h2 className="font-['Playfair_Display'] text-4xl md:text-5xl font-semibold leading-tight text-foreground">
@@ -503,12 +503,12 @@ export default function BrandingPage() {
                     <h3 className="font-['Playfair_Display'] text-xl font-semibold text-foreground mb-2">
                       {t(`portfolio.item${item}.title`)}
                     </h3>
-                    <p className="text-xs text-foreground/60 mb-4">
+                    <p className="text-xs text-muted-foreground mb-4">
                       {t(`portfolio.item${item}.category`)}
                     </p>
                     <Link
                       href="/case-studies"
-                      className="inline-flex items-center gap-1 text-sm font-medium text-accent hover:text-foreground transition-colors"
+                      className="inline-flex items-center gap-1 text-sm font-medium text-accent-text hover:text-foreground transition-colors"
                     >
                       {t("common.viewCaseStudy")} <ChevronRight size={16} />
                     </Link>
@@ -531,13 +531,13 @@ export default function BrandingPage() {
 
             <div className="relative grid gap-8 md:grid-cols-2 md:gap-16">
               <div>
-                <span className="inline-block font-mono text-xs font-semibold uppercase tracking-[0.15em] text-accent mb-4">
+                <span className="inline-block font-mono text-xs font-semibold uppercase tracking-[0.15em] text-accent-text mb-4">
                   {t("consultation.eyebrow")}
                 </span>
                 <h2 className="font-['Playfair_Display'] text-4xl md:text-5xl font-semibold leading-tight text-foreground">
                   {t("consultation.title")}
                 </h2>
-                <p className="mt-4 text-foreground/60">
+                <p className="mt-4 text-muted-foreground">
                   {t("consultation.description")}
                 </p>
                 <ul className="mt-6 space-y-2">
@@ -546,14 +546,14 @@ export default function BrandingPage() {
                       key={item}
                       className="flex items-center gap-3 text-sm text-foreground"
                     >
-                      <CheckCircle size={16} className="text-accent" />
+                      <CheckCircle size={16} className="text-accent-text" />
                       {t(`consultation.benefits.${item}`)}
                     </li>
                   ))}
                 </ul>
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-2 mt-8 px-8 py-3.5 bg-accent text-accent-foreground font-medium rounded-sm hover:bg-transparent hover:text-accent border border-accent transition-all duration-300"
+                  className="inline-flex items-center gap-2 mt-8 px-8 py-3.5 bg-action text-action-foreground font-medium rounded-sm hover:bg-transparent hover:text-accent-text border border-accent transition-all duration-300"
                 >
                   {t("consultation.cta")} <ArrowRight size={18} />
                 </Link>
@@ -562,39 +562,39 @@ export default function BrandingPage() {
               <div className="flex flex-col justify-center rounded-lg bg-foreground/5 p-8 backdrop-blur-sm">
                 <div className="space-y-4">
                   <div>
-                    <label className="block text-xs font-medium uppercase tracking-wider text-foreground/60">
+                    <label className="block text-xs font-medium uppercase tracking-wider text-muted-foreground">
                       {t("consultation.form.name")}
                     </label>
                     <input
                       type="text"
                       placeholder={t("consultation.form.namePlaceholder")}
-                      className="mt-1 w-full border-b border-border bg-transparent py-2 text-foreground placeholder:text-foreground/40 focus:border-accent focus:outline-none transition-colors"
+                      className="mt-1 w-full border-b border-border bg-transparent py-2 text-foreground placeholder:text-muted-foreground focus:border-accent focus:outline-none transition-colors"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-medium uppercase tracking-wider text-foreground/60">
+                    <label className="block text-xs font-medium uppercase tracking-wider text-muted-foreground">
                       {t("consultation.form.email")}
                     </label>
                     <input
                       type="email"
                       placeholder={t("consultation.form.emailPlaceholder")}
-                      className="mt-1 w-full border-b border-border bg-transparent py-2 text-foreground placeholder:text-foreground/40 focus:border-accent focus:outline-none transition-colors"
+                      className="mt-1 w-full border-b border-border bg-transparent py-2 text-foreground placeholder:text-muted-foreground focus:border-accent focus:outline-none transition-colors"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-medium uppercase tracking-wider text-foreground/60">
+                    <label className="block text-xs font-medium uppercase tracking-wider text-muted-foreground">
                       {t("consultation.form.company")}
                     </label>
                     <input
                       type="text"
                       placeholder={t("consultation.form.companyPlaceholder")}
-                      className="mt-1 w-full border-b border-border bg-transparent py-2 text-foreground placeholder:text-foreground/40 focus:border-accent focus:outline-none transition-colors"
+                      className="mt-1 w-full border-b border-border bg-transparent py-2 text-foreground placeholder:text-muted-foreground focus:border-accent focus:outline-none transition-colors"
                     />
                   </div>
-                  <button className="w-full inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-accent text-accent-foreground font-medium rounded-sm hover:bg-transparent hover:text-accent border border-accent transition-all duration-300">
+                  <button className="w-full inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-action text-action-foreground font-medium rounded-sm hover:bg-transparent hover:text-accent-text border border-accent transition-all duration-300">
                     {t("consultation.form.submit")}
                   </button>
-                  <p className="text-center text-xs text-foreground/60">
+                  <p className="text-center text-xs text-muted-foreground">
                     {t("consultation.form.disclaimer")}
                   </p>
                 </div>

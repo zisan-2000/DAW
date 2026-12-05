@@ -67,7 +67,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
         <div className="mx-auto max-w-7xl px-4 md:px-6 text-center">
           <h2 className="text-3xl font-bold text-foreground mb-6">Let's Discuss Your {industry.name} Needs</h2>
           <Link href="/contact?type=consultation">
-            <Button className="bg-accent hover:bg-accent/90 text-accent-foreground">
+            <Button className="bg-action hover:bg-action-hover text-action-foreground">
               Schedule a Consultation
               <ArrowRight className="ml-2 h-4 w-4" />
             </Button>

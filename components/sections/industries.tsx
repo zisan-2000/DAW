@@ -219,7 +219,7 @@ export function IndustriesSection() {
                           group-hover:scale-105
                           group-hover:border-accent/45
                           group-hover:bg-accent/10
-                          group-hover:text-accent
+                          group-hover:text-accent-text
                           group-hover:shadow-[0_10px_30px_color-mix(in_oklab,var(--accent)_14%,transparent)]
                         "
                       >
@@ -231,7 +231,7 @@ export function IndustriesSection() {
                       </div>
 
                       <div className="flex items-center gap-2">
-                        <span className="font-mono text-[10px] font-semibold tracking-[0.2em] text-muted-foreground/70">
+                        <span className="font-mono text-[10px] font-semibold tracking-[0.2em] text-muted-foreground">
                           {String(index + 1).padStart(2, '0')}
                         </span>
 
@@ -243,7 +243,7 @@ export function IndustriesSection() {
                             transition-all duration-300
                             group-hover:border-accent
                             group-hover:bg-accent
-                            group-hover:text-accent-foreground
+                            group-hover:text-action-foreground
                           "
                         >
                           <ArrowUpRight
@@ -255,7 +255,7 @@ export function IndustriesSection() {
                     </div>
 
                     <div className="relative z-10 mt-auto">
-                      <h3 className="font-display text-lg font-semibold leading-snug tracking-tight text-card-foreground transition-colors duration-300 group-hover:text-accent">
+                      <h3 className="font-display text-lg font-semibold leading-snug tracking-tight text-card-foreground transition-colors duration-300 group-hover:text-accent-text">
                         {tUseCase(`${useCase.id}.name`)}
                       </h3>
 
@@ -263,7 +263,7 @@ export function IndustriesSection() {
                         {tUseCase(`${useCase.id}.description`)}
                       </p>
 
-                      <div className="mt-5 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-accent opacity-0 transition-all duration-300 group-hover:translate-x-1 group-hover:opacity-100">
+                      <div className="mt-5 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-accent-text opacity-0 transition-all duration-300 group-hover:translate-x-1 group-hover:opacity-100">
                         <span>{t('cardCtaLabel')}</span>
                         <ArrowRight className="size-3.5" />
                       </div>

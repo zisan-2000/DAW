@@ -24,6 +24,9 @@
   },
   "nav": {
     "signIn": "Se connecter",
+    "accountMenu": "Menu du compte",
+    "dashboard": "Tableau de bord",
+    "signOut": "Se déconnecter",
     "home": "Accueil",
     "services": "Services",
     "industries": "Secteurs",

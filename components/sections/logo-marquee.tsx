@@ -9,14 +9,7 @@ import { Marquee } from "@/components/ui/marquee";
 import { Section } from "@/components/ui/section";
 import { cn } from "@/lib/utils";
 
-const AVATAR_COLORS = [
-  "bg-emerald-500",
-  "bg-blue-500",
-  "bg-red-500",
-  "bg-amber-500",
-  "bg-purple-500",
-  "bg-pink-500",
-];
+const AVATAR_COLORS = ["bg-action", "bg-action-hover", "bg-surface-ink"];
 
 function LogoMark({
   name,
@@ -39,11 +32,12 @@ function LogoMark({
       )}
       title={`${name} (illustrative placeholder)`}
     >
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(125%_125%_at_50%_10%,rgba(255,255,255,0)_40%,var(--accent)_100%)] opacity-20" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(125%_125%_at_50%_10%,transparent_40%,var(--accent)_100%)] opacity-20" />
       <div className="relative flex flex-row items-center gap-3">
         <span
           className={cn(
-            "flex size-9 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white",
+            "flex size-9 shrink-0 items-center justify-center rounded-full text-xs font-bold",
+            colorIndex % AVATAR_COLORS.length === 2 ? "text-surface-ink-foreground" : "text-action-foreground",
             AVATAR_COLORS[colorIndex % AVATAR_COLORS.length],
           )}
         >
@@ -89,7 +83,7 @@ export function LogoMarqueeSection() {
               text={t("headingHighlight")}
               className="text-4xl font-semibold sm:text-3xl md:text-4xl"
               backgroundClassName="bg-accent"
-              colors={["var(--color-accent)", "var(--color-foreground)"]}
+              colors={["var(--accent)", "var(--foreground)"]}
               lineGap={4}
               animationDuration={12}
             />

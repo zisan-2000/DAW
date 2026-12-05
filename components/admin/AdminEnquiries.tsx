@@ -41,8 +41,8 @@ const STATUSES: Status[] = ["NEW", "CONTACTED", "SCHEDULED", "CLOSED"];
 const LABEL: Record<Status, string> = { NEW: "New", CONTACTED: "Contacted", SCHEDULED: "Scheduled", CLOSED: "Closed" };
 const TONE: Record<Status, string> = {
   NEW: "bg-primary/10 text-primary",
-  CONTACTED: "bg-amber-500/15 text-amber-700 dark:text-amber-400",
-  SCHEDULED: "bg-green-500/15 text-green-700 dark:text-green-400",
+  CONTACTED: "border border-dashed border-accent bg-state-warning text-warning",
+  SCHEDULED: "border border-success bg-state-success text-success",
   CLOSED: "bg-muted text-muted-foreground",
 };
 
@@ -178,7 +178,7 @@ export default function AdminEnquiries() {
                   {i.childName ? <span className="font-normal text-muted-foreground"> · child: {i.childName}{i.childAge ? ` (${i.childAge})` : ""}</span> : null}
                 </span>
                 <span className="block truncate text-xs text-muted-foreground">
-                  {i.kind === "APPOINTMENT" ? `${i.requestType ?? "Appointment"}${i.service ? ` · ${i.service}` : ""}` : "Contact message"} ·{" "}
+                  {i.kind === "APPOINTMENT" ? `${i.requestType ?? "Appointment"}${i.service ? ` · ${i.service}` : ""}` : i.requestType ?? "Contact message"} ·{" "}
                   {new Date(i.createdAt).toLocaleString([], { dateStyle: "medium", timeStyle: "short" })} · {i.locale.toUpperCase()}
                 </span>
               </span>
@@ -200,7 +200,7 @@ export default function AdminEnquiries() {
           {selected && (
             <>
               <DialogHeader>
-                <DialogTitle>{selected.kind === "APPOINTMENT" ? "Appointment request" : "Contact message"}</DialogTitle>
+                <DialogTitle>{selected.kind === "APPOINTMENT" ? "Appointment request" : (selected.requestType ?? "Contact message")}</DialogTitle>
                 <DialogDescription>
                   Received {new Date(selected.createdAt).toLocaleString([], { dateStyle: "long", timeStyle: "short" })} · {selected.locale === "bn" ? "Bangla" : "English"} site
                 </DialogDescription>
@@ -238,7 +238,7 @@ export default function AdminEnquiries() {
                 <a href={`tel:${selected.phone}`} className="inline-flex items-center gap-1.5 rounded-lg bg-muted px-3 py-2 text-sm font-medium hover:bg-muted/70">
                   <Phone className="size-4" /> Call
                 </a>
-                <a href={waLink(selected.phone)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-lg bg-green-500/15 px-3 py-2 text-sm font-medium text-green-700 hover:bg-green-500/25 dark:text-green-400">
+                <a href={waLink(selected.phone)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-lg bg-muted px-3 py-2 text-sm font-medium text-foreground hover:bg-state-success">
                   <MessageCircle className="size-4" /> WhatsApp
                 </a>
                 </>}

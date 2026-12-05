@@ -24,6 +24,9 @@
   },
   "nav": {
     "signIn": "Sign in",
+    "accountMenu": "Account menu",
+    "dashboard": "Dashboard",
+    "signOut": "Log out",
     "home": "Home",
     "services": "Services",
     "industries": "Industries",

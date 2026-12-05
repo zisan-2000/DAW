@@ -51,6 +51,16 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: m.rate }, { status: 429, headers: { "Retry-After": "3600" } });
   }
 
+  const onboarding = v.kind === "contact" && v.type === "Consultation onboarding" ? v.onboarding : undefined;
+  const details = [
+    v.company && "Company: " + v.company,
+    onboarding && "Website: " + onboarding.website,
+    onboarding?.industry && "Industry: " + onboarding.industry,
+    onboarding?.challenge && "Challenge: " + onboarding.challenge,
+    onboarding?.keyword && "Target keyword: " + onboarding.keyword,
+  ].filter(Boolean).join("\n");
+  const message = [details, v.message].filter(Boolean).join("\n\n");
+
   try {
     await db.enquiry.create({
       data: {
@@ -63,7 +73,7 @@ export async function POST(request: Request) {
         service: v.service || null,
         requestType: v.type ?? null,
         preferredDate: v.date ? new Date(`${v.date}T00:00:00.000Z`) : null,
-        message: v.company ? `Company: ${v.company}\n\n${v.message ?? ""}` : v.message || null,
+        message: message || null,
         locale: v.locale,
         ipHash: ip ? createHash("sha256").update(ip).digest("hex") : null,
       },

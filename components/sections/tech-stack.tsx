@@ -271,7 +271,7 @@ export function TechStackSection() {
 
         <div className="absolute -bottom-48 -left-36 size-[460px] rounded-full bg-surface-ink/[0.06] blur-[120px]" />
 
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,color-mix(in_oklab,var(--border)_35%,transparent)_1px,transparent_1px),linear-gradient(to_bottom,color-mix(in_oklab,var(--border)_28%,transparent)_1px,transparent_1px)] bg-[size:76px_76px] opacity-[0.32] [mask-image:radial-gradient(ellipse_78%_72%_at_50%_40%,black,transparent)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,color-mix(in_oklab,var(--border)_35%,transparent)_1px,transparent_1px),linear-gradient(to_bottom,color-mix(in_oklab,var(--border)_28%,transparent)_1px,transparent_1px)] bg-[size:76px_76px] opacity-[0.32] [mask-image:radial-gradient(ellipse_78%_72%_at_50%_40%,var(--color-espresso),transparent)]" />
       </div>
 
       <Container className="relative z-10">
@@ -292,7 +292,7 @@ export function TechStackSection() {
 
             <div className="mt-5 flex items-start gap-3 rounded-xl border border-border/80 bg-card/65 px-4 py-3 backdrop-blur-sm">
               <ShieldCheck
-                className="mt-0.5 size-4 shrink-0 text-accent"
+                className="mt-0.5 size-4 shrink-0 text-accent-text"
                 aria-hidden="true"
               />
 
@@ -355,8 +355,8 @@ export function TechStackSection() {
                         className={cn(
                           'flex size-10 shrink-0 items-center justify-center rounded-xl border transition-all duration-300',
                           isActive
-                            ? 'border-accent/35 bg-accent/10 text-accent'
-                            : 'border-border bg-surface-muted text-muted-foreground group-hover:border-accent/25 group-hover:text-accent',
+                            ? 'border-accent/35 bg-accent/10 text-accent-text'
+                            : 'border-border bg-surface-muted text-muted-foreground group-hover:border-accent/25 group-hover:text-accent-text',
                         )}
                       >
                         <Icon className="size-4.5" strokeWidth={1.8} />
@@ -367,7 +367,7 @@ export function TechStackSection() {
                           {label}
                         </span>
 
-                        <span className="mt-1 block font-mono text-[10px] tracking-[0.18em] text-muted-foreground/70">
+                        <span className="mt-1 block font-mono text-[10px] tracking-[0.18em] text-muted-foreground">
                           {CATEGORY_NUMBER[category.id]}
                         </span>
                       </div>
@@ -376,8 +376,8 @@ export function TechStackSection() {
                         className={cn(
                           'size-4 shrink-0 transition-all duration-300',
                           isActive
-                            ? 'translate-x-0 text-accent'
-                            : '-translate-x-1 text-muted-foreground/50 group-hover:translate-x-0 group-hover:text-accent',
+                            ? 'translate-x-0 text-accent-text'
+                            : '-translate-x-1 text-muted-foreground group-hover:translate-x-0 group-hover:text-accent-text',
                         )}
                       />
                     </div>
@@ -423,7 +423,7 @@ export function TechStackSection() {
                 <div className="relative z-10">
                   <div className="mb-7 flex flex-col gap-5 border-b border-border/70 pb-7 sm:flex-row sm:items-center sm:justify-between">
                     <div className="flex items-center gap-4">
-                      <div className="flex size-14 items-center justify-center rounded-2xl border border-accent/30 bg-accent/10 text-accent shadow-[0_12px_32px_color-mix(in_oklab,var(--accent)_14%,transparent)]">
+                      <div className="flex size-14 items-center justify-center rounded-2xl border border-accent/30 bg-accent/10 text-accent-text shadow-[0_12px_32px_color-mix(in_oklab,var(--accent)_14%,transparent)]">
                         <ActiveCategoryIcon
                           className="size-6"
                           strokeWidth={1.7}
@@ -432,7 +432,7 @@ export function TechStackSection() {
                       </div>
 
                       <div>
-                        <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-accent">
+                        <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-accent-text">
                           Capability category
                         </p>
 
@@ -475,7 +475,7 @@ export function TechStackSection() {
                           />
 
                           <div className="relative z-10 flex items-start gap-4">
-                            <div className="flex size-11 shrink-0 items-center justify-center rounded-xl border border-border bg-surface-muted text-surface-ink transition-all duration-300 group-hover/item:border-accent/35 group-hover/item:bg-accent/10 group-hover/item:text-accent">
+                            <div className="flex size-11 shrink-0 items-center justify-center rounded-xl border border-border bg-surface-muted text-surface-ink transition-all duration-300 group-hover/item:border-accent/35 group-hover/item:bg-accent/10 group-hover/item:text-accent-text">
                               <ItemIcon
                                 className="size-5"
                                 strokeWidth={1.7}
@@ -485,11 +485,11 @@ export function TechStackSection() {
 
                             <div className="min-w-0 flex-1">
                               <div className="flex items-start justify-between gap-3">
-                                <h4 className="font-display text-base font-semibold leading-snug tracking-tight text-foreground transition-colors duration-300 group-hover/item:text-accent">
+                                <h4 className="font-display text-base font-semibold leading-snug tracking-tight text-foreground transition-colors duration-300 group-hover/item:text-accent-text">
                                   {item.name}
                                 </h4>
 
-                                <span className="font-mono text-[9px] tracking-[0.16em] text-muted-foreground/55">
+                                <span className="font-mono text-[9px] tracking-[0.16em] text-muted-foreground">
                                   {String(index + 1).padStart(2, '0')}
                                 </span>
                               </div>
@@ -507,7 +507,7 @@ export function TechStackSection() {
                   <div className="mt-7 flex flex-col gap-4 rounded-2xl border border-border/80 bg-surface-muted/55 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
                     <div className="flex items-start gap-3">
                       <ShieldCheck
-                        className="mt-0.5 size-5 shrink-0 text-accent"
+                        className="mt-0.5 size-5 shrink-0 text-accent-text"
                         aria-hidden="true"
                       />
 
@@ -523,7 +523,7 @@ export function TechStackSection() {
                       </div>
                     </div>
 
-                    <div className="flex shrink-0 items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-accent">
+                    <div className="flex shrink-0 items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-accent-text">
                       Explore capability
                       <ArrowRight className="size-4" />
                     </div>

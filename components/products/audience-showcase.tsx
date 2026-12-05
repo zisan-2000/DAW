@@ -62,11 +62,11 @@ export function AudienceShowcase({
                   className="group flex items-start justify-between gap-6 px-5 py-5 transition-colors hover:bg-muted/50 sm:px-7"
                 >
                   <div className="flex gap-4">
-                    <span className="font-display text-sm text-accent">
+                    <span className="font-display text-sm text-accent-text">
                       {String(index + 1).padStart(2, '0')}
                     </span>
                     <div>
-                      <p className="font-display text-lg font-semibold text-foreground group-hover:text-accent">
+                      <p className="font-display text-lg font-semibold text-foreground group-hover:text-accent-text">
                         {link.label}
                       </p>
                       {link.description ? (
@@ -76,7 +76,7 @@ export function AudienceShowcase({
                       ) : null}
                     </div>
                   </div>
-                  <ArrowUpRight className="mt-1 size-4 shrink-0 text-muted-foreground group-hover:text-accent" />
+                  <ArrowUpRight className="mt-1 size-4 shrink-0 text-muted-foreground group-hover:text-accent-text" />
                 </Link>
               </li>
             ))}
@@ -97,10 +97,10 @@ export function AudienceShowcase({
                   href={link.href}
                   className="group block h-full border-t border-accent/40 pt-5"
                 >
-                  <p className="text-[11px] tracking-[0.16em] text-accent uppercase">
+                  <p className="text-[11px] tracking-[0.16em] text-accent-text uppercase">
                     {t('profile', { n: String(index + 1).padStart(2, '0') })}
                   </p>
-                  <p className="font-display mt-3 text-2xl font-semibold tracking-tight text-foreground group-hover:text-accent">
+                  <p className="font-display mt-3 text-2xl font-semibold tracking-tight text-foreground group-hover:text-accent-text">
                     {link.label}
                   </p>
                   {link.description ? (
@@ -137,7 +137,7 @@ export function AudienceShowcase({
                   <span className="absolute top-0 right-0 p-3 font-display text-4xl text-foreground/5">
                     {String(index + 1).padStart(2, '0')}
                   </span>
-                  <p className="font-display text-lg font-semibold text-foreground group-hover:text-accent">
+                  <p className="font-display text-lg font-semibold text-foreground group-hover:text-accent-text">
                     {link.label}
                   </p>
                   {link.description ? (
@@ -145,7 +145,7 @@ export function AudienceShowcase({
                       {link.description}
                     </p>
                   ) : null}
-                  <span className="mt-5 inline-flex items-center gap-1 text-xs font-semibold tracking-wide text-accent uppercase">
+                  <span className="mt-5 inline-flex items-center gap-1 text-xs font-semibold tracking-wide text-accent-text uppercase">
                     {t('open')}
                     <ArrowUpRight className="size-3.5" />
                   </span>
@@ -179,10 +179,10 @@ function AudienceCardLink({
       )}
     >
       <div className="mb-4 flex items-start justify-between gap-3">
-        <p className="font-display text-xl font-semibold text-foreground group-hover:text-accent">
+        <p className="font-display text-xl font-semibold text-foreground group-hover:text-accent-text">
           {link.label}
         </p>
-        <ArrowUpRight className="size-4 shrink-0 text-muted-foreground group-hover:text-accent" />
+        <ArrowUpRight className="size-4 shrink-0 text-muted-foreground group-hover:text-accent-text" />
       </div>
       {link.description ? (
         <p className="mt-auto text-sm leading-relaxed text-muted-foreground">

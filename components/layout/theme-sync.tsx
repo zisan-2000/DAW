@@ -23,10 +23,25 @@ export function ThemeSync() {
 
     const theme: Theme = fromCookie ?? fromStorage ?? fromSystem
 
-    document.documentElement.classList.toggle('dark', theme === 'dark')
+    const root = document.documentElement
+    root.classList.toggle('dark', theme === 'dark')
     window.localStorage.setItem('theme', theme)
     if (!fromCookie) {
       document.cookie = `${THEME_COOKIE}=${theme}; path=/; max-age=31536000; SameSite=Lax`
+    }
+
+    const meta = document.createElement("meta")
+    meta.name = "theme-color"
+    document.head.append(meta)
+    const updateBrowserColor = () => {
+      meta.content = getComputedStyle(root).getPropertyValue("--background").trim()
+    }
+    updateBrowserColor()
+    const observer = new MutationObserver(updateBrowserColor)
+    observer.observe(root, { attributes: true, attributeFilter: ["class"] })
+    return () => {
+      observer.disconnect()
+      meta.remove()
     }
   }, [])
 

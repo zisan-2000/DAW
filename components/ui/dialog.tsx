@@ -12,7 +12,7 @@ const DialogClose = DialogPrimitive.Close;
 function DialogOverlay({ className, ...props }: React.ComponentProps<typeof DialogPrimitive.Overlay>) {
   return (
     <DialogPrimitive.Overlay
-      className={cn("fixed inset-0 z-50 bg-black/50 backdrop-blur-[2px]", className)}
+      className={cn("fixed inset-0 z-50 bg-overlay/50 backdrop-blur-[2px]", className)}
       {...props}
     />
   );

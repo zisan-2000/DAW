@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import {
   ArrowLeft,
   ArrowRight,
@@ -58,9 +58,9 @@ function StepIndicator({
               <span
                 className={`flex size-8 shrink-0 items-center justify-center rounded-full border text-xs font-semibold transition-colors ${
                   isDone
-                    ? "border-accent bg-accent text-accent-foreground"
+                    ? "border-accent bg-action text-action-foreground"
                     : isActive
-                      ? "border-accent text-accent"
+                      ? "border-accent text-accent-text"
                       : "border-border text-muted-foreground"
                 }`}
               >
@@ -92,6 +92,8 @@ function StepIndicator({
 
 export function ConsultationOnboarding() {
   const t = useTranslations("consultationOnboarding");
+  const tContact = useTranslations("contactPage.form");
+  const locale = useLocale();
   const [step, setStep] = useState<Step>(1);
   const [contact, setContact] = useState<ContactData>(initialContact);
   const [business, setBusiness] = useState<BusinessData>(initialBusiness);
@@ -100,7 +102,8 @@ export function ConsultationOnboarding() {
     "idle" | "loading" | "success" | "no-api" | "error"
   >("idle");
   const [serpData, setSerpData] = useState<SerpAnalysisResponse | null>(null);
-  const [submitted, setSubmitted] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState<"idle" | "sending" | "sent">("idle");
+  const [submitError, setSubmitError] = useState("");
 
   const stepLabels = [
     t("steps.contact"),
@@ -144,20 +147,37 @@ export function ConsultationOnboarding() {
   }
 
   async function handleSubmit() {
-    setSubmitted(true);
-    // Lead capture — integrate with CRM/email backend here.
-    console.log("Consultation onboarding submitted:", {
-      contact,
-      business,
-      keyword,
-      serpData,
-    });
+    if (submitStatus === "sending") return;
+
+    setSubmitStatus("sending");
+    setSubmitError("");
+    try {
+      const response = await fetch("/api/enquiry", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...contact,
+          kind: "contact",
+          type: "Consultation onboarding",
+          locale,
+          onboarding: { ...business, keyword },
+        }),
+      });
+      if (!response.ok) {
+        const data = await response.json().catch(() => null);
+        throw new Error(data?.error || tContact("errorMessage"));
+      }
+      setSubmitStatus("sent");
+    } catch (error) {
+      setSubmitStatus("idle");
+      setSubmitError(error instanceof Error ? error.message : tContact("errorMessage"));
+    }
   }
 
-  if (submitted) {
+  if (submitStatus === "sent") {
     return (
       <div className="mx-auto max-w-xl rounded-2xl border border-border bg-card p-10 text-center">
-        <CheckCircle2 size={40} className="mx-auto mb-4 text-accent" />
+        <CheckCircle2 size={40} className="mx-auto mb-4 text-accent-text" />
         <h2 className="text-2xl font-bold text-foreground mb-3">
           {t("success.title")}
         </h2>
@@ -197,7 +217,7 @@ export function ConsultationOnboarding() {
                     setContact({ ...contact, name: e.target.value })
                   }
                   placeholder={t("contact.namePlaceholder")}
-                  className="w-full rounded-lg border border-border bg-background px-4 py-2.5 text-foreground placeholder:text-muted-foreground focus:border-accent focus:outline-none"
+                  className="w-full rounded-lg border border-input bg-background px-4 py-2.5 text-foreground placeholder:text-muted-foreground focus:border-accent focus:outline-none"
                 />
               </div>
 
@@ -213,7 +233,7 @@ export function ConsultationOnboarding() {
                       setContact({ ...contact, email: e.target.value })
                     }
                     placeholder={t("contact.emailPlaceholder")}
-                    className="w-full rounded-lg border border-border bg-background px-4 py-2.5 text-foreground placeholder:text-muted-foreground focus:border-accent focus:outline-none"
+                    className="w-full rounded-lg border border-input bg-background px-4 py-2.5 text-foreground placeholder:text-muted-foreground focus:border-accent focus:outline-none"
                   />
                 </div>
                 <div>
@@ -227,7 +247,7 @@ export function ConsultationOnboarding() {
                       setContact({ ...contact, phone: e.target.value })
                     }
                     placeholder={t("contact.phonePlaceholder")}
-                    className="w-full rounded-lg border border-border bg-background px-4 py-2.5 text-foreground placeholder:text-muted-foreground focus:border-accent focus:outline-none"
+                    className="w-full rounded-lg border border-input bg-background px-4 py-2.5 text-foreground placeholder:text-muted-foreground focus:border-accent focus:outline-none"
                   />
                 </div>
               </div>
@@ -243,7 +263,7 @@ export function ConsultationOnboarding() {
                     setContact({ ...contact, company: e.target.value })
                   }
                   placeholder={t("contact.companyPlaceholder")}
-                  className="w-full rounded-lg border border-border bg-background px-4 py-2.5 text-foreground placeholder:text-muted-foreground focus:border-accent focus:outline-none"
+                  className="w-full rounded-lg border border-input bg-background px-4 py-2.5 text-foreground placeholder:text-muted-foreground focus:border-accent focus:outline-none"
                 />
               </div>
             </div>
@@ -271,7 +291,7 @@ export function ConsultationOnboarding() {
                     setBusiness({ ...business, website: e.target.value })
                   }
                   placeholder={t("business.websitePlaceholder")}
-                  className="w-full rounded-lg border border-border bg-background px-4 py-2.5 text-foreground placeholder:text-muted-foreground focus:border-accent focus:outline-none"
+                  className="w-full rounded-lg border border-input bg-background px-4 py-2.5 text-foreground placeholder:text-muted-foreground focus:border-accent focus:outline-none"
                 />
               </div>
 
@@ -284,7 +304,7 @@ export function ConsultationOnboarding() {
                   onChange={(e) =>
                     setBusiness({ ...business, industry: e.target.value })
                   }
-                  className="w-full rounded-lg border border-border bg-background px-4 py-2.5 text-foreground focus:border-accent focus:outline-none"
+                  className="w-full rounded-lg border border-input bg-background px-4 py-2.5 text-foreground focus:border-accent focus:outline-none"
                 >
                   <option value="">{t("business.industryPlaceholder")}</option>
                   {(t.raw("business.industries") as string[]).map(
@@ -306,7 +326,7 @@ export function ConsultationOnboarding() {
                   onChange={(e) =>
                     setBusiness({ ...business, challenge: e.target.value })
                   }
-                  className="w-full rounded-lg border border-border bg-background px-4 py-2.5 text-foreground focus:border-accent focus:outline-none"
+                  className="w-full rounded-lg border border-input bg-background px-4 py-2.5 text-foreground focus:border-accent focus:outline-none"
                 >
                   <option value="">{t("business.challengePlaceholder")}</option>
                   {(t.raw("business.challenges") as string[]).map(
@@ -342,13 +362,13 @@ export function ConsultationOnboarding() {
                     value={keyword}
                     onChange={(e) => setKeyword(e.target.value)}
                     placeholder={t("keyword.keywordPlaceholder")}
-                    className="flex-1 rounded-lg border border-border bg-background px-4 py-2.5 text-foreground placeholder:text-muted-foreground focus:border-accent focus:outline-none"
+                    className="flex-1 rounded-lg border border-input bg-background px-4 py-2.5 text-foreground placeholder:text-muted-foreground focus:border-accent focus:outline-none"
                   />
                   <button
                     type="button"
                     onClick={runSerpAnalysis}
                     disabled={!keyword.trim() || serpState === "loading"}
-                    className="inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-accent-foreground transition-colors hover:bg-accent/90 disabled:cursor-not-allowed disabled:opacity-50"
+                    className="inline-flex items-center justify-center gap-2 rounded-lg bg-action px-5 py-2.5 text-sm font-semibold text-action-foreground transition-colors hover:bg-action-hover disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     {serpState === "loading" ? (
                       <Loader2 size={16} className="animate-spin" />
@@ -388,7 +408,7 @@ export function ConsultationOnboarding() {
                   <button
                     type="button"
                     onClick={runSerpAnalysis}
-                    className="text-sm font-medium text-accent hover:underline"
+                    className="text-sm font-medium text-accent-text hover:underline"
                   >
                     {t("keyword.retry")}
                   </button>
@@ -405,7 +425,7 @@ export function ConsultationOnboarding() {
                       <span
                         className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium ${
                           serpData.domainRank
-                            ? "bg-accent/10 text-accent"
+                            ? "bg-accent/10 text-accent-text"
                             : "bg-muted text-muted-foreground"
                         }`}
                       >
@@ -445,7 +465,7 @@ export function ConsultationOnboarding() {
                                 href={result.link}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1 font-medium text-foreground hover:text-accent"
+                                className="inline-flex items-center gap-1 font-medium text-foreground hover:text-accent-text"
                               >
                                 <span className="truncate">{result.title}</span>
                                 <ExternalLink size={12} className="shrink-0" />
@@ -470,6 +490,7 @@ export function ConsultationOnboarding() {
             <button
               type="button"
               onClick={() => setStep((s) => (s - 1) as Step)}
+              disabled={submitStatus === "sending"}
               className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground"
             >
               <ArrowLeft size={16} />
@@ -487,7 +508,7 @@ export function ConsultationOnboarding() {
                 (step === 1 && !canGoNextFromContact) ||
                 (step === 2 && !canGoNextFromBusiness)
               }
-              className="inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-accent-foreground transition-colors hover:bg-accent/90 disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex items-center gap-2 rounded-lg bg-action px-5 py-2.5 text-sm font-semibold text-action-foreground transition-colors hover:bg-action-hover disabled:cursor-not-allowed disabled:opacity-50"
             >
               {t("nav.next")}
               <ArrowRight size={16} />
@@ -496,13 +517,16 @@ export function ConsultationOnboarding() {
             <button
               type="button"
               onClick={handleSubmit}
-              className="inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-accent-foreground transition-colors hover:bg-accent/90"
+              disabled={submitStatus === "sending"}
+              aria-busy={submitStatus === "sending"}
+              className="inline-flex items-center gap-2 rounded-lg bg-action px-5 py-2.5 text-sm font-semibold text-action-foreground transition-colors hover:bg-action-hover disabled:opacity-50"
             >
               {t("nav.submit")}
-              <ArrowRight size={16} />
+              {submitStatus === "sending" ? <Loader2 size={16} className="animate-spin" aria-hidden /> : <ArrowRight size={16} aria-hidden />}
             </button>
           )}
         </div>
+        {submitError && <p role="alert" className="mt-4 text-sm text-destructive">{submitError}</p>}
       </div>
     </div>
   );
